@@ -162,7 +162,7 @@ body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
    <div><b>쓰는 법</b><p>1. 빨간불이 켜지는 동안 엔터를 누르고 있습니다.<br>2. 그대로 왼쪽 Shift와 W를 함께 눌러 회전수를 초록 칸에 맞춥니다.<br>3. 불이 모두 꺼지면 엔터를 뗍니다.<br>4. 출발하면 Shift를 떼고 W만 누릅니다.</p></div>
    <div><b>떼는 순간의 회전수</b><div class="rev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="hi"></i><i class="hi"></i></div><p>초록은 완벽한 출발로 잠시 더 빠르게 가속합니다. 낮으면 힘이 모자라고, 높으면 바퀴가 헛돕니다. 불이 꺼지기 전에 떼면 부정 출발로 5초가 더해집니다.</p></div></div>
    <p class="exn">출발할 때만 쓰며, 자동 항목의 출발을 켜면 저절로 출발합니다.</p></details>
-  <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약(엔지니어가 무전으로 알려 줍니다), C 시점.</p>
+  <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약, C 시점.</p>
  </div></div>
 </form></div>
 <div id="box" class="ov" hidden><div role="dialog" aria-labelledby="bt"><h2 id="bt"></h2><div id="bd"></div><div class="bt"><button id="b1"></button><button id="b2"></button></div></div></div>
@@ -930,18 +930,6 @@ function svcTick(c,dt){
  if(!c.PM)c.cr=0;c.cr=(c.cr||0)+dt;if(B){if(!c.PM)c.PM=new Float32Array(B);else for(let i=0;i<16;i++)c.PM[i]=lerp(c.PM[i],B[i],c.sv<0?1:Math.min(1,dt*12))}
  if(c.sv>=0&&c.sv<2.5){const t=c.sv,f=liftF(t),b=liftR(t),g=t>.16&&t<.42||t>1.33&&t<1.72;c.M=new Float32Array(c.M);c.M[13]+=(f*1.65+b*1.75)/3.4;c.M[1]+=(f-b)/3.4;c.M[9]+=g?Math.sin(t*95)*.0035:0}
 }
-// ---------- 엔지니어 무전 ----------
-// 목소리는 기기에 들어 있는 영어 음성을 쓰고, 무전 잡음과 신호음은 직접 만든다
-let duck=0,rdT=0,rdB=0;
-const radio=(()=>{const A=window.speechSynthesis;let un=0;const pick=()=>{const v=A.getVoices().filter(v=>/^en/i.test(v.lang)),f=r=>v.find(x=>r.test(x.name));return f(/UK English Male|Daniel|Ryan|Arthur|George|Oliver/i)||v.find(x=>/en.GB/i.test(x.lang)&&!/female/i.test(x.name))||f(/Guy|David|Mark|Alex|Aaron|Fred|male/i)||v.find(x=>/en.GB/i.test(x.lang))||v[0]};
- const tone=(f,t,d)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.setValueAtTime(.05,t+d-.01);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)};
- let bed=null;const hiss=on=>{if(bed){const[n,g]=bed;bed=null;g.gain.setTargetAtTime(0,ac.currentTime,.03);n.stop(ac.currentTime+.2)}if(!on)return;const b=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(Math.random()<.002?3:1);const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=b;n.loop=true;f.type='bandpass';f.frequency.value=1900;f.Q.value=.8;g.gain.value=.028;n.connect(f).connect(g).connect(ac.destination);n.start();bed=[n,g]};
- const stop=()=>{clearTimeout(rdT);duck=0;if(ac)hiss(0);try{A?.cancel()}catch{}};
- return{unlock(){if(un||!A)return;un=1;try{A.getVoices();const u=new SpeechSynthesisUtterance(' ');u.volume=0;A.speak(u)}catch{}},stop,
-  say(t,wait=0,pt=.88){stop();if(!A||!set.snd)return;rdT=setTimeout(()=>{if(!set.snd||st!='race'||paused)return;const u=new SpeechSynthesisUtterance(t),v=pick();if(v)u.voice=v;u.lang=v?.lang||'en-GB';u.rate=1.12;u.pitch=pt;u.volume=1;duck=1;window.RADIO=t;if(ac){tone(1250,ac.currentTime,.07);tone(1650,ac.currentTime+.08,.07);hiss(1)}let e=0;const end=()=>{if(e)return;e=1;clearTimeout(k);duck=0;if(ac){hiss(0);tone(1250,ac.currentTime+.03,.06)}},k=setTimeout(end,5000);u.onend=u.onerror=end;setTimeout(()=>{if(!e)A.speak(u)},170)},wait)}}})();
-const BOX=['Box now. Box now.','Box, box.','Box, box. Box, box.'];
-// 예약해 둔 채로 피트 입구에 가까워지면(약 8초 전) 한 번 더 알린다
-function boxCall(){if(!me.pq||me.pit||me.ai||st!='race'){if(!me.pq||me.pit)rdB=0;return}if(rdB)return;const d=((PIN-rel(me))%T.N+T.N)%T.N*SM;if(d<Math.max(250,me.s*93*8)&&time-(me.pqT||0)>9){rdB=1;radio.say(BOX[0])}}
 let NB=null;// 소음으로 만드는 쿵, 펑 소리
 function clunk(f,d,v,dl=0,hi=0){if(!ac||!set.snd)return;if(!NB){NB=ac.createBuffer(1,ac.sampleRate*1.5|0,ac.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const t=ac.currentTime+dl,n=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();n.buffer=NB;q.type=hi?'highpass':'lowpass';q.frequency.setValueAtTime(hi?f:f*5,t);if(!hi)q.frequency.exponentialRampToValueAtTime(f,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(q).connect(g).connect(ac.destination);n.start(t,Math.random()*.3);n.stop(t+d+.02)}
 const gunS=()=>{if(!ac||!set.snd)return;for(const k of[0,.05]){const t=ac.currentTime+k,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(520+k*900,t+.2);o.frequency.linearRampToValueAtTime(260,t+.32);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.35)}};
@@ -1080,7 +1068,7 @@ let wIdx=-1;
 function load(i){T=TR[i];pits(T);if(glOK&&wIdx!=i){freeWorld();WC=world(T,i);wIdx=i;LM2=null;warm=90}skids.length=pts.length=0;mmB=mk(240,180,c=>{c.translate(8,12);c.scale(.7,.74);c.lineJoin='round';const p=new Path2D(path(T,6));c.strokeStyle='#fff';c.lineWidth=8;c.stroke(p)})}
 const solo=()=>!!set.solo&&!net.on,lapN=()=>laps==99?'무제한':laps+'랩';
 const baseK=(trk,dif,laps)=>[1.025,.995,1.008,.972,.99][trk]*([.87,.925,.97,.75][dif]||.925)*(laps>=8?(trk==3?.94:.957):laps>=5?.98:1);
-function reset_(){rdB=0;radio.stop();dT=-9;FX.length=0;FW=null;document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
+function reset_(){dT=-9;FX.length=0;FW=null;document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
 function grid(demo){
  // 팀 열한 곳이 한 대씩. 출발 순위는 메뉴에서 고르고, 상대는 빠른 순서로 선다
  if(!demo&&net.on){time=0;net.line();reset_();return}
@@ -1210,7 +1198,6 @@ function drive(dt){
  const L1=Math.floor(c.p/T.L);
  if(L1>(c.lm||0)){c.lm=L1;const t=time-lapT0;lapT0=time;(c.lt||(c.lt=[])).push(t);const b=recs[TR[set.trk].id];if(!b||t<b){recs[TR[set.trk].id]=t;save();say(fmt(t)+' 최고 기록!',2.4)}else say(L1==laps-1?'마지막 랩':fmt(t),2);
   if(L1>=laps)finish()}
- boxCall();
 }
 function rank(){return[...cars].sort((a,b)=>(a.fin||1e9)-(b.fin||1e9)||b.p-a.p)}
 const est=c=>c.fin||time+(laps*T.L-c.p)/(V*.72),order=()=>[...cars].sort((a,b)=>est(a)-est(b));
@@ -1246,7 +1233,7 @@ function step(dt){
 }
 let snN=0,rT=0,dT=-9;
 // 벽에 부딪히면 벽을 향한 속도(m/s)에 비례해 타이어가 상한다. 이어지는 접촉은 한 번으로 친다
-function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));if(!duck&&Math.random()<.1)radio.say("I'm stupid. I'm stupid.",500,1.02);say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5)}
+function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5)}
 
 // ---------- 계기판 ----------
 const mg=$('mm').getContext('2d');
@@ -1270,10 +1257,10 @@ function hud(){
 
 // ---------- 소리 ----------
 let ac,o1,o2,gn,nz;
-function audio(){radio.unlock();if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext)();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;gn=ac.createGain();gn.gain.value=0;o1=ac.createOscillator();o1.type='sawtooth';o2=ac.createOscillator();o2.type='square';o1.connect(lp);o2.connect(lp);lp.connect(gn).connect(ac.destination);o1.start();o2.start();const bf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),bd=bf.getChannelData(0);for(let i=0;i<bd.length;i++)bd[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=bf;n.loop=true;f.type='bandpass';f.frequency.value=1100;f.Q.value=3;nz=ac.createGain();nz.gain.value=0;n.connect(f).connect(nz).connect(ac.destination);n.start()}catch{ac=null}}
+function audio(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext)();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;gn=ac.createGain();gn.gain.value=0;o1=ac.createOscillator();o1.type='sawtooth';o2=ac.createOscillator();o2.type='square';o1.connect(lp);o2.connect(lp);lp.connect(gn).connect(ac.destination);o1.start();o2.start();const bf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),bd=bf.getChannelData(0);for(let i=0;i<bd.length;i++)bd[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=bf;n.loop=true;f.type='bandpass';f.frequency.value=1100;f.Q.value=3;nz=ac.createGain();nz.gain.value=0;n.connect(f).connect(nz).connect(ac.destination);n.start()}catch{ac=null}}
 function beep(f,d){if(!ac||!set.snd)return;const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=f;q.gain.setValueAtTime(.12,ac.currentTime);q.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(q).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 function engine(){if(!ac)return;const on=set.snd&&!paused&&(st=='grid'||st=='race'||st=='end')&&!started,r=me.ai?me.s:me.go?Math.max(.15,Math.min(1.04,me.g<0?.2+(me.bk||0)/9:me.s/GT[me.g])):rv,t=ac.currentTime;nz.gain.setTargetAtTime(on?skid*.16+us*.05+(kerb?.05:0):0,t,.04);
- o1.frequency.setTargetAtTime(70+r*230,t,.03);o2.frequency.setTargetAtTime((70+r*230)*.502,t,.03);gn.gain.setTargetAtTime((on?.035+((in_.u||set.auto)&&!in_.d?.025:0):0)*(duck?.35:1),t,duck?.04:.15)}
+ o1.frequency.setTargetAtTime(70+r*230,t,.03);o2.frequency.setTargetAtTime((70+r*230)*.502,t,.03);gn.gain.setTargetAtTime(on?.035+((in_.u||set.auto)&&!in_.d?.025:0):0,t,.05)}
 
 // ---------- 기기끼리 직접 연결 (WebRTC, PeerJS 사용) ----------
 // 처음 만날 때만 PeerJS의 무료 중개 서버를 쓰고, 그다음부터는 브라우저끼리 바로 주고받는다.
@@ -1423,9 +1410,9 @@ function box(t,h,a,fa,b,fb){put('bt',t);$('bd').innerHTML=h;put('b1',a);put('b2'
 // 브레이크로 누르고 있던 엔터가 결과 창의 버튼을 누르지 않게 한다
 let boxT=0;addEventListener('keydown',e=>{if(!$('box').hidden&&/Enter|Space/.test(e.code)&&(e.repeat||performance.now()-boxT<500))e.preventDefault()},true);
 $('b1').onclick=()=>bx[0]();$('b2').onclick=()=>bx[1]();
-function pause(){if(paused||!(st=='grid'||st=='race'))return;if(net.on){if($('box').hidden)box('온라인 경주 중','<p>온라인에서는 경주가 멈추지 않습니다.</p>','계속하기',()=>{$('box').hidden=true;document.activeElement?.blur()},'방 나가기',net.leave);return}paused=true;radio.stop();box('일시정지',`<p>${T.n}, ${lapN()}</p>${solo()?lapT():''}`,'계속하기',()=>{paused=false;$('box').hidden=true;document.activeElement?.blur()},'메뉴로',menu)}
+function pause(){if(paused||!(st=='grid'||st=='race'))return;if(net.on){if($('box').hidden)box('온라인 경주 중','<p>온라인에서는 경주가 멈추지 않습니다.</p>','계속하기',()=>{$('box').hidden=true;document.activeElement?.blur()},'방 나가기',net.leave);return}paused=true;box('일시정지',`<p>${T.n}, ${lapN()}</p>${solo()?lapT():''}`,'계속하기',()=>{paused=false;$('box').hidden=true;document.activeElement?.blur()},'메뉴로',menu)}
 $('pz').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&!net.on&&pause());
-$('snd').onclick=()=>{set.snd=!set.snd;if(!set.snd)radio.stop();save();sync();$('snd').blur()};
+$('snd').onclick=()=>{set.snd=!set.snd;save();sync();$('snd').blur()};
 const rows=r=>r.map((q,i)=>`<tr${q.c==me?' class="me"':''}><td>${i+1}</td><td><i style="background:${COL[q.c.c][1]}"></i>${esc(q.c.n)}${net.on&&q.c==me?' (나)':''}<small> ${TEAMS[q.c.c].n}</small></td><td>${i?'+'+(q.t-r[0].t).toFixed(2):fmt(q.t)}${net.on&&!q.c.fin?'<small> 달리는 중</small>':''}</td></tr>`).join('')+net.outs.map(c=>`<tr><td>-</td><td><i style="background:${COL[c.c][1]}"></i>${esc(c.n)}<small> ${TEAMS[c.c].n}</small></td><td>기권</td></tr>`).join('');
 // 혼자 달리기: 랩마다 기록과 가장 빠른 랩과의 차이
 const lapT=()=>{const L=me.lt||[];if(!L.length)return'';const b=Math.min(...L);return`<table>${L.map((t,i)=>[t,i]).slice(-12).map(([t,i])=>`<tr${t==b?' class="me"':''}><td>${i+1}랩</td><td>${t==b?'가장 빠른 랩':'+'+(t-b).toFixed(2)}</td><td>${fmt(t)}</td></tr>`).join('')}</table>`};
@@ -1434,7 +1421,7 @@ function results(){tch();$('pz').hidden=true;if(solo()){box('완주',`<p>${T.n} 
  box(p==1?'우승!':p<=3?p+'위, 시상대!':p+'위',`<p>${T.n} ${laps}랩. 최고 랩 ${fmt(recs[TR[set.trk].id])}${me.pen?'. 부정 출발로 5초 추가':''}</p><table>${rows(r)}</table>`,net.on?'대기실로':'다시 달리기',net.on?net.back:begin,net.on?'방 나가기':'메뉴로',net.on?net.leave:menu);$('bd').dataset.r=1}
 // 온라인: 다른 사람이 들어올 때마다 결과표를 고친다
 setInterval(()=>{if(net.on&&started&&!$('box').hidden){const r=order().map(c=>({c,t:est(c)}));const h=rows(r);if($('bd').querySelector('table').innerHTML!=h)$('bd').querySelector('table').innerHTML=h;const p=r.findIndex(q=>q.c==me)+1;put('bt',p==1?'우승!':p<=3?p+'위, 시상대!':p+'위')}},700);
-function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;if(Math.floor(me.p/T.L)+1>=laps){say('마지막 랩에는 피트인할 수 없어요');return}me.pq=(me.pq+1)%4;me.pqT=time;rdB=0;radio.say(me.pq?BOX[Math.random()*3|0]:'Stay out. Stay out.',me.pq>1||!me.pq?650:450);say(me.pq?'피트 예약: '+TY[me.pq-1][4]:'피트 예약 취소',1.4)}
+function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;if(Math.floor(me.p/T.L)+1>=laps){say('마지막 랩에는 피트인할 수 없어요');return}me.pq=(me.pq+1)%4;say(me.pq?'피트 예약: '+TY[me.pq-1][4]:'피트 예약 취소',1.4)}
 const dn=new Set(),KM_={KeyA:'l',KeyD:'r',KeyW:'u',Enter:'b',NumpadEnter:'b',Space:'d',KeyS:'d',ShiftLeft:'h'};
 addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow'))e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[...dn].some(c=>KM_[c]==k)?1:0});
