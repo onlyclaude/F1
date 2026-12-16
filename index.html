@@ -603,6 +603,7 @@ function carMeshes(){const wheel=(w,r,q)=>{const n=q?14:34,g=r/.36,P=q?[[.12,-w*
     cL:fig({hip:[-.34,.56],ch:[.06,.86],hd:[.24,1.12],kn:[[.16,.4,.22],[-.3,.3,.22]],ft:[[.1,0,.22],[-.7,0,.24]],el:two([.26,.62,.36]),ha:two([.5,.46,.36])}),
     jR:fig({hip:[-.38,.8],ch:[-.16,1.16],hd:[0,1.46],kn:[[0,.46,.14],[-.24,.42,.16]],ft:[[.1,0,.15],[-.5,0,.18]],el:two([.2,.98,.27]),ha:two([.46,.8,.17])}),
     jD:fig({hip:[-.16,.74],ch:[.22,1.04],hd:[.4,1.29],kn:[[.18,.44,.15],[-.14,.4,.17]],ft:[[.1,0,.16],[-.5,0,.19]],el:two([.3,.88,.3]),ha:two([.46,.78,.17])}),
+    ...(()=>{const J={hip:[-.3,.83],ch:[-.06,1.19],hd:[.1,1.49],kn:[[.15,.52,.13],[-.2,.47,.13]],ft:[[.22,.06,.13],[-.54,.18,.13]],el:two([.22,.98,.27]),ha:two([.46,.8,.17])};return{jA:fig(J),jB:fig(sw(J))}})(),
     uS:fig({hip:[-.02,.9],ch:[-.06,1.32],hd:[0,1.64],kn:[[.05,.47,.13],[-.05,.46,.14]],ft:[[0,0,.14],[-.16,0,.15]],el:two([.06,1.24,.42]),ha:two([.16,1.54,.42])}),
     uD:fig({hip:[-.02,.9],ch:[-.02,1.32],hd:[.04,1.64],kn:[[.05,.47,.13],[-.05,.46,.14]],ft:[[0,0,.14],[-.16,0,.15]],el:two([-.04,1.06,.27]),ha:two([.16,.86,.24])}),
     uF:fig({hip:[0,.92],ch:[0,1.34],hd:[.04,1.66],kn:[[.06,.48,.13],[-.05,.46,.14]],ft:[[.04,0,.14],[-.2,0,.16]],el:[[.08,1.08,.3],[.06,1.58,.29]],ha:[[.28,1.18,.2],[.1,1.93,.22]]}),
@@ -913,7 +914,7 @@ function dash(){if(!DC){DC=document.createElement('canvas');DC.width=384;DC.heig
 // ---------- 피트 정차 동작 ----------
 // 시간 t는 0초 도착, 2.5초 출발 기준. 잭으로 들고, 너트를 풀고, 헌 바퀴를 빼고, 새 바퀴를 끼우고, 조이고, 내린다
 const kt=(t,...K)=>{if(t<=K[0])return K[1];for(let i=2;i<K.length;i+=2)if(t<K[i]){const u=(t-K[i-2])/(K[i]-K[i-2]),e=u*u*(3-2*u);return K[i-1]+(K[i+1]-K[i-1])*e}return K[K.length-1]};
-const hop=(t,q)=>t>q?.014*Math.exp(-(t-q)*7)*Math.abs(Math.sin((t-q)*24)):0,liftF=t=>.095*kt(t,.2,0,.32,1.12,.38,1,2.02,1,2.09,0)+hop(t,2.09),liftR=t=>.085*kt(t,.27,0,.4,1.1,.46,1,1.95,1,2.02,0)+hop(t,2.02);
+const hop=(t,q)=>t>q?.014*Math.exp(-(t-q)*7)*Math.abs(Math.sin((t-q)*24)):0,liftF=t=>.095*kt(t,.2,0,.32,1.12,.38,1,2.02,1,2.09,0)+hop(t,2.09),liftR=t=>.085*kt(t,.36,0,.46,1.1,.52,1,1.95,1,2.02,0)+hop(t,2.02);
 const PVS=new Map(),pair=(a,b)=>{const k=a.B,q=PVS.get(a)||PVS.set(a,new Map()).get(a);let v=q.get(b);if(!v){const w=gl.createVertexArray();gl.bindVertexArray(w);gl.bindBuffer(gl.ARRAY_BUFFER,k);gl.vertexAttribPointer(0,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(1,3,gl.BYTE,true,28,12);gl.vertexAttribPointer(2,4,gl.UNSIGNED_BYTE,true,28,16);gl.vertexAttribPointer(3,2,gl.FLOAT,false,28,20);gl.bindBuffer(gl.ARRAY_BUFFER,b.B);gl.vertexAttribPointer(4,3,gl.FLOAT,false,28,0);gl.vertexAttribPointer(5,3,gl.BYTE,true,28,12);for(let i=0;i<6;i++)gl.enableVertexAttribArray(i);gl.bindVertexArray(null);q.set(b,v={v:w,n:Math.min(a.n,b.n)})}return v};
 function svcTick(c,dt){
  const q=c.pit?rel(c):0;
@@ -942,6 +943,7 @@ function crew(go,u,c,lite){
   else{let k=0;while(k+2<seq.length&&t>=seq[k+2])k+=2;A=C[seq[k+1]];B=C[seq[Math.min(k+3,seq.length-1)]];const q=k+2<seq.length?clamp((t-seq[k])/(seq[k+2]-seq[k]),0,1):0;e=q*q*(3-2*q);
    if(t>2.75&&(seq[seq.length-1]=='uF')&&k+2>=seq.length){B=C.uG;e=.5+.5*Math.sin(tNow*9+i*1.9)}
    else if(wait){const b=Math.sin(tNow*2.4+i*1.7);y=b*.012;a+=Math.sin(tNow*1.3+i*2.1)*.05}
+   if(seq.g!=null){A=C.jA;B=C.jB;e=.5-.5*Math.cos(seq.g);y=Math.abs(Math.sin(seq.g))*.025}
    if(seq.w&&t>seq.w[0]&&t<seq.w[1]){A=C.cC;B=C.cD;e=.5-.5*Math.cos((t-seq.w[0])*15);y=Math.abs(Math.sin((t-seq.w[0])*15))*.03}}
   const W=part(M,x,y,z,a,0);gl.uniformMatrix4fv(u.M,false,W);gl.uniform1f(u.MX,e);go(pair(A,B));gl.uniform1f(u.MX,0);const p=A.o.ha[0],q=B.o.ha[0];return{W,x:lerp(p[0],q[0],e),y:lerp(p[1],q[1],e),run}};
  const hold=(h,m,j=0)=>{gl.uniformMatrix4fv(u.M,false,part(h.W,h.x+j,h.y+j*.6,0,0,0));go(m)};
@@ -964,12 +966,15 @@ function crew(go,u,c,lite){
   man(id+8,bx,s*bz,Math.atan2(s*(z0+nz-bz),x0+nx-bx),[0,'pC',.6,'pC',.78,'cP',.98,'pC',1.1,'pC',1.22,'cL',1.32,'cL',1.5,'cR',1.75,'uS',2.45,'uS',2.85,'uF'])}
  tc(c.ty??1);
  // 앞뒤 잭: 밀어 넣고 체중을 실어 누른 뒤, 내리자마자 빠져나간다
- const fx=kt(t,0,4.5,.19,3.78,2.06,3.78,2.2,4.1),fz=ps*kt(t,2.14,0,2.46,2.0),fl=kt(t,.18,.12,.32,0,2.02,0,2.1,.12),jk=[0,'jR',.19,'jR',.33,'jD',.6,'pJ',1.85,'pJ',1.98,'jD',2.12,'jR',2.6,'jR'],J=(i,x,z,a)=>{const h=man(i,x,z,a,jk);if(h.run==1){gl.uniformMatrix4fv(u.M,false,part(h.W,0,0,0,0,fl*-.4));go(C.jack)}};
- J(12,fx,fz,Math.PI);J(13,-kt(t,0,4.4,.25,3.62,2.02,3.62,2.2,4.6),0,0);
+ const fx=kt(t,0,4.5,.19,3.78,2.06,3.78,2.2,4.1),fz=ps*kt(t,2.14,0,2.46,2.0),fl=kt(t,.18,.12,.32,0,2.02,0,2.1,.12),out=t>2.12&&t<2.5?(t-2.12)*15:null,jk=q=>[0,'jR',.19+q,'jR',.32+q,'jD',.6,'pJ',1.85,'pJ',1.98,'jD',2.12,'jR',2.6,'jR'],J=(i,x,z,a,q,g,fl)=>{const S_=jk(q);S_.g=g;const h=man(i,x,z,a,S_);if(h.run==1){gl.uniformMatrix4fv(u.M,false,part(h.W,0,0,0,0,fl*-.4));go(C.jack)}};
+ J(12,fx,fz,Math.PI,0,out,fl);
+ // 뒤쪽 잭 담당: 드라이버 오른쪽(+z)에서 기다리다가, 차 꽁무니가 지나가면 뒤로 돌아 들어온다. 끝나면 다시 오른쪽으로 빠진다
+ {const ap_=wait?clamp((1.75-(c.bx-rel(c))*SM)/1.05,0,1)*.45:.45+.55*clamp(t/.34,0,1),g=ap_>0&&ap_<1?ap_*11:out,k=t>2?kt(t,2.04,1,2.5,0):ap_,X=k=>kt(k,0,-4.35,.5,-4.45,1,-3.62),Z=k=>kt(k,0,ps>0?2.1:3.1,.8,.12,1,0);
+  J(13,X(k),Z(k),-kt(k,0,.95,.5,.75,1,0),.15,g,kt(t,.34,.12,.46,0,1.95,0,2.03,.12))}
  // 차를 잡는 두 사람, 앞날개를 맞추는 두 사람, 소화기 담당
  for(const s of[-1,1]){man(14+(s>0),-.35+(t>.3&&t<2?Math.sin(tNow*13+s)*.008:0),s*kt(t,0,1.55,.2,1.2,2.06,1.2,2.4,1.95),-s*Math.PI/2,[0,'cR',.2,'pS',2.0,'pS',2.25,'uS',2.5,'uS',2.85,'uF']);
   const g=t>.35&&t<1.3,h=man(16+(s>0),3.05,s*kt(t,0,1.75,.28,1.5,1.35,1.5,1.7,1.95,2.5,2.5),-s*Math.PI/2,[0,'gR',.28,'pK',1.3,'pK',1.5,'gL',1.85,'uS',2.45,'uS',2.85,'uF']);if(h.run==1&&t<1.5)hold(h,C.gun,g?rnd(-.005,.005):0)}
- {const h=man(18,-4.3,ps*2.5,-.5*ps,[0,'uD',2.6,'uD',3,'uF']);gl.uniformMatrix4fv(u.M,false,part(h.W,.2,.28,-.24,0,0));go(C.ext)}
+ {const h=man(18,-5.5,ps*3.1,-.5*ps,[0,'uD',2.6,'uD',3,'uF']);gl.uniformMatrix4fv(u.M,false,part(h.W,.2,.28,-.24,0,0));go(C.ext)}
  P(4.9,0,ps*1.7,ps>0?0:Math.PI,C.lamp);P(4.9,0,ps*1.7,ps>0?0:Math.PI,c.sv>=2.46?C.grn:C.red);
 }
 function draw(dt=1/60){
