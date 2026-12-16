@@ -130,6 +130,7 @@ legend{float:left;margin-right:8px;font-weight:700}
 .pl_{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0}.pp{display:flex;align-items:center;gap:8px;background:var(--a);color:var(--t);border-radius:8px;border:1px solid #444;border-bottom:4px solid var(--b);padding:5px 8px}.pp canvas{width:30px;height:30px}.pp b,.pp span{display:block;line-height:1.3}.pp span{font-size:13px}
 .gn{background:#fff!important;color:#15161a!important}.inroom #go,.inf,.inroom fieldset:has([name=solo]){display:none}.solo .inf{display:block}.solo:not(.inroom) fieldset:has([name=dif]),.solo:not(.inroom) fieldset:has([name=gp]),.alone #ga,.alone #tl>div:first-child{display:none}.guest #trk,.guest fieldset:has([name=dif]),.guest fieldset:has([name=laps]),.guest fieldset:has([name=gp]){opacity:.45;pointer-events:none}
 .tg{position:absolute;left:0;top:0;background:rgba(15,16,20,.72);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}.tg[hidden]{display:none}
+body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
 </style>
 <div id="menu" class="ov"><form id="f">
  <h1>포뮬러 그랑프리<small id="tn1"></small></h1>
@@ -572,7 +573,23 @@ function carMeshes(){const wheel=(w,r,q)=>{const n=q?14:34,g=r/.36,P=q?[[.12,-w*
     blob(.006,.0,s*.15,.032,.046,.02,BLK,26);for(let i=0;i<4;i++)tube([[.022,.03-i*.021,s*.15],[.024,.031-i*.021,s*.125],[.004,.031-i*.021,s*.112]],.0105,BLK,26,7);tube([[-.012,.012,s*.152],[-.028,.028,s*.134],[-.026,.04,s*.112]],.0115,BLK,26,7);blob(-.02,-.012,s*.158,.02,.03,.018,[24,24,28],0)}}),
   arm:mesh(()=>tube([[0,0,0],[.35,0,0],[.8,0,0],[1.02,0,0]],1,BLK,30,10)),
   b:TEAMS.map(t=>[mesh(()=>carBody(t,0)),mesh(()=>carBody(t,1))]),wf:mesh(()=>wheel(.14,.36,0)),wr:mesh(()=>wheel(.187,.36,0)),flap:mesh(()=>flap(0)),flap1:mesh(()=>flap(1)),ws:mesh(()=>{for(const s of[-1,1]){at(1.75,s*.81,()=>wheel(.14,.36,1));at(-1.65,s*.765,()=>wheel(.187,.36,1))}}),
-  man:mesh(()=>{for(const s of[-1,1]){loft([[.07,.06,.05,.05,s*.1],[0,.07,.06,.06,s*.1],[-.09,.06,.05,.05,s*.1]],[22,22,26],0,8);tube([[0,.08,s*.1],[.05,.48,s*.11],[-.02,.86,s*.08]],.078,BLK,30,8)}loft([[.12,1.12,.17,.2],[.05,1.12,.22,.3],[-.08,1.13,.22,.3],[-.14,1.12,.15,.2]],BLK,30,12,.8);for(const s of[-1,1]){tube([[0,1.34,s*.24],[.2,1.12,s*.3],[.46,1.08,s*.2]],.056,BLK,30,7);blob(.5,1.07,s*.18,.06,.05,.05,[30,30,34],0)}blob(0,1.6,0,.145,.16,.14,BLK,26);loft([[.135,1.61,.07,.04],[.09,1.61,.12,.045],[.04,1.61,.135,.04]],[8,8,10],9,10)})}}
+  // 피트 크루: 관절 위치로 자세를 만든다. 앞(+x)을 보고 서 있고 발은 y=0
+  ...(()=>{const fig=o=>mesh(()=>{const S=[24,24,28],{hip:h,ch:c,hd:e,kn:k,ft:f,el:b,ha:a}=o;
+   for(const i of[0,1]){const s=i?1:-1,K=k[i],F=f[i],B=b[i],A_=a[i];tube([[h[0],h[1],s*.1],[K[0],K[1],s*K[2]]],.088,S,0,9);tube([[K[0],K[1],s*K[2]],[F[0],F[1]+.09,s*F[2]]],.064,S,0,9);blob(K[0]+.01,K[1],s*K[2],.082,.085,.08,S,0);blob(F[0]+.05,F[1]+.05,s*F[2],.14,.05,.055,S,0);
+    blob(c[0],c[1]+.08,s*.175,.095,.09,.085,BLK,26);tube([[c[0],c[1]+.08,s*.18],[B[0],B[1],s*B[2]]],.064,BLK,30,9);blob(B[0],B[1],s*B[2],.06,.06,.06,BLK,30);tube([[B[0],B[1],s*B[2]],[A_[0],A_[1],s*A_[2]]],.05,BLK,30,9);blob(A_[0],A_[1],s*A_[2],.06,.05,.05,S,0)}
+   blob(c[0],c[1]+.1,0,.12,.075,.17,BLK,30);blob(h[0],h[1],0,.15,.13,.17,S,0);const R=[[0,.14,.16],[.35,.14,.155],[.75,.145,.195],[1.02,.1,.17]],G=R.map(([t,rx,rz])=>Array.from({length:16},(_,i)=>{const q=i/16*6.2832;const ux=c[0]-h[0],uy=c[1]+.1-h[1],l=Math.hypot(ux,uy);return[h[0]+ux*t+Math.cos(q)*rx*uy/l,h[1]+uy*t-Math.cos(q)*rx*ux/l,Math.sin(q)*rz]}));grid2(G,4,16,BLK,30,j=>[h[0]+(c[0]-h[0])*R[j][0],h[1]+(c[1]+.1-h[1])*R[j][0],0]);
+   tube([[c[0],c[1]+.12,0],[e[0],e[1]-.06,0]],.06,S,0,7);loft(spl([[e[0]+.15,e[1]-.01,.03,.04],[e[0]+.12,e[1],.1,.095],[e[0]+.05,e[1]+.01,.132,.135],[e[0]-.04,e[1]+.01,.138,.145],[e[0]-.11,e[1],.11,.12],[e[0]-.16,e[1]-.01,.03,.04]],2),BLK,26,16,1);loft([[e[0]+.163,e[1]+.012,.06,.034],[e[0]+.142,e[1]+.012,.1,.046],[e[0]+.1,e[1]+.014,.13,.05],[e[0]+.05,e[1]+.014,.143,.044]],[8,8,10],9,14);});
+   return{
+    pK:fig({hip:[-.28,.4],ch:[-.02,.8],hd:[.14,1.1],kn:[[-.08,.09,.2],[.16,.48,.2]],ft:[[-.5,0,.2],[.2,0,.2]],el:[[.2,.56,.24],[.2,.56,.24]],ha:[[.46,.42,.06],[.4,.42,.07]]}),
+    pU:fig({hip:[-.28,.44],ch:[-.14,.88],hd:[-.04,1.22],kn:[[-.08,.09,.2],[.16,.5,.2]],ft:[[-.5,0,.2],[.2,0,.2]],el:[[.12,.66,.27],[.0,1.22,.3]],ha:[[.2,.54,.2],[.06,1.58,.26]]}),
+    pC:fig({hip:[-.24,.66],ch:[.04,1.0],hd:[.2,1.28],kn:[[.12,.42,.2],[.04,.4,.22]],ft:[[.08,0,.2],[-.26,0,.24]],el:[[.2,.72,.38],[.2,.72,.38]],ha:[[.42,.5,.36],[.42,.5,.36]]}),
+    pJ:fig({hip:[-.24,.82],ch:[.08,1.12],hd:[.24,1.4],kn:[[.1,.46,.14],[-.2,.44,.16]],ft:[[.1,0,.15],[-.46,0,.18]],el:[[.24,.92,.27],[.24,.92,.27]],ha:[[.46,.8,.17],[.46,.8,.17]]}),
+    pS:fig({hip:[-.12,.86],ch:[-.02,1.28],hd:[.06,1.6],kn:[[-.04,.46,.13],[-.14,.45,.15]],ft:[[.02,0,.14],[-.3,0,.17]],el:[[.2,1.06,.26],[.2,1.06,.26]],ha:[[.44,.98,.16],[.44,.98,.16]]}),
+    gun:mesh(()=>{tube([[-.12,0,0],[.1,0,0]],.062,[200,30,34],14,10);tube([[.1,0,0],[.3,0,0]],.036,[150,152,160],14,9);tube([[.28,0,0],[.35,0,0]],.05,[60,62,70],14,9);tube([[-.04,-.04,0],[-.07,-.17,0]],.03,[26,27,30],0,7);tube([[-.1,-.02,0],[-.35,-.2,.1],[-.6,-.41,.3],[-1.3,-.42,.5]],.018,[235,190,40],0,6)}),
+    jack:mesh(()=>{const k=[225,226,230];for(const s of[-1,1]){tube([[.46,.8,s*.17],[.62,.5,s*.15],[.8,.13,s*.13],[1.2,.1,s*.12]],.02,k,14,7);const n=12;for(const x of[.82,1.14]){const P=[];for(let i=0;i<n;i++){const a=i/n*6.283;P.push([x+Math.cos(a)*.08,.08+Math.sin(a)*.08])}plate(P,s*.17,.02,[20,20,22],0)}}tube([[.46,.8,-.17],[.46,.8,.17]],.024,[30,30,34],0,7);cube(1.08,.1,0,.26,.05,.42,[40,42,48],14);cube(1.12,.14,0,.14,.04,.3,[215,40,34],0)}),
+    lamp:mesh(()=>{tube([[0,0,0],[0,2.5,0]],.045,[60,62,70],14,8);tube([[0,2.5,0],[0,2.5,-1.7]],.035,[60,62,70],14,8);cube(0,2.12,-1.7,.1,.42,.5,[14,15,18],0);cube(0,0,0,.5,.05,.5,[40,42,48],0)}),
+    red:mesh(()=>{for(const s of[-1,1])for(const z of[-.12,.12])blob(s*.05,2.33,z-1.7,.02,.085,.085,[255,36,30],4)}),
+    grn:mesh(()=>{for(const s of[-1,1])for(const z of[-.12,.12])blob(s*.05,2.33,z-1.7,.02,.085,.085,[40,255,110],4)})}})(),}}
 
 // ---------- 글자 텍스처 ----------
 function atlas(){const c=document.createElement('canvas');c.width=c.height=1024;const x=c.getContext('2d');const row=(r,t,bg,fg,a=0,w=1024,fs=88)=>{x.fillStyle=bg;x.fillRect(a,r*128,w,128);x.fillStyle=fg;x.font=`400 ${fs}px "Black Han Sans",sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,a+w/2,r*128+70,w-20)};
@@ -776,7 +793,7 @@ function world(t,id){const ti=t.th,{hw,bar,br,cross}=t;
 }
 
 // ---------- 그리기 ----------
-let DTX,MTX,MFB,DC,PM,PS,PD,PP,TEX,LTX,SMT,SFB,CAR,PVAO,PBUF,glOK=false,rs=1,shQ=1,WC=[],camA=0,camY=0,snap=1,camMode=0,tNow=0,lk=0,wst=0;
+let DTX,MTX,MFB,DC,PM,PS,PD,PP,TEX,LTX,SMT,SFB,CAR,PVAO,PBUF,glOK=false,rs=1,shQ=1,WC=[],camA=0,camY=0,snap=1,pk=0,camMode=0,tNow=0,lk=0,wst=0;
 // 화질 단계: rs 해상도 배율, sh 그림자 지도 크기, f 먼 그림자, lod 정밀 차체를 쓰는 거리(m), vd 배경을 그리는 거리 배율
 const QL=[{rs:1,sh:2048,f:1,lod:60,vd:1},{rs:.86,sh:2048,f:1,lod:45,vd:1},{rs:.74,sh:1024,f:0,lod:32,vd:.85},{rs:.62,sh:1024,f:0,lod:22,vd:.7},{rs:.52,sh:0,f:0,lod:16,vd:.6}],QH={rs:1,sh:4096,f:1,lod:110,vd:1.25},QP={rs:.62,sh:1024,f:0,lod:20,vd:.65};
 let Q=QL[0],ql=0,SZ=0,SMT2,SFB2,LM2=null,fc=0,upT=0,upN=0,al_=1;
@@ -804,13 +821,52 @@ function dash(){if(!DC){DC=document.createElement('canvas');DC.width=384;DC.heig
  x.fillStyle=open?'#2be07a':T.op[si(me.p)]&&gapA(me)<=DG?'#12603a':'#1c1e23';x.fillRect(268,126,96,38);x.fillStyle=open?'#04140b':'#dfe5ec';x.font='800 30px '+f;x.fillText('DRS',316,147);x.fillStyle='#1c1e23';x.fillRect(22,150,96,12);x.fillStyle='#ff3434';x.fillRect(22,150,96*br,12);
  const b=(y,v,c,t)=>{x.fillStyle='#1c1e23';x.fillRect(74,y,288,20);x.fillStyle=c;x.fillRect(74,y,288*clamp(v,0,1),20);x.fillStyle='#8f96a3';x.font='600 24px '+f;x.textAlign='left';x.fillText(t,20,y+12)};b(188,th,'#2be07a','THR');b(220,1-me.w,TY[me.ty??1][1],'TYR');
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,DC)}
+// ---------- 피트 정차 동작 ----------
+// 시간 t는 0초 도착, 2.5초 출발 기준. 잭으로 들고, 너트를 풀고, 헌 바퀴를 빼고, 새 바퀴를 끼우고, 조이고, 내린다
+const kt=(t,...K)=>{if(t<=K[0])return K[1];for(let i=2;i<K.length;i+=2)if(t<K[i]){const u=(t-K[i-2])/(K[i]-K[i-2]),e=u*u*(3-2*u);return K[i-1]+(K[i+1]-K[i-1])*e}return K[K.length-1]};
+const liftT=t=>.085*kt(t,.2,0,.36,1,1.95,1,2.12,0);
+function svcTick(c,dt){
+ const q=c.pit?rel(c):0;
+ if(!c.pit&&!c.PM)return;
+ if(c.pit&&c.s<.003&&st!='menu'&&!(c.sv>=2.5)){if(!(c.sv>=0)){c.sv=0;c.oty=c.ty??1}const o=c.sv;c.sv=c.need?Math.max(o,c.pt/c.need*2.5):Math.min(2.49,o+dt);if(c==me)for(const g of[.16,1.33])if(o<g&&c.sv>=g)gunS()}
+ else if(c.sv>=0){c.sv=Math.max(2.5,c.sv)+dt;if(c.sv>4.6){c.sv=undefined;c.PM=null;return}}
+ else{c.sv=-1;c.PM=null;if(!c.pit||c.done||q<PLIM||c.bx-q>70||q>c.bx){c.sv=undefined;return}}
+ // 크루가 서는 기준: 도착 전에는 정차할 자리, 도착 뒤에는 차가 선 자리
+ const X=1.9*(T.ps||1),B=c.sv>=2.5&&c.PM?null:c.sv>=0?c.M:(()=>{const a=at(c.p+(c.bx-.4-q)*SEG,X);return pose(a.o,a.h,a.g,0)})();
+ if(B){if(!c.PM)c.PM=new Float32Array(B);else for(let i=0;i<16;i++)c.PM[i]=lerp(c.PM[i],B[i],Math.min(1,dt*12))}
+ if(c.sv>=0&&c.sv<2.5){const l=liftT(c.sv);c.M=new Float32Array(c.M);c.M[13]+=l}
+}
+const gunS=()=>{if(!ac||!set.snd)return;for(const k of[0,.05]){const t=ac.currentTime+k,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(520+k*900,t+.2);o.frequency.linearRampToValueAtTime(260,t+.32);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.35)}};
+const hubOn=c=>!(c.sv>=.45&&c.sv<1.25);
+function crew(go,u,c,lite){
+ const M=c.PM,t=Math.max(0,c.sv),wait=c.sv<0,ps=T.ps||1,L=c.sv<2.5?liftT(t):0,P=(x,y,z,a,m,sp=0)=>{gl.uniformMatrix4fv(u.M,false,part(M,x,y,z,a,sp));go(m)},bob=i=>wait?Math.sin(tNow*2.2+i*1.7)*.03:0;
+ const tc=k=>u.TC&&gl.uniform3fv(u.TC,rgb(TY[k][1]).map(v=>v/255)),nw=c==me&&!c.done&&c.pq?c.pq-1:c.ty??1;
+ let n=0;for(const s of[-1,1])for(const f of[1,0]){n++;const d=f?1:-1,x0=f?1.75:-1.65,z0=f?.81:.765,W=f?CAR.wf:CAR.wr,w=f?.14:.187;
+  // 헌 바퀴와 새 바퀴의 길
+  const ox=d*kt(t,.5,0,.9,.82),oz=kt(t,.45,0,.62,.5,.92,.98),nx=-d*kt(t,.8,.85,1.08,0),nz=kt(t,.82,.98,1.08,.48,1.25,0);
+  if(t>=.45&&!wait){tc(c.oty??1);P(x0+ox,.357+lerp(L,.11,Math.min(1,oz*1.5)),s*(z0+oz),0,W)}
+  if(t<1.25){tc(nw);P(x0+nx,.357+lerp(L,.11,Math.min(1,nz*1.5)),s*(z0+nz),0,W)}
+  // 너트 담당
+  const gz=kt(t,0,1.32,.15,.99,.42,.99,.54,1.5,1.18,1.5,1.32,.99,1.72,.99,1.9,1.3)+bob(n),up=t>1.8;P(x0,0,s*(z0+gz),-s*Math.PI/2,up?CAR.pU:CAR.pK);
+  if(!up){const on=t>.15&&t<.42||t>1.32&&t<1.72,j=on?rnd(-.008,.008):0;P(x0+j,.42+L*.5+j,s*(z0+gz-.46),-s*Math.PI/2,CAR.gun);if(on&&u.TC&&!lite&&Math.random()<.35){const h=part(M,x0,.44,s*(z0+w),0,0);puff([h[12],h[13],h[14]],[rnd(-2.5,2.5),rnd(.5,3),rnd(-2.5,2.5)],.035,0,1,.28,[1.6,.9,.35],1)}}
+  // 빼는 사람, 끼우는 사람: 늘 자기 바퀴를 바라본다
+  const man=(mx,mz,wx,wz)=>P(mx,0,s*mz,Math.atan2(s*(wz-mz),wx-mx),CAR.pC);
+  man(x0+ox+d*kt(t,.28,.98,.45,.46,.7,.2,.92,0),z0+kt(t,.28,1.25,.45,.62,.62,1.02,.92,1.45)+bob(n+4),x0+ox,z0+oz);
+  man(x0+nx-d*kt(t,.8,0,1.08,.3,1.25,.46,1.55,1),z0+kt(t,.8,1.45,1.08,1,1.25,.64,1.55,1.35)+bob(n+8),x0+nx,z0+nz)}
+ tc(c.ty??1);
+ // 앞뒤 잭, 차를 잡아 주는 두 사람, 신호등
+ const fx=kt(t,0,4.35,.2,3.78,2.14,3.78,2.3,4.15),fz=ps*kt(t,2.2,0,2.5,1.95),fl=kt(t,.16,.1,.34,0,1.95,0,2.12,.1);P(fx,0,fz,Math.PI,CAR.pJ);P(fx,0,fz,Math.PI,CAR.jack,fl*-.4);
+ const rx=-kt(t,0,4.2,.2,3.62,2.14,3.62,2.36,4.4);P(rx,0,0,0,CAR.pJ);P(rx,0,0,0,CAR.jack,fl*-.4);
+ for(const s of[-1,1])P(-.35,0,s*(kt(t,0,1.5,.2,1.2,2.1,1.2,2.4,1.9)+bob(s)),-s*Math.PI/2,CAR.pS);
+ P(4.9,0,ps*1.7,ps>0?0:Math.PI,CAR.lamp);P(4.9,0,ps*1.7,ps>0?0:Math.PI,c.sv>=2.46?CAR.grn:CAR.red);
+}
 function draw(dt=1/60){
  if(!glOK||gl.isContextLost())return;tNow+=dt;
  const L=T.lt,N=T.N,mine=!me.ai;
  // 차 위치
  for(const c of cars){const ip=al_<1&&c.pp!=null&&Math.abs(c.p-c.pp)<2000,q=ip?at(lerp(c.pp,c.p,al_),lerp(c.px,c.x,al_)):at(c.p,c.x);let y,ro,pi=q.g;
   if(c==me&&mine){y=q.h+(c.pit?0:ip?lerp(c.pk,c.psi,al_):c.psi)+c.st*.02+sl*.42;ro=-roll*.011;pi-=pitch*.014}else{y=q.h+(c.st||0)*.05+(c.net&&!c.pit?c.psi||0:0);ro=0}
-  c.q=q;c.wa=((c.wa||0)-(c.s*93-(c.bk||0))*dt/.36)%6.2832;const j=c.s*.012*(RM?0:1);c.M=pose([q.o[0],q.o[1]+(c==me?rnd(-j,j)*.7+(kerb&&mine?rnd(0,.02):0):0),q.o[2]],y,pi,ro);c.y=y}
+  c.q=q;c.wa=((c.wa||0)-(c.s*93-(c.bk||0))*dt/.36)%6.2832;const j=c.s*.012*(RM?0:1);c.M=pose([q.o[0],q.o[1]+(c==me?rnd(-j,j)*.7+(kerb&&mine?rnd(0,.02):0):0),q.o[2]],y,pi,ro);c.y=y;svcTick(c,dt)}
  // 카메라
  const m=me.q,as=W/H;let da=m.h+(mine&&!me.pit?me.psi*.45:0)-camA;da=Math.atan2(Math.sin(da),Math.cos(da));camA+=snap||Math.abs(da)>1.5?da:da*Math.min(1,dt*6.5);camY=snap||Math.abs(camY-m.o[1])>6?m.o[1]:lerp(camY,m.o[1],Math.min(1,dt*9));
  const cut0=snap,ck=camMode==2&&st!='menu';snap=0;let fov=(56+13*me.s*me.s)*Math.PI/180;if(as<.9)fov*=1.24;let eye,f,up=[0,1,0];const sk=shake&&!RM?shake*.006:0;
@@ -819,6 +875,7 @@ function draw(dt=1/60){
  else if(ck){const M=me.M,g=(x,y,z)=>[M[12]+M[0]*x+M[4]*y+M[8]*z,M[13]+M[1]*x+M[5]*y+M[9]*z,M[14]+M[2]*x+M[6]*y+M[10]*z];lk=lerp(lk,me.ai?0:clamp(me.st||0,-1,1)*(.1+.1*(1-me.s)),Math.min(1,dt*4));eye=g(-.07+.02*clamp(acc_,-1,.5),.885,0);f=nrm(vsub(g(12,-.2,12*Math.tan(lk)),eye));up=nrm([M[4],M[5],M[6]]);fov=(as<1?84:63+5*me.s)*Math.PI/180}
  else if(camMode==1&&st!='menu'){const M=me.M,g=(x,y)=>[M[12]+M[0]*x+M[4]*y,M[13]+M[1]*x+M[5]*y,M[14]+M[2]*x+M[6]*y];eye=g(-.42,1.24);f=nrm(vsub(g(12,.25),eye));up=nrm([M[4],M[5],M[6]]);fov*=1.1}
  else{const d=6.1-.5*pitch+me.s*.7,c=Math.cos(camA),s=Math.sin(camA);eye=[m.o[0]-c*d,camY+2.15-Math.sin(m.g)*d*.6,m.o[2]-s*d];f=nrm(vsub([m.o[0]+c*9,m.o[1]+.55+Math.sin(m.g)*9,m.o[2]+s*9],eye));if(!RM)up=nrm([s*roll*.006,1,-c*roll*.006])}
+ pk=lerp(pk,me.sv>=0&&me.sv<2.5&&camMode==0&&st!='menu'&&!RM?1:0,cut0?1:Math.min(1,dt*(me.sv<2.5?7:3.2)));if(pk>.002){const M=me.PM||me.M,ps=T.ps||1,o=(me.sv||0)*.32,X=4.7-o*2.2,Z=-ps*(4.2+o*.3),Y=2.75,e2=[M[12]+M[0]*X+M[8]*Z,M[13]+M[1]*X+M[9]*Z+Y,M[14]+M[2]*X+M[10]*Z],f2=nrm(vsub([M[12]+M[0]*.15,M[13]+.5,M[14]+M[2]*.15],e2)),e=pk*pk*(3-2*pk);eye=eye.map((v,i)=>lerp(v,e2[i],e)+(i==1?Math.sin(e*Math.PI)*1.9:0));f=nrm(f.map((v,i)=>lerp(v,f2[i],e)));fov=lerp(fov,as<1?1.35:1.02,e)}
  if(sk){eye[1]+=rnd(-sk,sk);eye[0]+=rnd(-sk,sk)}
  const VW=look(eye,f,up),VP=mul(persp(fov,as,ck?.05:.12,4200),VW);net.tags(VP);
  // 그림자
@@ -829,14 +886,14 @@ function draw(dt=1/60){
  const go=m=>{gl.bindVertexArray(m.v);gl.drawArrays(gl.TRIANGLES,0,m.n)};
  const drawCar=(u,c,far)=>{gl.uniformMatrix4fv(u.M,false,c.M);go(CAR.b[c.c][far?1:0]);if(!far){if(c!=me||!ck||u!=PM.u)go(CAR.hel);const th=c==me?(wst=lerp(wst,clamp(c.st||0,-1,1)*.95*SA()**.6-sl*.5,.35)):clamp((c.st||0),-1,1)*.5,ct=Math.cos(th),sn=Math.sin(th),X=[.96,-.28,0],Y0=[.28,.96,0],Y=[Y0[0]*ct,Y0[1]*ct,sn],Z=[-Y0[0]*sn,-Y0[1]*sn,ct],O=[.43,.735,0];gl.uniformMatrix4fv(u.M,false,mul(c.M,new Float32Array([...X,0,...Y,0,...Z,0,...O,1])));go(CAR.whl);
    for(const s of[-1,1]){const h=O.map((o,i)=>o-X[i]*-.008+Z[i]*s*.155-Y[i]*.012),e=[.05,.62,s*.24],F=vsub(h,e),n=nrm(crs(nrm(F),[0,1,0])),v=crs(n,nrm(F));gl.uniformMatrix4fv(u.M,false,mul(c.M,new Float32Array([...F,0,...v.map(a=>a*.034),0,...n.map(a=>a*.034),0,...e,1])));go(CAR.arm)}gl.uniformMatrix4fv(u.M,false,c.M)}if(far){go(CAR.ws);gl.uniformMatrix4fv(u.M,false,part(c.M,-2.36,.89,0,0,0));go(CAR.flap1);return}
-  const sa=clamp((c.st||0)*.22*(c==me?SA():1)-(c==me?sl*.4:0),-.4,.4);for(const s of[-1,1]){gl.uniformMatrix4fv(u.M,false,part(c.M,1.75,.357,s*.81,sa,c.wa));go(CAR.wf);gl.uniformMatrix4fv(u.M,false,part(c.M,-1.65,.357,s*.765,0,c.wa));go(CAR.wr)}
+  const sa=clamp((c.st||0)*.22*(c==me?SA():1)-(c==me?sl*.4:0),-.4,.4);if(!(c.sv>=0)||hubOn(c))for(const s of[-1,1]){gl.uniformMatrix4fv(u.M,false,part(c.M,1.75,.357,s*.81,sa,c.wa));go(CAR.wf);gl.uniformMatrix4fv(u.M,false,part(c.M,-1.65,.357,s*.765,0,c.wa));go(CAR.wr)}
   c.fl=lerp(c.fl||0,(c==me&&mine?open:c.dr)?1:0,.16);gl.uniformMatrix4fv(u.M,false,part(c.M,-2.36,.89,0,0,c.fl*.5));go(CAR.flap)};
  if(cut0)LM2=null;
  // 먼 그림자는 배경만, 여섯 프레임에 한 번 그린다
  if(shQ&&Q.f&&(!LM2||fc%6==0)){const R=210,k=2*R/2048,c=[m.o[0]+Math.cos(camA)*130,m.o[1],m.o[2]+Math.sin(camA)*130],v=new Float32Array(LV);v[12]=-Math.round(dot(LV.x,c)/k)*k;v[13]=-Math.round(dot(LV.y,c)/k)*k;v[14]=-dot(S,c)-400;LM2=mul(ortho(R,20,800),v);
   gl.bindFramebuffer(gl.FRAMEBUFFER,SFB2);gl.viewport(0,0,2048,2048);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(PD.p);gl.uniformMatrix4fv(PD.u.LM,false,LM2);gl.uniformMatrix4fv(PD.u.M,false,ID);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.6,4);for(const w of WC)if(!w.far&&Math.hypot(w.c[0]-c[0],w.c[2]-c[2])<w.r+R*1.2)go(w);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
  if(shQ){gl.bindFramebuffer(gl.FRAMEBUFFER,SFB);gl.viewport(0,0,SZ,SZ);gl.clear(gl.DEPTH_BUFFER_BIT);gl.useProgram(PD.p);gl.uniformMatrix4fv(PD.u.LM,false,LM);gl.uniformMatrix4fv(PD.u.M,false,ID);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.6,4);
-  for(const w of WC)if(!w.far&&Math.hypot(w.c[0]-sc[0],w.c[2]-sc[2])<w.r+SR*1.3)go(w);for(const c of cars)if(Math.hypot(c.q.o[0]-sc[0],c.q.o[2]-sc[2])<60&&(c==me||st!='menu'))drawCar(PD.u,c,c!=me);gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
+  for(const w of WC)if(!w.far&&Math.hypot(w.c[0]-sc[0],w.c[2]-sc[2])<w.r+SR*1.3)go(w);for(const c of cars)if(Math.hypot(c.q.o[0]-sc[0],c.q.o[2]-sc[2])<60&&(c==me||st!='menu')){drawCar(PD.u,c,c!=me&&!(c.sv>=0));if(c.PM)crew(go,PD.u,c,1)}gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null)}
  fc++;
  gl.viewport(0,0,W,H);gl.clear(gl.DEPTH_BUFFER_BIT);
  const com=u=>{gl.uniform3fv(u.ZN,L.z);gl.uniform3fv(u.HR,L.h);gl.uniform3fv(u.S,S);gl.uniform3fv(u.SC,L.c);gl.uniform1f(u.T,tNow%600);gl.uniform1f(u.NT,T.nt)};
@@ -846,8 +903,8 @@ function draw(dt=1/60){
  const cs=cars.map(c=>[Math.hypot(...vsub(c.q.o,eye)),c]).sort((a,b)=>a[0]-b[0]);
  const paint=c=>{const tm=TEAMS[c.c];for(const[k,v]of[['C1','c1'],['C2','c2'],['C3','c3'],['CA','ac']])gl.uniform3fv(u[k],rgb(tm[v]).map(v=>v/255));gl.uniform1f(u.ROW,c.c);gl.uniform1f(u.PT,tm.pt);gl.uniform1f(u.GLS,tm.g);};
  for(const[d,c]of cs){if(d>900||!vis(c.q.o,4))continue;paint(c);gl.uniform1f(u.MR,c==me&&ck?1:0);gl.uniform3fv(u.TC,rgb(TY[c.ty??1][1]).map(v=>v/255));
-  const hv=c==me&&mine?(br>.1||th<.1)&&c.s>.1:c.s<(c.ls||0)-1e-5;gl.uniform1f(u.RL,c.pit||st=='grid'||hv?(tNow*8%1<.5?1:.12):.25);c.ls=c.s;if(st=='menu'&&c!=me&&d<24)continue;drawCar(u,c,d>Q.lod);
-  if(c==me&&c.pit&&c.s==0)for(const[x,z,h]of[[2.1,1.5,-1.9],[1.4,-1.5,1.9],[-1.3,1.55,-1.6],[-2,-1.55,1.6],[3.5,0,Math.PI]]){gl.uniformMatrix4fv(u.M,false,part(c.M,x,0,z,h,0));go(CAR.man)}}
+  const hv=c==me&&mine?(br>.1||th<.1)&&c.s>.1:c.s<(c.ls||0)-1e-5;gl.uniform1f(u.RL,c.pit||st=='grid'||hv?(tNow*8%1<.5?1:.12):.25);c.ls=c.s;if(st=='menu'&&c!=me&&d<24)continue;drawCar(u,c,d>Q.lod&&!(c.sv>=0));
+  if(c.PM&&d<160)crew(go,u,c,c!=me)}
  gl.uniformMatrix4fv(u.M,false,ID);WC.filter(w=>w.far||ds(w)-w.r<w.lim*Q.vd&&vis(w.c,w.r)).sort((a,b)=>(a.far||0)-(b.far||0)||ds(a)-ds(b)).forEach(go);
  // 바닥 그림자, 스키드 마크, 연기, 불빛
  const B=[],pv=(p,a,b,c)=>B.push(p[0],p[1],p[2],a,b,c[0],c[1],c[2],c[3]),qd=(a,b,c,d,k,fl)=>{const t=fl?[0,0,0,0,0,0,0,0]:[-1,-1,1,-1,1,1,-1,1];pv(a,t[0],t[1],k);pv(b,t[2],t[3],k);pv(c,t[4],t[5],k);pv(a,t[0],t[1],k);pv(c,t[4],t[5],k);pv(d,t[6],t[7],k)};
@@ -892,7 +949,7 @@ let wIdx=-1;
 function load(i){T=TR[i];pits(T);if(glOK&&wIdx!=i){freeWorld();WC=world(T,i);wIdx=i;LM2=null;warm=90}skids.length=pts.length=0;mmB=mk(240,180,c=>{c.translate(8,12);c.scale(.7,.74);c.lineJoin='round';const p=new Path2D(path(T,6));c.strokeStyle='#fff';c.lineWidth=8;c.stroke(p)})}
 const solo=()=>!!set.solo&&!net.on,lapN=()=>laps==99?'무제한':laps+'랩';
 const baseK=(trk,dif,laps)=>[1.025,.995,1.008,.972,.99][trk]*([.87,.925,.97,.75][dif]||.925)*(laps>=8?(trk==3?.94:.957):laps>=5?.98:1);
-function reset_(){time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
+function reset_(){document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
 function grid(demo){
  // 팀 열한 곳이 한 대씩. 출발 순위는 메뉴에서 고르고, 상대는 빠른 순서로 선다
  if(!demo&&net.on){time=0;net.line();reset_();return}
@@ -914,11 +971,11 @@ const kf=(i,x)=>clamp(1-x*7*T.cu[i]/(330*SM),.5,1.7);
 // 피트 레인: 예약한 차는 입구에서 자동으로 들어가 제한 속도로 달리고, 자기 자리에서 타이어를 간다
 function pitLane(c,dt){
  const q=rel(c);if(!c.pit){if(!c.pq||q<PIN||q>PIN+25||Math.floor(c.p/T.L)+1>=laps)return false;c.pit=1;c.done=0;c.pt=0}
- const tg=q>PLIM&&q<POUT?PSP:q<=PLIM?Math.sqrt(PSP**2+(PLIM-q)*.0286*.42):1,ps=T.ps||1,bx_=c.bx,tx=ps*(q>POUT?.75:Math.abs(q-bx_)<13?1.95:1.46);
+ let tg=q>PLIM&&q<POUT?PSP:q<=PLIM?Math.sqrt(PSP**2+(PLIM-q)*.0286*.42):1;if(!c.done&&q<c.bx)tg=Math.min(tg,Math.max(.022,Math.sqrt(26*Math.max(0,c.bx-.5-q)*SM)/93.06));const ps=T.ps||1,bx_=c.bx,tx=ps*(q>POUT?.75:Math.abs(q-bx_)<13?1.95:1.46);
  c.x+=clamp((tx-c.x)*2.4,-1.1,1.1)*dt*Math.min(1,c.s*4);c.st=lerp(c.st,clamp((tx-c.x)*1.2,-1,1),dt*6);
- if(!c.done&&q>=bx_-.5&&q<POUT){c.s=0;c.pt+=dt;if(!c.need)c.need=rnd(2.1,2.9);if(c.pt>c.need){c.done=1;c.w=0;if(c.me){c.ty=c.pq-1;c.stops++;say('교체 '+c.need.toFixed(1)+'초')}c.need=0}return true}
- c.s=c.s<tg?Math.min(tg,c.s+cap(c.s)*dt):Math.max(tg,c.s-.5*dt);c.p+=c.s*V*dt;
- if(q>POUT+12&&(Math.abs(c.x)<.93||q>POUT+45)){c.pit=0;c.pq=0}
+ if(!c.done&&q>=bx_-.5&&q<POUT){c.s=0;c.pt+=dt;if(c.me){say(c.pt.toFixed(1)+'초',.3);document.body.classList.toggle('pitin',camMode!=2)}if(!c.need)c.need=rnd(2.1,2.9);if(c.pt>c.need){c.done=1;c.w=0;if(c.me){c.ty=c.pq-1;c.stops++;say('교체 '+c.need.toFixed(1)+'초')}c.need=0}return true}
+ c.s=c.s<tg?Math.min(tg,c.s+cap(c.s)*dt):Math.max(tg,c.s-(q>PLIM-12&&!c.done?1:.5)*dt);c.p+=c.s*V*dt;
+ if(c.me&&q>bx_+20)document.body.classList.remove('pitin');if(q>POUT+12&&(Math.abs(c.x)<.93||q>POUT+45)){c.pit=0;c.pq=0}
  return true}
 function ai(c,dt){
  const lp=Math.floor(c.p/T.L);if(lp==c.pl&&st!='menu'&&!c.me){c.pq=2;c.pl=-1}
