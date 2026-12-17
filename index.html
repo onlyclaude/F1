@@ -157,6 +157,9 @@ body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
    <div><b>다운포스</b><p>날개가 공기로 차를 바닥에 누르는 힘입니다. 날개를 세우면(5) 빠른 코너를 더 빨리 돌지만 공기 저항이 커져 직선이 느려집니다. 눕히면(1) 반대가 됩니다. 속도가 빠를수록 효과가 커서 느린 코너에서는 차이가 작습니다.</p><p>몬자처럼 직선이 긴 서킷은 1, 모나코처럼 코너가 많은 서킷은 5가 어울립니다.</p></div>
    <div><b>토</b><p>위에서 봤을 때 앞바퀴가 안이나 바깥으로 틀어진 정도입니다. 앞쪽이 모이면 토인(1~2), 벌어지면 토아웃(4~5)입니다.</p><p>토인은 직진이 안정적이고 타이어가 오래갑니다. 토아웃은 코너에 날카롭게 들어가지만 뒤가 쉽게 미끄러지고 타이어가 빨리 닳습니다. 처음에는 2~3을 추천합니다.</p></div>
    <svg viewBox="0 0 120 130" role="img" aria-label="위에서 본 앞바퀴 방향"><path d="M60 14v96M30 46h60" stroke="#fff" stroke-width="5" fill="none"/><path d="M60 6l-9 16h18z" fill="#fff"/><rect id="wl" x="17" y="24" width="18" height="44" rx="5" fill="#15161a"/><rect id="wr_" x="85" y="24" width="18" height="44" rx="5" fill="#15161a"/><text id="tt" x="60" y="127" text-anchor="middle" fill="#fff" font-size="15" font-weight="700"></text></svg></div></details>
+  <details class="ex"><summary>타이어 마모 설명</summary><div class="ex2 ex3">
+   <div><b>닳을수록</b><p>코너가 느려지고 제동 거리가 길어집니다. 브레이크를 세게 밟으면 바퀴가 쉽게 잠기고, 코너에서 가속하면 뒤가 잘 미끄러집니다. 미끄러지면 타이어가 더 빨리 닳습니다.</p><p>바퀴가 잠긴 채 달리면 한쪽이 평평하게 깎여(플랫스팟) 교체할 때까지 차가 떨립니다.</p></div>
+   <div><b>남은 양</b><p>50% 아래: 접지력 감소가 느껴집니다.<br>30% 아래: 성능이 급격히 떨어집니다.<br>5% 아래: 언제든 펑크가 날 수 있습니다. 펑크가 나면 시속 120km 정도로만 달리고, 피트 예약이 자동으로 됩니다.</p></div></div></details>
   <details class="ex"><summary>출발 클러치 설명</summary><div class="ex2 ex3">
    <div><b>클러치란</b><p>엔진과 바퀴를 이었다 끊는 장치입니다. 멈춰 있는 바퀴에 빠르게 도는 엔진을 바로 이으면 바퀴가 헛돌거나 힘이 모자랍니다. 그래서 끊은 채 회전수를 맞춰 두고, 신호가 꺼질 때 잇습니다.</p></div>
    <div><b>쓰는 법</b><p>1. 빨간불이 켜지는 동안 엔터를 누르고 있습니다.<br>2. 그대로 왼쪽 Shift와 W를 함께 눌러 회전수를 초록 칸에 맞춥니다.<br>3. 불이 모두 꺼지면 엔터를 뗍니다.<br>4. 출발하면 Shift를 떼고 W만 누릅니다.</p></div>
@@ -1092,7 +1095,7 @@ function pitLane(c,dt){
  const q=rel(c);if(!c.pit){if(!c.pq||q<PIN||q>PIN+25||Math.floor(c.p/T.L)+1>=laps)return false;c.pit=1;c.done=0;c.pt=0}
  let tg=q>PLIM&&q<POUT?PSP:q<=PLIM?Math.sqrt(PSP**2+(PLIM-q)*.0286*.42):1;if(!c.done&&q<c.bx)tg=Math.min(tg,Math.max(.022,Math.sqrt(26*Math.max(0,c.bx-.5-q)*SM)/93.06));const ps=T.ps||1,bx_=c.bx,tx=ps*(q>POUT?.75:Math.abs(q-bx_)<13?1.95:1.46);
  c.x+=clamp((tx-c.x)*2.4,-1.1,1.1)*dt*Math.min(1,c.s*4);c.st=lerp(c.st,clamp((tx-c.x)*1.2,-1,1),dt*6);
- if(!c.done&&q>=bx_-.5&&q<POUT){c.s=0;c.pt+=dt;if(c.me){say(c.pt.toFixed(1)+'초',.3);document.body.classList.toggle('pitin',camMode!=2)}if(!c.need)c.need=rnd(2.1,2.9);if(c.pt>c.need){c.done=1;c.w=0;if(c.me){c.ty=c.pq-1;c.stops++;say('교체 '+c.need.toFixed(1)+'초')}c.need=0}return true}
+ if(!c.done&&q>=bx_-.5&&q<POUT){c.s=0;c.pt+=dt;if(c.me){say(c.pt.toFixed(1)+'초',.3);document.body.classList.toggle('pitin',camMode!=2)}if(!c.need)c.need=rnd(2.1,2.9);if(c.pt>c.need){c.done=1;c.w=0;c.pu=c.fs=c.fsm=0;if(c.me){c.ty=c.pq-1;c.stops++;say('교체 '+c.need.toFixed(1)+'초')}c.need=0}return true}
  c.s=c.s<tg?Math.min(tg,c.s+cap(c.s)*dt):Math.max(tg,c.s-(q>PLIM-12&&!c.done?1:.5)*dt);c.p+=c.s*V*dt;
  if(c.me&&q>bx_+20)document.body.classList.remove('pitin');if(q>POUT+12&&(Math.abs(c.x)<.93||q>POUT+45)){c.pit=0;c.pq=0}
  return true}
@@ -1100,7 +1103,7 @@ function ai(c,dt){
  const lp=Math.floor(c.p/T.L);if(lp==c.pl&&st!='menu'&&!c.me){c.pq=2;c.pl=-1}
  if(pitLane(c,dt))return;
  c.w=Math.min(1,c.w+c.s*V*dt/T.L*.12);
- const i=si(c.p),e=T.hw[i]/7,k=kf(i,c.x),cu=T.cu[(i+12)%T.N];let tg=T.pr[(i+2)%T.N]*c.k*(1-.08*c.w),tx=T.xl[i]+c.ln*.22;
+ const i=si(c.p),e=T.hw[i]/7,k=kf(i,c.x),cu=T.cu[(i+12)%T.N];let tg=T.pr[(i+2)%T.N]*c.k*(1-.09*c.w-Math.max(0,c.w-.7)*.3),tx=T.xl[i]+c.ln*.22;
  for(const o of cars){if(o==c||o.pit)continue;const d=o.p-c.p;
   if(d>900&&d<5000&&!T.cu[i]&&Math.abs(o.x-c.x)<.3)tg+=.02;
   if(d>0&&d<2600&&o.s<c.s+.04&&Math.abs(o.x-c.x)<.42){tx=o.x>0?o.x-.6:o.x+.6;if(d<1250&&Math.abs(o.x-c.x)<.32)tg=Math.min(tg,o.s*.97)}
@@ -1112,7 +1115,7 @@ function ai(c,dt){
 }
 // 지금 낼 수 있는 안전한 속도: 앞쪽 코너의 적정 속도에 타이어, 다운포스, 앞차를 반영한다
 let as_=0;
-function safe(c){const i=si(c.p),n=Math.round(3+c.s*9),d=(set.df-3)/2;let v=1.3;for(let k=1;k<=n;k++)v=Math.min(v,T.pr[(i+k)%T.N]);v*=.935*(1-.1*c.w)*TY[c.ty][2]**.5*(1+.03*d*Math.min(1,v*1.6));
+function safe(c){const i=si(c.p),n=Math.round(3+c.s*9),d=(set.df-3)/2;let v=1.3;for(let k=1;k<=n;k++)v=Math.min(v,T.pr[(i+k)%T.N]);v*=.935*(1-.1*c.w)*TY[c.ty][2]**.5*(1+.03*d*Math.min(1,v*1.6))*(1-Math.max(0,c.w-.7)*.36);if(c.pu)v=Math.min(v,.36);
  if(set.auto)for(const o of cars){const g=o.p-c.p;if(o!=c&&!o.pit&&g>0&&g<950+Math.max(0,c.s-o.s)*V*.7&&Math.abs(o.x-c.x)<.24)v=Math.min(v,o.s+.01)}return v}
 // 조향각 단계: 앞바퀴가 꺾이는 최대 각도와 꺾이는 빠르기
 const SA=()=>[.68,1,1.4][set.sa]||1;
@@ -1154,22 +1157,22 @@ function drive(dt){
  c.st+=clamp(dir-c.st,-dt*(dir?5.5*SA()**.4:8),dt*(dir?5.5*SA()**.4:8));const as=Math.abs(c.st);
  if(set.aw||touch)open=T.op[i]&&th>.95&&br==0&&!off&&c.s>.4&&(open||gapA(c)<=DG)?1:0;else if(br>0||th<.2||off)open=0;
  // 접지력
- const dF=(set.df-3)/2,tO=(set.toe-3)/2,ty=TY[c.ty],wf=1-.15*c.w-Math.max(0,c.w-.75)*.7;
+ const dF=(set.df-3)/2,tO=(set.toe-3)/2,ty=TY[c.ty],w_=Math.min(1,c.w),h_=w_*(.25+.75*w_),pu=c.pu||0,fs=c.fs||0,wf=(1-.12*c.w-Math.max(0,c.w-.7)*.48-.04*fs)*(pu?.6:1);
  const mu=ty[2]*wf*(off?.5:kerb?.94:1)*load_(T.kv[i],c.s);
  const G=(MECH*(1+.03*dF)+AERO*(1+.15*dF)*c.s*c.s*(open?.45:1)*(1-.2*dirty))*mu*(1+.014*tO)*(off?1:T.gr[i]);
  // 브레이크와 조향을 한꺼번에 크게 쓰면 앞바퀴가 잠긴다
- const fl=set.ba||set.auto?-1:br*.74+as*.5-(1.06-.03*tO);lock=lerp(lock,fl>0&&c.s>.12?1:0,Math.min(1,dt*10));
+ const fl=set.ba||set.auto?-1:br*.74+as*.5-(1.06-.03*tO-.27*h_);lock=lerp(lock,fl>0&&c.s>.12?1:0,Math.min(1,dt*10));
  // 코너 탈출에서 낮은 기어로 세게 밟으면 뒤가 미끄러진다
  const rp=c.s/GT[c.g],raw=POW*tq(rp)/GT[c.g],cp=cap(c.s)*mu;
- let over=Math.min(raw/cp,1.2)*.56*th+as*.5-(off?.8:.98)+.045*tO+.09*(SA()-1);
+ let over=Math.min(raw/cp,1.2)*.56*th+as*.5-(off?.8:.98)+.045*tO+.09*(SA()-1)+0.1*h_;
  if(set.auto&&!off)over=Math.min(over,.03);
- if(over>0&&c.s>.1)sl+=over*5*Math.sign(c.st)*dt;sl-=sl*(c.st*sl<0?7:3.2)*dt;sl=clamp(sl,-.9,.9);const asl=Math.abs(sl);
+ if(over>0&&c.s>.1)sl+=over*5*Math.sign(c.st)*dt;sl-=sl*(c.st*sl<0?7:3.2)*(1-0.25*h_)*dt;sl=clamp(sl,-.9,.9);const asl=Math.abs(sl);
  // 조향은 차의 방향을 바꾸고, 옆으로 움직이는 양은 그 방향에서 나온다. 키를 떼도 차는 부드럽게 바깥으로 흐른다
  const vm=Math.max(c.s*KM/3.6,.5),kr=cu/(330*SM)/kk,ff=kr?clamp(c.st*Math.sign(kr)*1.8,0,1):0,pm=Math.min(.3*SA(),11.5*SA()*Math.min(1,c.s*3.5)/vm);
- const kd=kr*ff+(c.st*pm-c.psi)*lerp(Math.abs(kr)>.0015?2.2:4,6,as)/vm;
+ const kd=kr*ff+(c.st*pm-c.psi)*lerp(Math.abs(kr)>.0015?2.2:4,6,as)/vm+pu*.0011;
  const km=Math.min(.16,12.6*G*Math.sqrt(1-(.68*br)**2)*(1-.4*lock)*(1-.35*asl)/(vm*vm));
  us=lerp(us,c.s>.15&&Math.abs(kd)>km*1.04?1:0,Math.min(1,dt*8));
- c.kp=lerp(c.kp,clamp(kd,-km,km),Math.min(1,dt*(15-5*c.s)*(1+.28*tO)));
+ c.kp=lerp(c.kp,clamp(kd,-km,km),Math.min(1,dt*(15-5*c.s)*(1+.28*tO)*(1-0.2*h_)));
  c.psi=clamp(c.psi+(c.kp-kr)*vm*dt,-.9,.9);c.lat=vm*Math.sin(c.psi);c.vs=c.kp*vm*vm/12.6;
  c.x+=c.lat/7*dt;
  // 앞뒤 방향 힘
@@ -1178,16 +1181,20 @@ function drive(dt){
  let a=0;if(cutT<=0)a+=th*Math.min(raw,cp)*(spin>0?.35:lb>0?1.16:1)*(off?.6:1);
  a-=((open?DRS_*(1+.12*dF):DRC*(1+.18*dF))+.0035*Math.max(0,tO))*(1-.14*tow*(dirty?0:1))*c.s*c.s;
  if(th<.1)a-=.025+.045*Math.min(1.1,rp);if(rp>1.02)a-=.1;
- a-=br*brk(c.s)*Math.min(1,mu+.05)*(1-.18*lock);a-=asl*.16*c.s;a-=as*as*.018*c.s;
+ a-=br*brk(c.s)*Math.min(1,mu+.05)*(1-.18*lock)*(1-.11*w_);if(pu){if(c.s>.36&&a>0)a=0;a-=.5*clamp((c.s-.36)*5,0,1)}a-=asl*.16*c.s;a-=as*as*.018*c.s;
  if(off)a-=(trap?.42:.16)*Math.min(1,c.s*2.4);
  a-=(T.yy[(i+1)%N]-T.yy[i])/SEG*.15;
  c.s=Math.max(0,c.s+a*dt);if(off&&gas&&c.s<.12)c.s=.12;
- c.w=Math.min(1.1,c.w+(c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*dt);
+ c.w=Math.min(1.1,c.w+(c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt);
+ if(lock>.5){c.fs=Math.min(1,fs+(.22+.4*w_)*c.s*dt);if(c.fs>.25&&!c.fsm){c.fsm=1;say('플랫스팟! 바퀴가 떨립니다')}}
+ // 다 닳은 타이어는 언제든 터질 수 있다: 95%부터 위험이 생기고 닳을수록 커진다
+ if(!pu&&c.w>.95&&c.s>.25&&Math.random()<((c.w-.95)/.15)**2*.03*dt*(kerb?3:1))puncture();
+ if(pu&&c.s>.05&&Math.random()<dt*26){const M_=c.M;if(M_){const z=pu*.85,o=[M_[12]+M_[0]*1.75+M_[8]*z,M_[13]+.06,M_[14]+M_[2]*1.75+M_[10]*z];puff(o,[rnd(-2,2),rnd(.5,2.5),rnd(-2,2)],.03,0,1,rnd(.15,.4),[1.7,.95,.35],1);if(Math.random()<.4)puff(o,[rnd(-1,1),rnd(.4,1.4),rnd(-1,1)],.1,1.1,.45,.6,[.06,.06,.07])}}
  skid=Math.max(lock,asl>.12?Math.min(1,asl*2.5):0)*(c.s>.1?1:0);
  const LM_=T.lim[c.x>0?1:0][i];if(Math.abs(c.x)>LM_&&(Math.abs(c.x)<LM_+.6||Math.abs(c.x)>2.15)){
   // 벽: 비스듬히 스치면 조금, 정면에 가깝게 부딪히면 크게 느려진다
   const sg=Math.sign(c.x),vn=Math.max(0,c.lat*sg);c.x=sg*LM_;if(vn>1.2){dent(vn);c.s*=1-clamp(vn*.028,.02,.5);shake=Math.max(shake,Math.min(12,vn));hitW=sg*Math.min(1,vn/6);sl+=-sg*clamp(vn*.02,0,.3)}c.s-=c.s*.22*dt;c.psi=-sg*Math.min(.06,Math.abs(c.psi)*.3);hitW=hitW||sg*.25}
- if(off&&c.s>.1)shake=Math.max(shake,2.5);else if(kerb)shake=Math.max(shake,.8*c.s);else if(lock>.5)shake=Math.max(shake,1.2);
+ shake=Math.max(shake,c.s*(fs*1.7+Math.max(0,w_-.6)*1.6+(pu?3.2:0)));if(off&&c.s>.1)shake=Math.max(shake,2.5);else if(kerb)shake=Math.max(shake,.8*c.s);else if(lock>.5)shake=Math.max(shake,1.2);
  c.p+=c.s*Math.cos(c.psi)*V*dt/kk}}
  acc_=lerp(acc_,(c.s-s0)/dt,Math.min(1,dt*9));
  for(const o of cars){if(o==c||o.pit||c.pit)continue;const d=o.p-c.p,dx=o.x-c.x;
@@ -1233,7 +1240,9 @@ function step(dt){
 }
 let snN=0,rT=0,dT=-9;
 // 벽에 부딪히면 벽을 향한 속도(m/s)에 비례해 타이어가 상한다. 이어지는 접촉은 한 번으로 친다
-function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5)}
+// 펑크: 시속 120km 정도로 느려지고 한쪽으로 쏠린다. 피트에서 갈아야 낫는다
+function puncture(){const c=me;if(c.pu||c.ai||c.pit)return;c.pu=Math.random()<.5?-1:1;c.w=Math.max(c.w,1);shake=9;sl+=c.pu*.25;clunk(70,.35,.4);clunk(2200,.5,.12,.05,1);const last=Math.floor(c.p/T.L)+1>=laps;if(!last&&!c.pq)c.pq=c.ty+1;say(last?'타이어 펑크! 끝까지 버티세요':'타이어 펑크! 피트로 들어갑니다',2.6)}
+function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5);if(me.w>.75&&v>4&&Math.random()<(me.w-.75)*2*Math.min(1,v/14))puncture()}
 
 // ---------- 계기판 ----------
 const mg=$('mm').getContext('2d');
@@ -1246,8 +1255,8 @@ function hud(){
  put('pos',String(rank().indexOf(me)+1));put('lap',clamp(Math.floor(me.p/T.L)+1,1,laps)+(laps==99?'':'/'+laps));
  put('cur',fmt(me.fin||Math.max(0,time-lapT0)));put('bst',recs[TR[set.trk].id]?'최고 '+fmt(recs[TR[set.trk].id]):'최고 기록 없음');
  put('kmh',String(Math.round(v)));put('gr',me.g<0?'R':String(me.g+1));$('gd').textContent=me.g<0?'':'단';const wz=T.op[i0]&&st=='race'&&!me.pit;$('wg').hidden=!(open||wz);$('wg').className='pl'+(open?' on':'');const ga=gapA(me),gt=ga==Infinity?'없음':ga>9.9?'9.9+':((ga>1?Math.ceil(ga*10):Math.floor(ga*10))/10).toFixed(1),dk=ga<=DG;put('gp_',gt);$('gp_').style.color=dk?'#3df08a':'';put('wg',open?'DRS 열림':!dk?(ga==Infinity?'DRS 불가, 앞차 없음':'DRS 불가, 앞차와 '+gt+'초'):set.aw||touch?'DRS 구간':'F를 눌러 DRS');$('wg').classList.toggle('no',!open&&!dk);
- const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];put('tn',ty[4]+' '+Math.round(lf*100)+'%'+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
- if(lf<.25&&!me.warn&&laps>3&&!me.ai){me.warn=1;say('타이어가 많이 닳았어요')}if(lf>.5)me.warn=0;
+ const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];$('tn').style.color=me.pu||lf<=.1?'#ff6b5e':lf<=.3?'#ffb02e':'';put('tn',ty[4]+' '+(me.pu?'펑크':Math.round(lf*100)+'%'+(lf<=.1?' 펑크 위험':lf<=.3?' 한계':(me.fs||0)>.25?' 플랫스팟':''))+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
+ if(!me.ai&&st=='race'&&!me.pit){const q=lf<=.1?3:lf<=.3?2:lf<=.5?1:0;if(q>(me.warn||0)&&msgT<=0&&!me.pu){me.warn=q;say(['','타이어 절반. 접지력이 떨어져요','타이어 한계! 제동이 길어지고 잘 미끄러져요','펑크 위험! 지금 피트로 들어가세요'][q],2.2)}else if(q<(me.warn||0)&&lf>.6)me.warn=0}
  mg.clearRect(0,0,240,180);mg.drawImage(mmB,0,0);
  for(const c of cars){const p=T.map[si(c.p)];mg.fillStyle=c==me?'#ffe14d':COL[c.c][1];mg.strokeStyle='#15161a';mg.lineWidth=2;mg.beginPath();mg.arc(8+p[0]*.7,12+p[1]*.74,c==me?10:6,0,7);mg.fill();mg.stroke()}
  const i=si(me.p);let nx=null,bd=1e9;for(const c of T.cor){const d=(c.i-i+T.N)%T.N;if(d<bd){bd=d;nx=c}if((i-c.i+T.N)%T.N<c.e-c.i){bd=-1;nx=c;break}}
