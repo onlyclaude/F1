@@ -934,8 +934,8 @@ function svcTick(c,dt){
  if(c.sv>=0&&c.sv<2.5){const t=c.sv,f=liftF(t),b=liftR(t),g=t>.16&&t<.42||t>1.33&&t<1.72;c.M=new Float32Array(c.M);c.M[13]+=(f*1.65+b*1.75)/3.4;c.M[1]+=(f-b)/3.4;c.M[9]+=g?Math.sin(t*95)*.0035:0}
 }
 let NB=null;// 소음으로 만드는 쿵, 펑 소리
-function clunk(f,d,v,dl=0,hi=0){if(!ac||!set.snd)return;if(!NB){NB=ac.createBuffer(1,ac.sampleRate*1.5|0,ac.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const t=ac.currentTime+dl,n=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();n.buffer=NB;q.type=hi?'highpass':'lowpass';q.frequency.setValueAtTime(hi?f:f*5,t);if(!hi)q.frequency.exponentialRampToValueAtTime(f,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(q).connect(g).connect(ac.destination);n.start(t,Math.random()*.3);n.stop(t+d+.02)}
-const gunS=()=>{if(!ac||!set.snd)return;for(const k of[0,.05]){const t=ac.currentTime+k,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(520+k*900,t+.2);o.frequency.linearRampToValueAtTime(260,t+.32);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.35)}};
+function clunk(f,d,v,dl=0,hi=0){if(!ac||!set.snd)return;if(!NB){NB=ac.createBuffer(1,ac.sampleRate*1.5|0,ac.sampleRate);const b=NB.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1}const t=ac.currentTime+dl,n=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();n.buffer=NB;q.type=hi?'highpass':'lowpass';q.frequency.setValueAtTime(hi?f:f*5,t);if(!hi)q.frequency.exponentialRampToValueAtTime(f,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+d);n.connect(q).connect(g).connect(ob);n.start(t,Math.random()*.3);n.stop(t+d+.02)}
+const gunS=()=>{if(!ac||!set.snd)return;nbst('highpass',3200,2400,.7,.34,.1);for(let k=0;k<9;k++)nbst('bandpass',2100+k*130,1500,5,.03,.22,.04+k*.03);for(const k of[0,.05]){const t=ac.currentTime+k,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(150,t);o.frequency.linearRampToValueAtTime(520+k*900,t+.2);o.frequency.linearRampToValueAtTime(260,t+.32);g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.001,t+.34);o.connect(g).connect(ob);o.start(t);o.stop(t+.35)}};
 const hubOn=c=>!(c.sv>=.45&&c.sv<1.25);
 function crew(go,u,c,lite){
  const M=c.PM,t=Math.max(0,c.sv),wait=c.sv<0,ps=T.ps||1,sv=c.sv<2.5?t:9,LF=sv<3?liftF(t):0,LR=sv<3?liftR(t):0,P=(x,y,z,a,m,sp=0)=>{gl.uniformMatrix4fv(u.M,false,part(M,x,y,z,a,sp));go(m)},C=CAR;
@@ -1242,8 +1242,8 @@ let snN=0,rT=0,dT=-9;
 
 // 벽에 부딪히면 벽을 향한 속도(m/s)에 비례해 타이어가 상한다. 이어지는 접촉은 한 번으로 친다
 // 펑크: 시속 120km 정도로 느려지고 한쪽으로 쏠린다. 피트에서 갈아야 낫는다
-function puncture(){const c=me;if(c.pu||c.ai||c.pit)return;c.pu=Math.random()<.5?-1:1;c.w=Math.max(c.w,1);shake=9;sl+=c.pu*.25;clunk(70,.35,.4);clunk(2200,.5,.12,.05,1);const last=Math.floor(c.p/T.L)+1>=laps;if(!last&&!c.pq)c.pq=c.ty+1;say(last?'타이어 펑크! 끝까지 버티세요':'타이어 펑크! 피트로 들어갑니다',2.6)}
-function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018/DUR);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5);if(me.w>.75&&v>4&&Math.random()<(me.w-.75)*2*Math.min(1,v/14))puncture()}
+function puncture(){const c=me;if(c.pu||c.ai||c.pit)return;c.pu=Math.random()<.5?-1:1;c.w=Math.max(c.w,1);shake=9;sl+=c.pu*.25;clunk(70,.35,.4);clunk(2200,.5,.12,.05,1);nbst('bandpass',5200,1400,1.5,.9,.4,.03);const last=Math.floor(c.p/T.L)+1>=laps;if(!last&&!c.pq)c.pq=c.ty+1;say(last?'타이어 펑크! 끝까지 버티세요':'타이어 펑크! 피트로 들어갑니다',2.6)}
+function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018/DUR);me.w=Math.min(1.1,me.w+d);crash(v);say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5);if(me.w>.75&&v>4&&Math.random()<(me.w-.75)*2*Math.min(1,v/14))puncture()}
 
 // ---------- 계기판 ----------
 const mg=$('mm').getContext('2d');
@@ -1266,11 +1266,92 @@ function hud(){
 }
 
 // ---------- 소리 ----------
-let ac,o1,o2,gn,nz;
-function audio(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext)();const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1500;gn=ac.createGain();gn.gain.value=0;o1=ac.createOscillator();o1.type='sawtooth';o2=ac.createOscillator();o2.type='square';o1.connect(lp);o2.connect(lp);lp.connect(gn).connect(ac.destination);o1.start();o2.start();const bf=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),bd=bf.getChannelData(0);for(let i=0;i<bd.length;i++)bd[i]=Math.random()*2-1;const n=ac.createBufferSource(),f=ac.createBiquadFilter();n.buffer=bf;n.loop=true;f.type='bandpass';f.frequency.value=1100;f.Q.value=3;nz=ac.createGain();nz.gain.value=0;n.connect(f).connect(nz).connect(ac.destination);n.start()}catch{ac=null}}
-function beep(f,d){if(!ac||!set.snd)return;const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=f;q.gain.setValueAtTime(.12,ac.currentTime);q.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(q).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
-function engine(){if(!ac)return;const on=set.snd&&!paused&&(st=='grid'||st=='race'||st=='end')&&!started,r=me.ai?me.s:me.go?Math.max(.15,Math.min(1.04,me.g<0?.2+(me.bk||0)/9:me.s/GT[me.g])):rv,t=ac.currentTime;nz.gain.setTargetAtTime(on?skid*.16+us*.05+(kerb?.05:0):0,t,.04);
- o1.frequency.setTargetAtTime(70+r*230,t,.03);o2.frequency.setTargetAtTime((70+r*230)*.502,t,.03);gn.gain.setTargetAtTime(on?.035+((in_.u||set.auto)&&!in_.d?.025:0):0,t,.05)}
+// 녹음 파일 없이 V6 터보의 폭발 하나하나를 계산해 만든다. 회전수 다섯 구간의 소리를 섞어 쓴다.
+const RP=[4200,5800,7800,9900,12200];
+let ac,ob,eb,A_=null;
+// 90도 V6: 720도 동안 여섯 번, 90도와 150도 간격으로 번갈아 폭발한다
+function engLoop(rpm,on,fs){
+ const P=fs*120/rpm,n=Math.round(fs*.95/P),N=Math.round(n*P),e=new Float32Array(N),o=new Float32Array(N),an=[0,90,240,330,480,570],cy=[1,.86,.95,1.05,.82,.97],ta=fs*(on?.00028:.0005),tb=fs*(on?.0011:.0016),M=tb*6|0;
+ for(let k=0;k<n;k++)for(let j=0;j<6;j++){const x=(k+an[j]/720)*P+(Math.random()-.5)*P*(on?.004:.012),i0=Math.ceil(x),a=cy[j]*(on?1+(Math.random()-.5)*.2:.35+Math.random()*.55);
+  for(let i=0;i<M;i++){const t=i+i0-x;e[((i0+i)%N+N)%N]+=a*(Math.exp(-t/ta)*1.5-Math.exp(-t/tb)*.42+(Math.random()-.5)*Math.exp(-t/tb)*(on?.5:.7))}}
+ // 배기관 울림
+ for(const[f,q,g]of on?[[310,2.2,.8],[640,3,.95],[1180,4,.8],[2150,4.5,.6],[3600,4,.42],[5600,3,.2]]:[[190,2,1],[430,3,.9],[900,4,.5],[1900,4,.25]]){const w=2*Math.PI*f/fs,al=Math.sin(w)/(2*q),a0=1+al,b=al/a0,a1=-2*Math.cos(w)/a0,a2=(1-al)/a0;let x1=0,x2=0,y1=0,y2=0;
+  for(let r=0;r<2;r++)for(let i=0;i<N;i++){const x=e[i],y=b*(x-x2)-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;if(r)o[i]+=y*g*q}}
+ let s=0;for(let i=0;i<N;i++){o[i]+=e[i]*.12;s+=o[i]*o[i]}s=1/Math.sqrt(s/N);let m=0,r=0;for(let i=0;i<N;i++){o[i]=Math.tanh(o[i]*s*(on?1.15:.8));m+=o[i]}m/=N;for(let i=0;i<N;i++){o[i]-=m;r+=o[i]*o[i]}r=.3/Math.sqrt(r/N);for(let i=0;i<N;i++)o[i]*=r;
+ const B=ac.createBuffer(1,N,fs);B.getChannelData(0).set(o);return{B,rpm:n*120*fs/N}}
+function audio(){if(ac){ac.resume();return}try{ac=new(window.AudioContext||webkitAudioContext)();sndInit()}catch{ac=null}}
+function sndInit(){
+ const fs=ac.sampleRate,G=(v,to)=>{const g=ac.createGain();g.gain.value=v;to&&g.connect(to);return g},F=(type,f,q,to)=>{const b=ac.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;to&&b.connect(to);return b},O=(type,f,to)=>{const o=ac.createOscillator();o.type=type;o.frequency.value=f;to&&o.connect(to);o.start();return o},L=(B,to)=>{const s=ac.createBufferSource();s.buffer=B;s.loop=true;s.connect(to);s.start(0,Math.random()*B.duration);return s};
+ const cp=ac.createDynamicsCompressor();cp.threshold.value=-13;cp.ratio.value=5;cp.attack.value=.004;cp.release.value=.16;const mas=G(.64,ac.destination);cp.connect(mas);ob=G(1,cp);eb=G(0,ob);
+ // 벽과 터널의 울림
+ const rl=fs*1.3|0,ir=ac.createBuffer(2,rl,fs);for(let c=0;c<2;c++){const d=ir.getChannelData(c);let l=0;for(let i=0;i<rl;i++){const t=i/fs;l+=(Math.random()*2-1-l)*.45;d[i]=t<.008?0:l*Math.exp(-t*4.6)}for(let k=0;k<7;k++)d[(.011+k*.013+c*.004+Math.random()*.004)*fs|0]+=.9/(k+1)}
+ const cv_=ac.createConvolver();cv_.buffer=ir;const rvb=G(0,ob),snd=G(1,cv_);cv_.connect(rvb);
+ const N2=ac.createBuffer(1,fs*2.7|0,fs),nd=N2.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const a={rvb,N2,G,F,O,L,rpm:4200,sp:0,bl:0,pg:0,cr:0,n:0};
+ // 엔진
+ a.cut=G(1);a.lp=F('lowpass',5000,.6,eb);a.lp.connect(snd);a.bs=F('lowshelf',210,0,a.lp);a.bs.gain.value=3;a.cut.connect(a.bs);
+ a.on=RP.map(r=>{const{B,rpm}=engLoop(r,1,fs),g=G(0,a.cut);return{s:L(B,g),g,rpm}});a.of=RP.filter((_,i)=>i%2==0).map(r=>{const{B,rpm}=engLoop(r,0,fs),g=G(0,a.cut);return{s:L(B,g),g,rpm}});
+ // 터보 휘파람, 하이브리드 모터, 기어
+ a.tg=G(0,eb);a.tb=F('bandpass',3000,16,a.tg);L(N2,a.tb);a.tw=G(.06,a.tg);a.to=O('sine',3000,a.tw);
+ a.kg=G(0,eb);a.ko=O('triangle',900,a.kg);a.k2=O('sine',1800,a.kg);
+ a.gg=G(0,eb);const gf=F('bandpass',1500,.8,a.gg);a.go=O('sawtooth',500,gf);
+ // 바람과 노면
+ a.wg=G(0,eb);a.wf=F('bandpass',600,.5,a.wg);L(N2,a.wf);a.rg=G(0,eb);L(N2,F('lowpass',170,.8,a.rg));a.og=G(0,eb);const om=G(.5,a.og);L(N2,F('bandpass',900,.6,om));const oj=G(9,om.gain);L(N2,F('lowpass',22,.7,oj));
+ // 타이어: 고무가 떨리는 소리라서 높이가 계속 흔들린다
+ a.sg=G(0,eb);a.sg.connect(snd);const sj=G(900),jl=F('lowpass',45,.7,sj);L(N2,jl);a.s1=O('sawtooth',760,F('bandpass',1150,1.6,a.sg));a.s2=O('triangle',1010,a.sg);sj.connect(a.s1.frequency);sj.connect(a.s2.frequency);const sn=G(1.6,a.sg);a.sb=F('bandpass',1500,2.2,sn);L(N2,a.sb);
+ // 연석: 톱니를 밟는 간격만큼 두드린다
+ a.bg=G(0,eb);a.bo=O('sawtooth',40,F('lowpass',300,1,a.bg));const bn=G(0,a.bg);a.b2=O('square',40,G(.9,bn.gain));L(N2,F('bandpass',620,.9,bn));
+ // 관중
+ a.cg=G(0,eb);for(const[f,q,v]of[[620,1.1,1],[1250,1.6,.7],[2300,2,.25]]){const g=G(v,a.cg);L(N2,F('bandpass',f,q,g)).playbackRate.value=.8+Math.random()*.4}
+ // 가까운 차 세 대: 거리, 방향, 도플러
+ a.rv=[0,1,2].map(()=>{const pn=ac.createStereoPanner?ac.createStereoPanner():G(1);pn.connect(eb);pn.connect(snd);const g=G(0,pn),f=F('lowpass',3000,.5,g);return{pn,g,f,hi:(()=>{const q=G(0,f);return{g:q,s:L(a.on[3].s.buffer,q),rpm:a.on[3].rpm}})(),lo:(()=>{const q=G(0,f);return{g:q,s:L(a.on[1].s.buffer,q),rpm:a.on[1].rpm}})(),c:null}});
+ A_=a}
+// 짧은 소음 하나: 폭발음, 공기 빠지는 소리, 파편
+function nbst(type,f0,f1,q,d,v,dl=0,to=ob){if(!ac||!set.snd||!A_)return;const t=ac.currentTime+dl,n=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();n.buffer=A_.N2;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.0025);g.gain.exponentialRampToValueAtTime(.0005,t+d);n.connect(b).connect(g).connect(to);n.start(t,Math.random()*2);n.stop(t+d+.02)}
+// 배기구에서 터지는 소리
+const pop=(v,dl=0)=>{nbst('bandpass',rnd(260,420),120,1.1,rnd(.05,.09),v*2.4,dl,eb);nbst('bandpass',rnd(1300,2300),700,1.4,.03,v*1.3,dl,eb)};
+// 벽 충돌: 묵직한 쿵, 카본이 부서지는 소리, 흩어지는 파편
+const crash=v=>{const k=Math.min(1,v/12);clunk(70,.3,.18+k*.4);nbst('bandpass',2400,900,.8,.1+k*.14,.3+k*.6);for(let i=0;i<3+k*7;i++)nbst('bandpass',rnd(1800,5200),rnd(1200,3000),7,rnd(.03,.07),rnd(.15,.5)*(.3+k),.05+Math.random()*(.2+k*.4))};
+function beep(f,d){if(!ac||!set.snd)return;const o=ac.createOscillator(),q=ac.createGain();o.frequency.value=f;q.gain.setValueAtTime(.12,ac.currentTime);q.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(q).connect(ob);o.start();o.stop(ac.currentTime+d)}
+const gOf=s=>{let g=0;while(g<7&&s>GT[g]*.96)g++;return Math.max(.3,s/GT[g])};
+function engine(dt=1/60){if(!ac||!A_)return;const a=A_,t=ac.currentTime,on=set.snd&&!paused&&(st=='grid'||st=='race'||st=='end')&&!started,S=(p,v,k=.03)=>{isFinite(v)&&p.setTargetAtTime(v,t,k)};
+ S(eb.gain,on?1:0,on?.05:.025);if(!on){a.pg=me.g;return}
+ dt=clamp(dt,.004,.1);
+ const s=me.s,vm=s*KM/3.6,ck=camMode==2,tc=camMode==1,run=me.ai||me.go,r=me.ai?gOf(s):me.go?clamp(me.g<0?.2+(me.bk||0)/9:s/GT[me.g],.3,1.05):.3+rv*.68,T_=me.ai?(me.pit?.25:st=='end'?.45:.8):me.go?th:clamp(rv*1.1,0,1);
+ // 변속: 올릴 때는 점화를 잠깐 끊고, 내릴 때는 회전수를 튕긴다
+ const dg=me.ai?0:me.g-a.pg;if(dg&&run&&me.g>=0&&a.pg>=0){const c=a.cut.gain;c.cancelScheduledValues(t);if(dg>0){c.setValueAtTime(.12,t);c.linearRampToValueAtTime(1.25,t+.05);c.linearRampToValueAtTime(1,t+.14);pop(.22+.2*T_,.035)}else{c.setValueAtTime(.45,t);c.linearRampToValueAtTime(1,t+.06);a.bl=1;if(r>.6)pop(.2,.05);if(r>.75&&Math.random()<.6)pop(.14,.11)}clunk(ck?240:190,.04,ck?.16:.07)}a.pg=me.g;
+ a.bl*=Math.exp(-dt*11);
+ let rpm=clamp(12000*r+a.bl*900,3900,12700);if(!me.ai&&r>1.015&&T_>.5)rpm-=a.n++&2?420:0; // 회전수 제한
+ const jump_=Math.abs(rpm-a.rpm)>1200;a.rpm=lerp(a.rpm,rpm,Math.min(1,dt*(jump_?42:26)));const R=a.rpm,load=clamp(T_*1.05,0,1);
+ const set_=(L,vol)=>{let i=0;while(i<L.length-2&&R>L[i+1].rpm)i++;const f=clamp((R-L[i].rpm)/(L[i+1].rpm-L[i].rpm),0,1);L.forEach((x,k)=>{S(x.s.playbackRate,R/x.rpm,.012);S(x.g.gain,vol*(k==i?Math.cos(f*1.5708):k==i+1?Math.sin(f*1.5708):0),.02)})};
+ const ev=(ck?.62:tc?.6:.52)*(.72+.28*R/12000);set_(a.on,ev*(.06+.94*load**.8));set_(a.of,ev*.5*(1-load*.85));
+ S(a.lp.frequency,(ck?3300:5600)*(.45+.55*load)+R*.18,.04);S(a.bs.gain,ck?6:3,.1);
+ // 가속 페달을 떼면 배기구가 탁탁 터진다
+ if(T_>.6)a.lf=0;a.pk=Math.max(T_,(a.pk||0)-dt*2.5);if(!a.lf&&a.pk>.5&&T_<.3){a.lf=1;if(a.sp>.45&&!me.ai){for(let i=0;i<4;i++)nbst('bandpass',3300-i*350,1500,2.2,.05,.22*a.sp*(1-i*.17),i*.042,eb)}a.cr=.9}
+ a.cr=Math.max(0,a.cr-dt);if(T_<.12&&R>6300&&Math.random()<dt*(a.cr?15:3.5))pop(rnd(.06,.24));
+ // 터보는 가속 페달보다 늦게 따라온다
+ a.sp=lerp(a.sp,load*clamp(R/10500,0,1),1-Math.exp(-dt*(load>a.sp?2.4:4)));const tf=2100+a.sp*4700;S(a.tb.frequency,tf,.05);S(a.to.frequency,tf,.05);S(a.tg.gain,a.sp*a.sp*(ck?.5:.28),.05);
+ // 모터는 제동할 때 전기를 모으며 크게 운다
+ const hv=me.ai?0:br*clamp(s*3,0,1);S(a.ko.frequency,R*.135,.02);S(a.k2.frequency,R*.2705,.02);S(a.kg.gain,(ck?.028:.014)*(.25+load*.35+hv*1.5)*(s>.03?1:0),.05);
+ S(a.go.frequency,260+vm*21,.03);S(a.gg.gain,s>.02?(ck?.05:.02)*(.35+.65*s):0,.05);
+ // 바람, 노면, 잔디와 자갈
+ const i=si(me.p),tw=tow||0,ot=me.pit?0:Math.abs(me.x)>T.hw[i]/7+.13?1:0;S(a.wf.frequency,380+vm*9,.08);S(a.wg.gain,s*s*(ck||tc?.62:.4)*(1-.35*tw)*(open?.8:1),.08);S(a.rg.gain,s*(ck?.85:.5),.08);S(a.og.gain,ot*clamp(s*3,0,1)*.6,.04);
+ if(!!open!=!!a.op){a.op=open;if(!me.ai)clunk(open?330:210,.05,ck?.2:.1)}
+ // 타이어
+ const lk_=me.ai?0:lock*clamp(s*5,0,1),sd=me.ai?0:skid*(1-lk_),u_=me.ai?0:us*.4,q=Math.max(lk_,sd,u_*(s>.15?1:0)),sq=lk_>.4?560+s*260:sd>.05?720+sd*260+s*120:610;S(a.s1.frequency,sq,.04);S(a.s2.frequency,sq*1.335,.04);S(a.sb.frequency,sq*2.1,.04);S(a.sg.gain,q*(ck?.12:.16),.035);
+ const kb=kerb&&!me.ai?1:0,kf=clamp(vm/.85,9,95);S(a.bo.frequency,kf,.03);S(a.b2.frequency,kf,.03);S(a.bg.gain,kb*clamp(s*4,0,1)*(ck?.5:.36)*(me.fs?1.1:1),.015);
+ // 관중석 가까이, 그리고 출발과 완주 때 함성
+ const ln=T.L*UM,m=((me.p*UM)%ln+ln)%ln;if(a.tk!=set.trk){a.tk=set.trk;a.st=[0,...(TR[set.trk].st||[]).map(v=>Array.isArray(v)?v[0]:v)].filter(v=>typeof v=='number').map(v=>(v+ln)%ln)}
+ let cd=1e9;for(const v of a.st){const d=Math.abs(v-m);cd=Math.min(cd,d,ln-d)}const ch=1/(1+(cd/45)**2);a.wv=lerp(a.wv||0,Math.random(),Math.min(1,dt*2));S(a.cg.gain,(ch*(.05+.07*a.wv)*(ck?.6:1)*(1+(1-s)*.8)+(st=='end'&&me.fin?.16*(.7+.5*a.wv):0)),.25);
+ // 울림
+ const X_=TR[set.trk],tn=X_.tun&&m>X_.tun[0]-5&&m<X_.tun[1];S(a.rvb.gain,tn?.85:X_.street?.17:.07,.12);
+ // 가까운 차들
+ a.tn=(a.tn||0)-dt;const D=o=>{let z=(o.p-me.p)%T.L;if(z>T.L/2)z-=T.L;if(z<-T.L/2)z+=T.L;return z*UM};
+ if(a.tn<=0){a.tn=.25;const nr=cars.filter(o=>o!=me&&o.q).map(o=>[Math.abs(D(o)),o]).filter(v=>v[0]<160).sort((x,y)=>x[0]-y[0]).slice(0,3).map(v=>v[1]);for(const v of a.rv)if(v.c&&!nr.includes(v.c))v.c=null;for(const o of nr)if(!a.rv.some(v=>v.c==o)){const v=a.rv.find(v=>!v.c);if(v){v.c=o;v.r=0}}}
+ for(const v of a.rv){const o=v.c;if(!o){S(v.g.gain,0,.08);continue}const z=D(o),x=(o.x-me.x)*7,d=Math.hypot(z,x,1.5),vr=(o.s-me.s)*KM/3.6*z/d,dp=clamp(340/(340+vr),.75,1.35),go=st=='grid'?.45:1,rr=st=='grid'?5200+Math.sin(time*3+o.c)*900:clamp(12000*gOf(o.s),4200,12300);v.r=v.r?lerp(v.r,rr,Math.min(1,dt*24)):rr;const f=clamp((v.r-5800)/4100,0,1);
+  for(const[h,w]of[[v.lo,1-f],[v.hi,f]]){S(h.s.playbackRate,v.r*dp/h.rpm,.02);S(h.g.gain,Math.sqrt(w),.04)}
+  S(v.g.gain,.62*go/(1+(d/9)**1.45),.05);S(v.f.frequency,(z<0?5200:3600)/(1+d/55)+400,.05);if(v.pn.pan)S(v.pn.pan,clamp(x/(Math.abs(z)*.6+3),-.85,.85),.05)}
+}
 
 // ---------- 기기끼리 직접 연결 (WebRTC, PeerJS 사용) ----------
 // 처음 만날 때만 PeerJS의 무료 중개 서버를 쓰고, 그다음부터는 브라우저끼리 바로 주고받는다.
@@ -1470,7 +1551,7 @@ for(const[i,k]of[['bL','l'],['bR','r'],['bB','d']]){const e=$(i),off=()=>{in_[k]
 let last=0,acc=0,fa=0,fn=0;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-last)/1000||0);last=t;
  // 물리는 1/60초 간격, 화면은 그 사이를 보간해 주사율이 달라도 떨리지 않는다
- net.tick();if(!paused){acc+=Math.abs(dt-1/60)<.0015?1/60:dt;while(acc>=1/60-1e-6){for(const c of cars){c.pp=c.p;c.px=c.x;c.pk=c.psi}step(1/60);acc=Math.max(0,acc-1/60)}al_=Math.min(1,acc*60);net.mark(acc);draw(dt);al_=1;if(st!='menu')hud()}engine();
+ net.tick();if(!paused){acc+=Math.abs(dt-1/60)<.0015?1/60:dt;while(acc>=1/60-1e-6){for(const c of cars){c.pp=c.p;c.px=c.x;c.pk=c.psi}step(1/60);acc=Math.max(0,acc-1/60)}al_=Math.min(1,acc*60);net.mark(acc);draw(dt);al_=1;if(st!='menu')hud()}engine(dt);
  // 자동 화질: 느리면 한 단계 낮추고, 오래 여유가 있으면 한 단계 되돌린다(되돌렸다 다시 느려지면 두 번까지만)
  if(set.q!=1&&set.q!=2&&AD_&&!document.hidden&&!paused&&dt<.12){if(warm>0){warm--;return}fa+=dt;if(++fn==45){const a=fa/fn;fa=fn=0;if(a>.0215&&ql<QL.length-1){if(upT>0&&upN)upN++;ql++;upT=0;quality();warm=20}else if(a<.0174&&ql>0&&upN<3){if(++upT>14){upT=1;upN=Math.max(1,upN);ql--;quality();warm=20}}else upT=0}}}
 let warm=90;
