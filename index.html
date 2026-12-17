@@ -177,7 +177,7 @@ const PUSH=1.565,
  MECH=1.65,AERO=3.1,               // 접지력 = 타이어 + 다운포스 x 속도 제곱
  POW=.15,DRC=.155,DRS_=.128,         // 엔진 힘, 공기 저항(날개 닫힘/열림)
  GT=[.26,.36,.47,.58,.69,.8,.92,1.12],
- TY=[['S','#ff3b3b',1.035,.19,'소프트'],['M','#ffd21a',1,.12,'미디엄'],['H','#f2f3f5',.97,.075,'하드']],
+ DUR=.85,TY=[['S','#ff3b3b',1.035,.19,'소프트'],['M','#ffd21a',1,.12,'미디엄'],['H','#f2f3f5',.97,.075,'하드']],
  PSP=80/KM;
 let PIN=-185,PLIM=-95,POUT=90;const pits=t=>{[PIN,PLIM,POUT]=t.pz||[-185,-95,90]};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1102,7 +1102,7 @@ function pitLane(c,dt){
 function ai(c,dt){
  const lp=Math.floor(c.p/T.L);if(lp==c.pl&&st!='menu'&&!c.me){c.pq=2;c.pl=-1}
  if(pitLane(c,dt))return;
- c.w=Math.min(1,c.w+c.s*V*dt/T.L*.12);
+ c.w=Math.min(1,c.w+c.s*V*dt/T.L*.12/DUR);
  const i=si(c.p),e=T.hw[i]/7,k=kf(i,c.x),cu=T.cu[(i+12)%T.N];let tg=T.pr[(i+2)%T.N]*c.k*(1-.09*c.w-Math.max(0,c.w-.7)*.3),tx=T.xl[i]+c.ln*.22;
  for(const o of cars){if(o==c||o.pit)continue;const d=o.p-c.p;
   if(d>900&&d<5000&&!T.cu[i]&&Math.abs(o.x-c.x)<.3)tg+=.02;
@@ -1185,7 +1185,7 @@ function drive(dt){
  if(off)a-=(trap?.42:.16)*Math.min(1,c.s*2.4);
  a-=(T.yy[(i+1)%N]-T.yy[i])/SEG*.15;
  c.s=Math.max(0,c.s+a*dt);if(off&&gas&&c.s<.12)c.s=.12;
- c.w=Math.min(1.1,c.w+(c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt);
+ c.w=Math.min(1.1,c.w+((c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt)/DUR);
  if(lock>.5){c.fs=Math.min(1,fs+(.22+.4*w_)*c.s*dt);if(c.fs>.25&&!c.fsm){c.fsm=1;say('플랫스팟! 바퀴가 떨립니다')}}
  // 다 닳은 타이어는 언제든 터질 수 있다: 95%부터 위험이 생기고 닳을수록 커진다
  if(!pu&&c.w>.95&&c.s>.25&&Math.random()<((c.w-.95)/.15)**2*.03*dt*(kerb?3:1))puncture();
@@ -1239,10 +1239,11 @@ function step(dt){
  pitch=lerp(pitch,clamp(acc_,-1,.5),Math.min(1,dt*7));roll=lerp(roll,me.ai?0:me.vs,Math.min(1,dt*6));shake=Math.max(0,shake-dt*24);if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';
 }
 let snN=0,rT=0,dT=-9;
+
 // 벽에 부딪히면 벽을 향한 속도(m/s)에 비례해 타이어가 상한다. 이어지는 접촉은 한 번으로 친다
 // 펑크: 시속 120km 정도로 느려지고 한쪽으로 쏠린다. 피트에서 갈아야 낫는다
 function puncture(){const c=me;if(c.pu||c.ai||c.pit)return;c.pu=Math.random()<.5?-1:1;c.w=Math.max(c.w,1);shake=9;sl+=c.pu*.25;clunk(70,.35,.4);clunk(2200,.5,.12,.05,1);const last=Math.floor(c.p/T.L)+1>=laps;if(!last&&!c.pq)c.pq=c.ty+1;say(last?'타이어 펑크! 끝까지 버티세요':'타이어 펑크! 피트로 들어갑니다',2.6)}
-function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5);if(me.w>.75&&v>4&&Math.random()<(me.w-.75)*2*Math.min(1,v/14))puncture()}
+function dent(v){if(v<1.2||time-dT<.35)return;dT=time;const d=Math.min(.5,v*.018/DUR);me.w=Math.min(1.1,me.w+d);clunk(90,.25,Math.min(.4,.08+v*.02));say('벽 충돌! 타이어 -'+Math.max(1,Math.round(d*100))+'%',1.5);if(me.w>.75&&v>4&&Math.random()<(me.w-.75)*2*Math.min(1,v/14))puncture()}
 
 // ---------- 계기판 ----------
 const mg=$('mm').getContext('2d');
