@@ -196,7 +196,7 @@ body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
    <div><b>도로 위의 선</b><p>이 게임에서 가장 빠르게 달릴 수 있는 길입니다. 초록은 가속, 노랑은 속도 유지, 빨강은 브레이크입니다. 지금 속도에 맞춰 색이 바뀌므로, 빠르게 다가갈수록 빨간 구간이 앞으로 당겨집니다.</p></div>
    <div><b>위쪽 안내판</b><p>지금 위치의 추천 속도, 주행선까지의 거리, 다음 코너의 속도와 기어를 보여 줍니다. 추천 속도는 타이어 종류와 마모, 다운포스, 토에 맞춰 계산합니다.</p></div>
    <div><b>코너별 비교</b><p>일시정지를 누르면 코너마다 추천 속도와 내 속도를 비교한 표가 나옵니다. 파란 숫자는 더 빨라도 되는 코너, 빨간 숫자는 너무 빨리 들어간 코너입니다.</p></div></div></details>
-  <details class="ex"><summary>타이어 마모 설명</summary><p class="exn">타이어가 60% 아래로 남으면 조향력과 브레이크가 5%씩 줄고, 50% 아래에서는 직선 속도도 1% 줄어듭니다. 그 뒤로는 10% 줄 때마다 셋 다 1%씩 더 줄어서, 10% 아래에서는 조향력 -9%, 브레이크 -10%, 직선 속도 -5%가 되고, 접지력도 40% 줄어듭니다. AI 차는 같은 구간에서 조향력 -10%, 브레이크 -5%, 직선 속도 -5%로 시작해 10%마다 2%씩 더 줄어듭니다. 타이어 마모를 없음으로 고르면 아래 내용이 모두 꺼지고, 타이어가 처음 상태 그대로 유지됩니다. 온라인에서는 방장이 고른 설정을 함께 씁니다.</p><div class="ex2 ex3">
+  <details class="ex"><summary>타이어 마모 설명</summary><p class="exn">타이어가 60% 아래로 남으면 조향력과 브레이크가 5%씩 줄고, 50% 아래에서는 직선 속도도 1% 줄어듭니다. 그 뒤로는 10% 줄 때마다 셋 다 1%씩 더 줄어서, 10% 아래에서는 조향력 -9%, 브레이크 -10%, 직선 속도 -5%가 되고, 접지력도 40% 줄어듭니다. AI 차는 같은 구간에서 조향력 -15%, 브레이크 -8%, 직선 속도 -8%로 시작해 10%마다 3%씩 더 줄고, 10% 아래에서는 접지력도 40% 줄어듭니다. 앞차 60m 안에 차가 없는 클린 에어에서는 타이어가 10% 덜 닳습니다. 타이어 마모를 없음으로 고르면 아래 내용이 모두 꺼지고, 타이어가 처음 상태 그대로 유지됩니다. 온라인에서는 방장이 고른 설정을 함께 씁니다.</p><div class="ex2 ex3">
    <div><b>닳을수록</b><p>브레이크를 세게 밟으면 바퀴가 쉽게 잠깁니다. 50% 아래에서는 미끄러진 뒤 자세를 되찾는 힘이 2% 줄어듭니다. 미끄러지면 타이어가 더 빨리 닳습니다.</p><p>바퀴가 잠긴 채 달리면 한쪽이 평평하게 깎여(플랫스팟) 교체할 때까지 차가 떨립니다.</p></div>
    <div><b>남은 양</b><p>60% 아래: 조향력과 브레이크가 줄기 시작합니다.<br>10% 아래: 접지력이 40% 줄어 코너가 크게 느려집니다.<br>5% 아래: 언제든 펑크가 날 수 있습니다. 펑크가 나면 시속 120km 정도로만 달리고, 피트 예약이 자동으로 됩니다.</p></div></div></details>
   <details class="ex"><summary>출발 클러치 설명</summary><div class="ex2 ex3">
@@ -1147,18 +1147,18 @@ function pitLane(c,dt){
  return true}
 // 타이어 남은 양 60%부터 10%마다 한 단계(1~6)
 const wband=w=>{const lf=1-Math.min(1,w)+1e-9;return set.tw?(lf>=.6?0:lf>=.5?1:lf>=.4?2:lf>=.3?3:lf>=.2?4:lf>=.1?5:6):0};
-// 조향력, 직선 속도, 브레이크. 사람: 5%·1%·5%에서 1%씩, AI: 10%·5%·5%에서 2%씩
-const wpen=(b,ai)=>ai?[b?.1+.02*Math.max(0,b-2):0,b>=2?.05+.02*(b-2):0,b?.05+.02*(b-1):0]:[b?.05+.01*Math.max(0,b-2):0,b>=2?.01*(b-1):0,b?.05+.01*(b-1):0];
+// 조향력, 직선 속도, 브레이크. 사람: 5%·1%·5%에서 1%씩, AI: 15%·8%·8%에서 3%씩
+const wpen=(b,ai)=>ai?[b?.15+.03*Math.max(0,b-2):0,b>=2?.08+.03*(b-2):0,b?.08+.03*(b-1):0]:[b?.05+.01*Math.max(0,b-2):0,b>=2?.01*(b-1):0,b?.05+.01*(b-1):0];
 // 앞차가 만드는 공기 흐름. [슬립스트림 세기 0~1, 더티 에어 세기 0~1]
 function wake(c){let tw=0,dr=0;for(const o of cars){if(o==c||o.pit)continue;let d=(o.p-c.p)%T.L;if(d<0)d+=T.L;d*=UM;if(d<2.5||d>60)continue;const l=clamp((2.6-Math.abs(o.x-c.x)*7)/1.2,0,1);if(!l)continue;tw=Math.max(tw,Math.pow(1-d/60,.7)*l);if(d<25)dr=Math.max(dr,(1-d/25)*l)}return[tw,dr]}
 function ai(c,dt){
  const lp=Math.floor(c.p/T.L);if(set.tw&&lp==c.pl&&st!='menu'&&!c.me){c.pq=2;c.pl=-1}
  if(pitLane(c,dt))return;
- if(set.tw)c.w=Math.min(1,c.w+c.s*V*dt/T.L*.12/DUR);
+ if(set.tw){const w_=wake(c);c.w=Math.min(1,c.w+c.s*V*dt/T.L*.12/DUR*(w_[0]||w_[1]?1:.9))}
  const i=si(c.p),e=T.hw[i]/7,k=kf(i,c.x),cu=T.cu[(i+12)%T.N];let tg=T.pr[(i+2)%T.N]*c.k,tx=T.xl[i]+c.ln*.22;
  const [sL,pL,bL]=wpen(wband(c.w),1);if(set.tw){const pr=T.pr[(i+2)%T.N];
   // 조향력이 줄면 코너 속도는 그 제곱근만큼 준다. 직선에서는 최고 속도를 줄인다
-  if(sL)tg*=1-(1-Math.sqrt(1-sL))*clamp((.92-pr)/.15,0,1);if(pL)tg=Math.min(tg,(c.dr?.975:.92)*(1-pL))}
+  {const g_=(1-sL)*(c.w>.9?.6:1);if(g_<1)tg*=1-(1-Math.sqrt(g_))*clamp((.92-pr)/.15,0,1)}if(pL)tg=Math.min(tg,(c.dr?.975:.92)*(1-pL))}
  for(const o of cars){if(o==c||o.pit)continue;const d=o.p-c.p;
 if(d>0&&d<2600&&o.s<c.s+.04&&Math.abs(o.x-c.x)<.42){tx=o.x>0?o.x-.6:o.x+.6;if(d<1250&&Math.abs(o.x-c.x)<.32)tg=Math.min(tg,o.s*.97)}
   else if(Math.abs(d)<1000&&Math.abs(o.x-c.x)<.38)tx=c.x+(c.x>=o.x?.3:-.3)}
@@ -1244,7 +1244,7 @@ function drive(dt){
  // 닳은 타이어의 직선 최고 속도: 새 타이어 최고 속도(DRS 없이 308km/h)에서 줄인다
  if(spL){const vt=(open?.975:.92)*(1+.06*tow)*(1-spL);if(c.s>vt)a=Math.min(a,-(c.s-vt)*3)}
  c.s=Math.max(0,c.s+a*dt);if(off&&gas&&c.s<.12)c.s=.12;
- if(set.tw)c.w=Math.min(1.1,c.w+((c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt)/DUR);
+ if(set.tw)c.w=Math.min(1.1,c.w+(tow||dirty?1:.9)*((c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt)/DUR);
  if(set.tw&&lock>.5){c.fs=Math.min(1,fs+(.22+.4*w_)*c.s*dt);if(c.fs>.25&&!c.fsm){c.fsm=1;say('플랫스팟! 바퀴가 떨립니다')}}
  // 다 닳은 타이어는 언제든 터질 수 있다: 95%부터 위험이 생기고 닳을수록 커진다
  if(!pu&&c.w>.95&&c.s>.25&&Math.random()<((c.w-.95)/.15)**2*.03*dt*(kerb?3:1))puncture();
