@@ -58,7 +58,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 #pad svg{width:38px;height:38px;vertical-align:middle}
 #bL{left:16px}#bR{left:110px}#bB{right:16px;border-color:#ff5a5a!important}#bP{right:110px;height:56px!important}
 #bD,#bA{display:none}
-#rw{left:50%;bottom:30%;width:64px;margin-left:-32px;text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}#rw svg{width:52px;height:52px;display:block;margin:0 auto;fill:currentColor;stroke:#111;stroke-width:2}#rw small{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}#rw.l1{color:#3df08a}#rw.l2{color:#ffd22e}#rw.l3{color:#ff4b3e}#rw.l3 svg{animation:rwb .35s steps(2) infinite}@keyframes rwb{50%{opacity:.35}}
+#rw{left:50%;bottom:30%;width:64px;margin-left:0;transform:translateX(-50%);text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}#rw svg{width:52px;height:52px;display:block;margin:0 auto;fill:currentColor;stroke:#111;stroke-width:2}#rw small{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}#rw.l1{color:#3df08a}#rw.l2{color:#ffd22e}#rw.l3{color:#ff4b3e}#rw.l3 svg{animation:rwb .35s steps(2) infinite}@keyframes rwb{50%{opacity:.35}}
 #bv{left:50%;top:12px;transform:translateX(-50%);background:#15161a;color:#fff;padding:4px 14px;border-radius:6px;font-weight:800;font-size:18px}
 body.phn #hud>:not(.tg),body.phn #tb{zoom:var(--uz,1)}
 body.phn #sp{left:12px!important;top:12px!important;right:auto!important;bottom:auto!important;width:250px;height:118px;box-sizing:border-box;padding:8px 14px}
@@ -374,7 +374,7 @@ const persp=(f,a,n,r)=>{const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0
 const ortho=(s,n,f)=>new Float32Array([1/s,0,0,0,0,1/s,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1]);
 // 뒤 보기: B를 한 번 누르면 LBK초 동안 뒤를 본다. 엔터는 출발 클러치라 출발 신호 1초 뒤부터
 const back=()=>(st=='race'||st=='end')&&!me.ai&&!me.pit&&!paused&&performance.now()<BK?1:0;
-let goAt=0,BK=0;const LBK=.05;
+let goAt=0,BK=0,RWP=null;const LBK=.05;
 function look(e,f,up){const z=[-f[0],-f[1],-f[2]],x=nrm(crs(up,z)),y=crs(z,x);const m=new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]);m.x=x;m.y=y;return m}
 // 로컬 축: +x 앞, +y 위, +z 오른쪽
 function pose(o,h,pi,ro){const f=[Math.cos(h)*Math.cos(pi),Math.sin(pi),Math.sin(h)*Math.cos(pi)],r0=[-Math.sin(h),0,Math.cos(h)],u0=crs(r0,f),c=Math.cos(ro),s=Math.sin(ro);
@@ -1037,7 +1037,7 @@ function draw(dt=1/60){
  pk=lerp(pk,me.sv>=0&&me.sv<2.5&&camMode==0&&st!='menu'&&!RM?1:0,cut0?1:Math.min(1,dt*(me.sv<2.5?7:3.2)));if(pk>.002){const M=me.PM||me.M,ps=T.ps||1,o=me.sv||0,X=kt(o,0,5.5,1,4.9,1.8,4.3,2.5,3.0)+Math.sin(tNow*3.1)*.025,Z=-ps*kt(o,0,3.6,1,3.9,1.8,4.4,2.5,5.0),Y=kt(o,0,3.1,1,2.75,1.8,2.85,2.5,3.0)+Math.sin(tNow*4.3)*.02,tx_=kt(o,0,.2,1,.9,2,.5,2.5,.2),e2=[M[12]+M[0]*X+M[8]*Z,M[13]+M[1]*X+M[9]*Z+Y,M[14]+M[2]*X+M[10]*Z],f2=nrm(vsub([M[12]+M[0]*tx_,M[13]+.5,M[14]+M[2]*tx_],e2)),e=pk*pk*(3-2*pk);eye=eye.map((v,i)=>lerp(v,e2[i],e)+(i==1?Math.sin(e*Math.PI)*1.9:0));f=nrm(f.map((v,i)=>lerp(v,f2[i],e)));fov=lerp(fov,as<1?1.35:1.02,e)}
  if(st!='menu'&&back()){const M=me.M,g=(x,y)=>[M[12]+M[0]*x+M[4]*y,M[13]+M[1]*x+M[5]*y,M[14]+M[2]*x+M[6]*y];eye=g(1.2,1.35);f=nrm(vsub(g(-14,.45),eye));up=[0,1,0];fov=64*Math.PI/180}
  if(sk){eye[1]+=rnd(-sk,sk);eye[0]+=rnd(-sk,sk)}
- const VW=look(eye,f,up),VP=mul(persp(fov,as,ck?.05:.12,4200),VW);net.tags(VP);ptag(VP);
+ const VW=look(eye,f,up),VP=mul(persp(fov,as,ck?.05:.12,4200),VW);net.tags(VP);ptag(VP);{const M=me.M,o=[M[12]-M[0]*2.45+M[4]*.42,M[13]-M[1]*2.45+M[5]*.42,M[14]-M[2]*2.45+M[6]*.42],w=VP[3]*o[0]+VP[7]*o[1]+VP[11]*o[2]+VP[15];RWP=w>1&&camMode==0&&!back()?[((VP[0]*o[0]+VP[4]*o[1]+VP[8]*o[2]+VP[12])/w+1)/2*innerWidth,(1-(VP[1]*o[0]+VP[5]*o[1]+VP[9]*o[2]+VP[13])/w)/2*innerHeight]:null}
  // 그림자
  const S=L.s,sc=[m.o[0]+Math.cos(camA)*24,m.o[1],m.o[2]+Math.sin(camA)*24],SR=46;let LV=look([0,0,0],S.map(v=>-v),[0,1,.01]);const tx=2*SR/SZ,lx=Math.round(dot(LV.x,sc)/tx)*tx,ly=Math.round(dot(LV.y,sc)/tx)*tx,lz=dot(S,sc);
  LV[12]=-lx;LV[13]=-ly;LV[14]=-lz-200;const LM=mul(ortho(SR,20,380),LV);
@@ -1368,7 +1368,7 @@ let hn=0;
 const put=(i,s)=>{const e=$(i);if(e.textContent!==s)e.textContent=s};
 // 뒤에서 따라오는 가장 가까운 차의 방향. 70m 안 초록, 35m 안 노랑, 12m 안 빨강
 function rear(){const e=$('rw'),bv=back();$('bv').hidden=!bv;let b=null,bd=70;if(st=='race'&&!me.pit&&!bv)for(const o of cars){if(o==me||o.pit||o.fin)continue;let z=(me.p-o.p)%T.L;if(z<0)z+=T.L;z*=UM;if(z>0&&z<bd){bd=z;b=o}}
- if(!b){e.hidden=true;return}const dx=(b.x-me.x)*7,a=Math.atan2(dx,Math.max(bd,.5))*180/Math.PI,l=bd<=12?3:bd<=35?2:1;e.hidden=false;e.className='l'+l;e.style.transform=`translateX(${clamp(dx*9,-150,150)|0}px)`;e.firstChild.style.transform=`rotate(${(-a)|0}deg)`;put_(e.lastChild,Math.round(bd)+'m')}
+ if(!b){e.hidden=true;return}const dx=(b.x-me.x)*7,a=Math.atan2(dx,Math.max(bd,.5))*180/Math.PI,l=bd<=12?3:bd<=35?2:1;e.hidden=false;e.className='l'+l;if(RWP){e.style.left=(RWP[0]/UZ|0)+'px';e.style.top=(RWP[1]/UZ|0)+'px';e.style.bottom='auto';e.style.transform='translate(-50%,-15%)'}else{e.style.left=e.style.top=e.style.bottom='';e.style.transform=`translateX(${clamp(dx*9,-150,150)|0}px)`}e.firstChild.style.transform=`rotate(${(-a)|0}deg)`;put_(e.lastChild,Math.round(bd)+'m')}
 const put_=(e,s)=>{if(e.textContent!==s)e.textContent=s};
 function hud(){
  rear();
