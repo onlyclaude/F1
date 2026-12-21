@@ -59,6 +59,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 #bL{left:16px}#bR{left:110px}#bB{right:16px;border-color:#ff5a5a!important}#bP{right:110px;height:56px!important}
 #bD,#bA{display:none}
 #rw{left:50%;bottom:30%;width:64px;margin-left:0;transform:translateX(-50%);text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}#rw svg{width:52px;height:52px;display:block;margin:0 auto;fill:currentColor;stroke:#111;stroke-width:2}#rw small{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}#rw.l1{color:#3df08a}#rw.l2{color:#ffd22e}#rw.l3{color:#ff4b3e}#rw.l3 svg{animation:rwb .35s steps(2) infinite}@keyframes rwb{50%{opacity:.35}}
+#ss{left:50%;bottom:64px;transform:translateX(-50%);background:rgba(16,17,22,.8);border-radius:6px;padding:4px 12px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;color:#8fd3ff}#ss i{width:80px;height:8px;background:#3a3c45;border-radius:4px;overflow:hidden}#ss b{display:block;height:100%;background:#8fd3ff}#ss.dt{color:#ffb35c}#ss.dt b{background:#ffb35c}.tch #ss{bottom:160px}body.phn #ss{bottom:150px}
 #bv{left:50%;top:12px;transform:translateX(-50%);background:#15161a;color:#fff;padding:4px 14px;border-radius:6px;font-weight:800;font-size:18px}
 body.phn #hud>:not(.tg),body.phn #tb{zoom:var(--uz,1)}
 body.phn #sp{left:12px!important;top:12px!important;right:auto!important;bottom:auto!important;width:250px;height:118px;box-sizing:border-box;padding:8px 14px}
@@ -95,6 +96,7 @@ body.phn.aut #pad #bA,body.phn.awg #pad #bD{display:none}body.phn.awg #pad #bP{r
  <div id="lt" hidden><i></i><i></i><i></i><i></i><i></i></div>
  <div id="rw" hidden><svg viewBox="0 0 40 40"><path d="M20 38 L6 18 H14 V3 H26 V18 H34 Z"/></svg><small></small></div>
  <div id="bv" hidden>뒤 보기</div>
+ <div id="ss" hidden><span></span><i><b></b></i></div>
  <div id="msg" role="status"></div>
 </div>
 <div id="tb"><button id="snd">소리 켜짐</button><button id="pz" hidden>일시정지</button></div>
@@ -1146,6 +1148,8 @@ function pitLane(c,dt){
 const wband=w=>{const lf=1-Math.min(1,w)+1e-9;return set.tw?(lf>=.6?0:lf>=.5?1:lf>=.4?2:lf>=.3?3:lf>=.2?4:lf>=.1?5:6):0};
 // 조향력, 직선 속도, 브레이크. 사람: 5%·1%·5%에서 1%씩, AI: 10%·5%·5%에서 2%씩
 const wpen=(b,ai)=>ai?[b?.1+.02*Math.max(0,b-2):0,b>=2?.05+.02*(b-2):0,b?.05+.02*(b-1):0]:[b?.05+.01*Math.max(0,b-2):0,b>=2?.01*(b-1):0,b?.05+.01*(b-1):0];
+// 앞차가 만드는 공기 흐름. [슬립스트림 세기 0~1, 더티 에어 세기 0~1]
+function wake(c){let tw=0,dr=0;for(const o of cars){if(o==c||o.pit)continue;let d=(o.p-c.p)%T.L;if(d<0)d+=T.L;d*=UM;if(d<2.5||d>60)continue;const l=clamp((2.6-Math.abs(o.x-c.x)*7)/1.2,0,1);if(!l)continue;tw=Math.max(tw,Math.pow(1-d/60,.7)*l);if(d<25)dr=Math.max(dr,(1-d/25)*l)}return[tw,dr]}
 function ai(c,dt){
  const lp=Math.floor(c.p/T.L);if(set.tw&&lp==c.pl&&st!='menu'&&!c.me){c.pq=2;c.pl=-1}
  if(pitLane(c,dt))return;
@@ -1155,12 +1159,12 @@ function ai(c,dt){
   // 조향력이 줄면 코너 속도는 그 제곱근만큼 준다. 직선에서는 최고 속도를 줄인다
   if(sL)tg*=1-(1-Math.sqrt(1-sL))*clamp((.92-pr)/.15,0,1);if(pL)tg=Math.min(tg,(c.dr?.975:.92)*(1-pL))}
  for(const o of cars){if(o==c||o.pit)continue;const d=o.p-c.p;
-  if(d>900&&d<5000&&!T.cu[i]&&Math.abs(o.x-c.x)<.3)tg+=.02;
-  if(d>0&&d<2600&&o.s<c.s+.04&&Math.abs(o.x-c.x)<.42){tx=o.x>0?o.x-.6:o.x+.6;if(d<1250&&Math.abs(o.x-c.x)<.32)tg=Math.min(tg,o.s*.97)}
+if(d>0&&d<2600&&o.s<c.s+.04&&Math.abs(o.x-c.x)<.42){tx=o.x>0?o.x-.6:o.x+.6;if(d<1250&&Math.abs(o.x-c.x)<.32)tg=Math.min(tg,o.s*.97)}
   else if(Math.abs(d)<1000&&Math.abs(o.x-c.x)<.38)tx=c.x+(c.x>=o.x?.3:-.3)}
  tx=clamp(tx,-e+.19,e-.19);const mv=clamp((tx-c.x)*2.2,-.9,.9)*Math.min(1,c.s*4);c.x+=mv*dt+(T.xl[(i+1)%T.N]-T.xl[i])*c.s*V*dt/k/SEG;c.x=clamp(c.x,-e-.06,e+.06);c.st=lerp(c.st,clamp(mv*.6+cu/9,-1,1),dt*6);
  c.dr=T.op[i]&&c.s>.4&&(c.dr||gapA(c)<=DG)?1:0;
- if(c.s<tg)c.s=Math.min(tg,c.s+Math.max(.01,force(c.s,c.dr?DRS_:DRC)-(T.Y[(i+1)%T.N]-T.Y[i])/SM*.15)*dt);else c.s=Math.max(tg,c.s-(brk(c.s)*(1-bL)+.14*c.s*c.s)*dt);
+ const ak=wake(c);if(!T.cu[i])tg*=1+.05*ak[0];else if(Math.abs(T.cu[i])>1.5)tg*=1-.06*ak[1];
+ if(c.s<tg)c.s=Math.min(tg,c.s+Math.max(.01,force(c.s,(c.dr?DRS_:DRC)*(1-.12*ak[0]))-(T.Y[(i+1)%T.N]-T.Y[i])/SM*.15)*dt);else c.s=Math.max(tg,c.s-(brk(c.s)*(1-bL)+.14*c.s*c.s)*dt);
  c.p+=c.s*V*dt/k;
 }
 // 지금 낼 수 있는 안전한 속도: 앞쪽 코너의 적정 속도에 타이어, 다운포스, 앞차를 반영한다
@@ -1198,8 +1202,7 @@ function drive(dt){
   c.bk=gas?ap(c.bk||0,7*hp,3*dt,3*dt):Math.max(0,(c.bk||0)-(1.2+br*9)*dt);if(c.bk>0&&cars.some(o=>o!=c&&!o.pit&&c.p-o.p>0&&c.p-o.p<930&&Math.abs(o.x-c.x)<.27))c.bk=0;
   const v=-c.bk,W_=T.lim[c.x>0?1:0][i];c.psi=clamp(c.psi+(c.st*.085*SA()-cu/(330*SM)/kk)*v*dt,-.9,.9);const x1=c.x+v*Math.sin(c.psi)/7*dt;if(Math.abs(x1)<W_||Math.abs(x1)<Math.abs(c.x))c.x=x1;else{dent(Math.abs(v*Math.sin(c.psi)));c.bk=Math.min(c.bk,.6)}c.p+=v*Math.cos(c.psi)/UM/kk*dt;
   c.s=0;c.kp=c.vs=c.lat=sl=lock=open=skid=kerb=us=tow=dirty=0}else{
- tow=0;for(const o of cars){const d=o.p-c.p;if(o!=c&&!o.pit&&d>900&&d<6000&&Math.abs(o.x-c.x)<.32)tow=Math.max(tow,1-d/6000)}
- dirty=Math.abs(cu)>1.5?tow:0;
+ {const w=wake(c);tow=w[0];dirty=Math.abs(cu)>1.5?w[1]:0}
  // 페달은 키를 눌러도 서서히 밟힌다
  let ab=0,coast=0;if((set.auto||set.ba)&&!off){const l=safe(c),v=set.auto?1:1.035;ab=clamp((c.s-l*v)/.022,0,1);coast=set.auto&&c.s>l*.992;if(ab<.12)ab=0}
  const gas=(in_.u||set.auto||AG())&&!in_.d&&!ab;
@@ -1212,7 +1215,7 @@ function drive(dt){
  const lf_=1-w_+1e-9,wb=wband(c.w),[stL,spL,bkL]=wpen(wb,0);
  if(wb!=(c.wb||0)){if(wb>(c.wb||0)&&!c.ai)say('타이어 '+Math.round((7-wb)*10)+'% 아래: 조향력 -'+Math.round(stL*100)+'%, 브레이크 -'+Math.round(bkL*100)+'%'+(spL?', 직선 속도 -'+Math.round(spL*100)+'%':'')+(wb>=6?', 접지력 -40%':''),1.8);c.wb=wb}
  const mu=ty[2]*wf*(off?.5:kerb?.94:1)*load_(T.kv[i],c.s);
- const G=(MECH*(1+.03*dF)+AERO*(1+.15*dF)*c.s*c.s*(open?.45:1)*(1-.2*dirty))*mu*(1+.014*tO)*(off?1:T.gr[i]);
+ const G=(MECH*(1+.03*dF)+AERO*(1+.15*dF)*c.s*c.s*(open?.45:1)*(1-.25*dirty))*mu*(1+.014*tO)*(off?1:T.gr[i]);
  // 브레이크와 조향을 한꺼번에 크게 쓰면 앞바퀴가 잠긴다
  const fl=set.ba||set.auto?-1:br*.74+as*.5-(1.06-.03*tO-.27*h_);lock=lerp(lock,fl>0&&c.s>.12?1:0,Math.min(1,dt*10));
  // 코너 탈출에서 낮은 기어로 세게 밟으면 뒤가 미끄러진다
@@ -1232,13 +1235,13 @@ function drive(dt){
  cutT-=dt;spin-=dt;lb-=dt;
  if(autoG()){agT-=dt;if(agT<0){if(rp>.97&&c.g<7){c.g++;agT=.16;cutT=.05}else if(c.g&&c.s/GT[c.g-1]<(br?.93:.8)){c.g--;agT=.12}}}
  let a=0;if(cutT<=0)a+=th*Math.min(raw,cp)*(spin>0?.35:lb>0?1.16:1)*(off?.6:1);
- a-=((open?DRS_*(1+.12*dF):DRC*(1+.18*dF))+.0035*Math.max(0,tO))*(1-.14*tow*(dirty?0:1))*c.s*c.s;
+ a-=((open?DRS_*(1+.12*dF):DRC*(1+.18*dF))+.0035*Math.max(0,tO))*(1-.12*tow*(dirty?0:1))*c.s*c.s;
  if(th<.1)a-=.025+.045*Math.min(1.1,rp);if(rp>1.02)a-=.1;
  a-=br*brk(c.s)*Math.min(1,mu+.05)*(1-.18*lock)*(1-bkL);if(pu){if(c.s>.36&&a>0)a=0;a-=.5*clamp((c.s-.36)*5,0,1)}a-=asl*.16*c.s;a-=as*as*.018*c.s;
  if(off)a-=(trap?.42:.16)*Math.min(1,c.s*2.4);
  a-=(T.yy[(i+1)%N]-T.yy[i])/SEG*.15;
  // 닳은 타이어의 직선 최고 속도: 새 타이어 최고 속도(DRS 없이 308km/h)에서 줄인다
- if(spL){const vt=(open?.975:.92)*(1-spL);if(c.s>vt)a=Math.min(a,-(c.s-vt)*3)}
+ if(spL){const vt=(open?.975:.92)*(1+.06*tow)*(1-spL);if(c.s>vt)a=Math.min(a,-(c.s-vt)*3)}
  c.s=Math.max(0,c.s+a*dt);if(off&&gas&&c.s<.12)c.s=.12;
  if(set.tw)c.w=Math.min(1.1,c.w+((c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt)/DUR);
  if(set.tw&&lock>.5){c.fs=Math.min(1,fs+(.22+.4*w_)*c.s*dt);if(c.fs>.25&&!c.fsm){c.fsm=1;say('플랫스팟! 바퀴가 떨립니다')}}
@@ -1376,6 +1379,7 @@ function rear(){const e=$('rw'),bv=back();$('bv').hidden=!bv;let b=null,bd=70;if
 const put_=(e,s)=>{if(e.textContent!==s)e.textContent=s};
 function hud(){
  rear();
+ {const e=$('ss'),on=st=='race'&&!me.pit&&!back(),dt_=dirty>.15,sh=on&&(dt_||tow>.12);e.hidden=!sh;if(sh){e.className=dt_?'dt':'';put_(e.firstChild,dt_?'더티 에어':'슬립스트림');e.lastChild.firstChild.style.width=Math.round((dt_?dirty:tow)*100)+'%'}}
  const i0=si(me.p),v=me.s*KM+(me.bk||0)*3.6,rp=me.go||me.ai?(me.g<0?.2+(me.bk||0)/9:me.s/GT[me.g]):rv,ld=rp>1?(time*16&1?10:0):clamp(Math.floor((rp-.55)/.43*10),0,10);
  [...$('rp').children].forEach((e,k)=>e.style.background=!me.go&&manL()?(rv>=(k+.5)/10?(k>4&&k<8?'#3df08a':'#ffb02e'):k>4&&k<8?'#1d5c3a':''):k<ld?(k<4?'#3df08a':k<8?'#ff3b3b':'#5b8cff'):'');
  if(hn++%4)return;
