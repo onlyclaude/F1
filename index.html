@@ -372,8 +372,9 @@ const mul=(a,b)=>{const o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r
 const vsub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],nrm=a=>{const l=Math.hypot(...a)||1;return[a[0]/l,a[1]/l,a[2]/l]};
 const persp=(f,a,n,r)=>{const t=1/Math.tan(f/2);return new Float32Array([t/a,0,0,0,0,t,0,0,0,0,(r+n)/(n-r),-1,0,0,2*r*n/(n-r),0])};
 const ortho=(s,n,f)=>new Float32Array([1/s,0,0,0,0,1/s,0,0,0,0,-2/(f-n),0,0,0,-(f+n)/(f-n),1]);
-// 뒤 보기: B를 누르고 있는 동안. 엔터는 출발 클러치라 출발한 뒤에만
-const back=()=>(st=='race'||st=='end')&&!me.ai&&!me.pit&&!paused&&(in_.k||in_.b&&me.go)?1:0;
+// 뒤 보기: B를 한 번 누르면 LBK초 동안 뒤를 본다. 엔터는 출발 클러치라 출발 신호 1초 뒤부터
+const back=()=>(st=='race'||st=='end')&&!me.ai&&!me.pit&&!paused&&performance.now()<BK?1:0;
+let goAt=0,BK=0;const LBK=.05;
 function look(e,f,up){const z=[-f[0],-f[1],-f[2]],x=nrm(crs(up,z)),y=crs(z,x);const m=new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,e),-dot(y,e),-dot(z,e),1]);m.x=x;m.y=y;return m}
 // 로컬 축: +x 앞, +y 위, +z 오른쪽
 function pose(o,h,pi,ro){const f=[Math.cos(h)*Math.cos(pi),Math.sin(pi),Math.sin(h)*Math.cos(pi)],r0=[-Math.sin(h),0,Math.cos(h)],u0=crs(r0,f),c=Math.cos(ro),s=Math.sin(ro);
@@ -1280,7 +1281,7 @@ function finish(){me.bk=0;me.g=Math.max(0,me.g);me.fin=time+me.pen;me.ai=true;op
 function step(dt){
  if(st=='grid'){lampT=net.on?net.lamp():lampT+dt;clutch(dt,0);if(manL()&&!(jump&&msgT>3)){const m=jump?'부정 출발! 불이 꺼지면 W로 출발하세요':!hold?'엔터를 누르고 계세요':rv<.5?'Shift+W로 초록 칸까지 올리세요':rv<.78?'좋아요! 불이 꺼지면 엔터를 떼세요':'너무 높아요! Shift도 함께 누르세요';if($('msg').textContent!=m)say(m,9)}const n=prac()?0:Math.min(5,Math.floor(lampT/.8));[...$('lt').children].forEach((e,i)=>e.classList.toggle('on',i<n));
   if(n>snN){snN=n;beep(440,.12)}
-  if(lampT>goT){st='race';$('lt').hidden=true;beep(880,.5);say(!manL()?'출발!':hold?'지금 엔터를 떼세요!':'W를 눌러 출발하세요',manL()?4:1)}if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';return}
+  if(lampT>goT){st='race';goAt=time;$('lt').hidden=true;beep(880,.5);say(!manL()?'출발!':hold?'지금 엔터를 떼세요!':'W를 눌러 출발하세요',manL()?4:1)}if(msgT>0&&(msgT-=dt)<=0)$('msg').textContent='';return}
  if(st=='menu'||st=='race'||st=='end'){
   time+=dt;if(net.on){const d=net.time()-time;if(Math.abs(d)>.06)time+=d}for(const c of cars){if(c.me&&!c.ai){drive(dt);if(prac())ptick()}else if(c.net&&net.on)net.move(c,dt);else if(st=='menu'||time>c.rt)ai(c,dt);
    if(st!='menu'&&!c.fin&&!c.me&&c.p>=laps*T.L)c.fin=time}
@@ -1365,9 +1366,9 @@ const pcT=()=>{const R=me.pr_;if(!prac()||!R)return'';const P=ptune(),r=P.cs.fil
 const mg=$('mm').getContext('2d');
 let hn=0;
 const put=(i,s)=>{const e=$(i);if(e.textContent!==s)e.textContent=s};
-// 뒤에서 따라오는 가장 가까운 차의 방향. 40m 안 초록, 20m 안 노랑, 8m 안 빨강
-function rear(){const e=$('rw'),bv=back();$('bv').hidden=!bv;let b=null,bd=40;if(st=='race'&&!me.pit&&!bv)for(const o of cars){if(o==me||o.pit||o.fin)continue;let z=(me.p-o.p)%T.L;if(z<0)z+=T.L;z*=UM;if(z>0&&z<bd){bd=z;b=o}}
- if(!b){e.hidden=true;return}const dx=(b.x-me.x)*7,a=Math.atan2(dx,Math.max(bd,.5))*180/Math.PI,l=bd<=8?3:bd<=20?2:1;e.hidden=false;e.className='l'+l;e.style.transform=`translateX(${clamp(dx*9,-150,150)|0}px)`;e.firstChild.style.transform=`rotate(${(-a)|0}deg)`;put_(e.lastChild,Math.round(bd)+'m')}
+// 뒤에서 따라오는 가장 가까운 차의 방향. 70m 안 초록, 35m 안 노랑, 12m 안 빨강
+function rear(){const e=$('rw'),bv=back();$('bv').hidden=!bv;let b=null,bd=70;if(st=='race'&&!me.pit&&!bv)for(const o of cars){if(o==me||o.pit||o.fin)continue;let z=(me.p-o.p)%T.L;if(z<0)z+=T.L;z*=UM;if(z>0&&z<bd){bd=z;b=o}}
+ if(!b){e.hidden=true;return}const dx=(b.x-me.x)*7,a=Math.atan2(dx,Math.max(bd,.5))*180/Math.PI,l=bd<=12?3:bd<=35?2:1;e.hidden=false;e.className='l'+l;e.style.transform=`translateX(${clamp(dx*9,-150,150)|0}px)`;e.firstChild.style.transform=`rotate(${(-a)|0}deg)`;put_(e.lastChild,Math.round(bd)+'m')}
 const put_=(e,s)=>{if(e.textContent!==s)e.textContent=s};
 function hud(){
  rear();
@@ -1667,8 +1668,8 @@ function results(){tch();$('pz').hidden=true;if(solo()){box('완주',`<p>${T.n} 
 // 온라인: 다른 사람이 들어올 때마다 결과표를 고친다
 setInterval(()=>{if(net.on&&started&&!$('box').hidden){const r=order().map(c=>({c,t:est(c)}));const h=rows(r);if($('bd').querySelector('table').innerHTML!=h)$('bd').querySelector('table').innerHTML=h;const p=r.findIndex(q=>q.c==me)+1;put('bt',p==1?'우승!':p<=3?p+'위, 시상대!':p+'위')}},700);
 function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;if(Math.floor(me.p/T.L)+1>=laps){say('마지막 랩에는 피트인할 수 없어요');return}me.pq=(me.pq+1)%4;say(me.pq?'피트 예약: '+TY[me.pq-1][4]:'피트 예약 취소',1.4)}
-const dn=new Set(),KM_={KeyA:'l',KeyD:'r',KeyW:'u',Enter:'b',NumpadEnter:'b',KeyB:'k',Space:'d',KeyS:'d',ShiftLeft:'h'};
-addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow'))e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
+const dn=new Set(),KM_={KeyA:'l',KeyD:'r',KeyW:'u',Enter:'b',NumpadEnter:'b',Space:'d',KeyS:'d',ShiftLeft:'h'};
+addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if(e.code=='KeyB'||(e.code=='Enter'||e.code=='NumpadEnter')&&(st=='race'&&time-goAt>1||st=='end'))BK=performance.now()+LBK*1000;if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow'))e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[...dn].some(c=>KM_[c]==k)?1:0});
 addEventListener('blur',()=>{dn.clear();for(const k in in_)in_[k]=0});
 $('bP').onclick=pitReq;
