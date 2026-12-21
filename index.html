@@ -42,7 +42,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 #wg.no{border-color:transparent!important;opacity:.75}@media(max-width:560px){#ga{display:none}}
 #sp #gr{color:var(--yel)}#rp{display:flex;gap:3px;margin-top:6px}#rp i{flex:1;height:10px;border-radius:5px;background:#3a3c45}#bl,#tn{display:block;margin-top:4px;line-height:1.1}
 .tch #sp{bottom:auto;top:168px}
-@media(max-height:560px){.tch #sp{top:12px;right:auto;left:170px}.tch #cn{top:194px;left:12px;transform:none}.tch #pr{top:auto;bottom:16px;min-width:0;padding:4px 12px}.tch #pr b,.tch #pr span{font-size:20px}.tch #pn{font-size:14px}}
+@media(max-height:560px){.tch #sp{top:12px;right:auto;left:170px}.tch:not(.alone) #sp{left:292px}.tch #cn{top:194px;left:12px;transform:none}.tch #pr{top:auto;bottom:16px;min-width:0;padding:4px 12px}.tch #pr b,.tch #pr span{font-size:20px}.tch #pn{font-size:14px}}
 @media(max-width:600px){#cn{left:12px;top:168px;transform:none}#pr{left:12px;right:12px;top:278px;transform:none;min-width:0}#pr .p1{gap:10px}#pr b,#pr span{font-size:20px}}
 #wg{left:50%;bottom:14px;transform:translateX(-50%);font-size:18px;border:2px solid #3df08a}#wg.on{background:#3df08a;color:#15161a}.tch #wg{bottom:112px}
 #msg{left:0;right:0;top:34%;text-align:center;font:clamp(28px,6vw,54px)/1.1 'Black Han Sans',sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.55)}
@@ -54,9 +54,8 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 #tb button{background:rgba(16,17,22,.8);border-radius:6px;padding:0 14px;font-size:15px}
 #pad button{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));width:84px;height:84px;border-radius:18px;background:rgba(16,17,22,.6);border:2px solid rgba(255,255,255,.6);font-weight:700;touch-action:none}
 #pad button.dn{background:rgba(255,255,255,.45)}
-@media(orientation:portrait){#pad #bP{right:16px;bottom:208px}}
 #pad svg{width:38px;height:38px;vertical-align:middle}
-#bL{left:16px}#bR{left:110px}#bB{right:16px;border-color:#ff5a5a!important}#bP{right:110px;height:56px!important}
+#bL{left:16px}#bR{left:110px}#pad #bA,#pad #bB{height:112px}#bA{right:110px;border-color:#3df08a!important}#bB{right:16px;border-color:#ff5a5a!important}#pad #bD{right:16px;width:178px;height:54px;bottom:max(138px,calc(env(safe-area-inset-bottom) + 122px))}#pad #bP{right:16px;height:46px;bottom:max(202px,calc(env(safe-area-inset-bottom) + 186px))}#bD.on{background:rgba(61,240,138,.55)}#bD.no{opacity:.4}.aut #bA,.awg #bD{display:none}.aut #bB{right:16px}.awg #bP{bottom:max(138px,calc(env(safe-area-inset-bottom) + 122px))}
 </style>
 <div id="hud" hidden>
  <div id="tl" class="pl"><div><span>순위</span><b id="pos">11</b></div><div><span>랩</span><b id="lap">1/3</b></div><div id="ga"><span>앞차</span><b id="gp_">0.0</b></div></div>
@@ -73,7 +72,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 <div id="pad" hidden>
  <button id="bL" aria-label="왼쪽"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16 3v18L4 12z"/></svg></button>
  <button id="bR" aria-label="오른쪽"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 3v18l12-9z"/></svg></button>
- <button id="bP">피트</button><button id="bB">브레이크</button>
+ <button id="bP">피트</button><button id="bD">DRS</button><button id="bA">가속</button><button id="bB">브레이크</button>
 </div>
 
 <style>
@@ -131,6 +130,7 @@ legend{float:left;margin-right:8px;font-weight:700}
 .on button{background:#34363d;color:#fff;border-radius:8px;min-height:44px;padding:0 16px;font-weight:700}.on .pr{background:#fff;color:#15161a}.on button:disabled{opacity:.55}.rc{font-size:24px}.fl{display:flex;align-items:center;gap:6px;min-height:44px;cursor:pointer}.fl input{width:20px;height:20px;position:static;opacity:1;appearance:auto;margin:0;accent-color:#d9111f}
 .pl_{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0}.pp{display:flex;align-items:center;gap:8px;background:var(--a);color:var(--t);border-radius:8px;border:1px solid #444;border-bottom:4px solid var(--b);padding:5px 8px}.pp canvas{width:30px;height:30px}.pp b,.pp span{display:block;line-height:1.3}.pp span{font-size:13px}
 .gn{background:#fff!important;color:#15161a!important}.inroom #go,.inf,.inroom fieldset:has([name=solo]){display:none}.solo .inf{display:block}.solo:not(.inroom) fieldset:has([name=dif]),.solo:not(.inroom) fieldset:has([name=gp]),.alone #ga,.alone #tl>div:first-child{display:none}.guest #trk,.guest fieldset:has([name=dif]),.guest fieldset:has([name=laps]),.guest fieldset:has([name=tw]),.guest fieldset:has([name=gp]){opacity:.45;pointer-events:none}
+#hud>:not(.tg),#tb{zoom:var(--uz,1)}#pad button{zoom:var(--pz,1)}
 .tg{position:absolute;left:0;top:0;background:rgba(15,16,20,.72);color:#fff;font-size:13px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap;pointer-events:none}.tg[hidden]{display:none}
 body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
 </style>
@@ -152,6 +152,7 @@ body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
    <fieldset class="seg"><legend>조향각</legend><label><input type="radio" name="sa" id="s0" value="0">작게</label><label><input type="radio" name="sa" id="s1" value="1" checked>보통</label><label><input type="radio" name="sa" id="s2" value="2">크게</label></fieldset>
    <fieldset class="seg ck"><legend>자동</legend><label><input type="checkbox" name="ag" id="ag">변속</label><label><input type="checkbox" name="aw" id="aw">날개</label><label><input type="checkbox" name="al" id="al">출발</label><label><input type="checkbox" name="auto" id="auto">속도</label><label><input type="checkbox" name="ba" id="ba">브레이크 보조</label></fieldset>
    <fieldset class="seg"><legend>시점</legend><label><input type="radio" name="cam" id="k0" value="0" checked>뒤</label><label><input type="radio" name="cam" id="k1" value="1">운전석 위</label><label><input type="radio" name="cam" id="k2" value="2">콕핏</label></fieldset>
+   <fieldset class="seg"><legend>화면 표시</legend><label><input type="radio" name="ui" id="z0" value="0" checked>자동</label><label><input type="radio" name="ui" id="z1" value="1">작게</label><label><input type="radio" name="ui" id="z2" value="2">원래 크기</label></fieldset>
    <fieldset class="seg"><legend>화질</legend><label><input type="radio" name="q" id="q0" value="0" checked>자동</label><label><input type="radio" name="q" id="q1" value="1">높음</label><label><input type="radio" name="q" id="q2" value="2">성능 우선</label></fieldset>
    <button class="go" id="go">출발</button><button class="go gn" id="gn" type="button">온라인</button>
   </div>
@@ -1066,12 +1067,15 @@ function draw(dt=1/60){
 let W,H,T=TR[0],st='menu',cars=[],me,time=0,laps=3,lampT=0,goT=0,msgT=0,spin=0,lapT0=0,rec=null,shake=0,tow=0,paused=false,recs={},started=false,endT=0,mmB;
 const in_={l:0,r:0,u:0,d:0,b:0,h:0};
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,CO=matchMedia('(pointer:coarse)').matches;
-let set={trk:4,gp:0,dif:1,laps:3,col:0,tyre:1,tw:1,df:3,toe:3,sa:1,cam:0,ag:CO,aw:CO,al:CO,auto:CO,ba:false,snd:true,q:0};
+let set={trk:4,gp:0,dif:1,laps:3,col:0,tyre:1,tw:1,ui:0,df:3,toe:3,sa:1,cam:0,ag:CO,aw:CO,al:CO,auto:CO,ba:false,snd:true,q:0};
 try{Object.assign(set,JSON.parse(localStorage.fgp||'{}'));recs=JSON.parse(localStorage.fgpRec5||'{}')}catch{}
 const save=()=>{try{localStorage.fgp=JSON.stringify(set);localStorage.fgpRec5=JSON.stringify(recs)}catch{}};
-if(recs[4]){recs.monza=recs[4];delete recs[4]}if(!set.ver||set.ver<9){set.trk=4}set.trk=clamp(set.trk|0,0,TR.length-1);if(!(set.ver>=10)){set.col=3;set.gp=0}set.ver=10;set.tw=set.tw===0?0:1;set.col=clamp(set.col|0,0,10);set.solo=[0,1,2].includes(set.solo)?set.solo:0;if(![2,3,5,10].includes(set.laps)&&!(set.solo&&set.laps==99))set.laps=3;
+if(recs[4]){recs.monza=recs[4];delete recs[4]}if(!set.ver||set.ver<9){set.trk=4}set.trk=clamp(set.trk|0,0,TR.length-1);if(!(set.ver>=10)){set.col=3;set.gp=0}set.ver=10;set.tw=set.tw===0?0:1;set.ui=[0,1,2].includes(set.ui)?set.ui:0;set.col=clamp(set.col|0,0,10);set.solo=[0,1,2].includes(set.solo)?set.solo:0;if(![2,3,5,10].includes(set.laps)&&!(set.solo&&set.laps==99))set.laps=3;
 let br=0,th=0,sl=0,lock=0,open=0,cutT=0,agT=0,acc_=0,pitch=0,roll=0,dirty=0,kerb=0,skid=0,rv=.12,hold=0,jump=0,lb=0,hitW=0,us=0;
-function size(){const h=st=='menu'?Math.max(220,innerHeight-document.querySelector('.band').offsetHeight):innerHeight,r=devicePixelRatio||1,b=set.q==1?Math.min(Math.max(r,1.6),2.5):Math.min(Math.max(r,1.25),2),
+// 화면이 작으면 계기판과 버튼을 같은 비율로 줄인다. 태블릿 크기가 기준
+function uiz(){const a=Math.min(1,Math.max(innerHeight>innerWidth?.74:.58,Math.min(innerWidth,innerHeight*1.6)/1180)),z=set.ui==2?1:set.ui==1?Math.max(.5,a*.82):a,s=document.documentElement.style;s.setProperty('--uz',z.toFixed(3));s.setProperty('--pz',Math.max(.8,z).toFixed(3));UZ=z}
+let UZ=1;
+function size(){uiz();const h=st=='menu'?Math.max(220,innerHeight-document.querySelector('.band').offsetHeight):innerHeight,r=devicePixelRatio||1,b=set.q==1?Math.min(Math.max(r,1.6),2.5):Math.min(Math.max(r,1.25),2),
  d=Math.min(b,Math.sqrt((set.q==1?8.3e6:CO?3.4e6:4.2e6)/(innerWidth*innerHeight)))*rs;cv.style.height=h+'px';const a=Math.max(1,innerWidth*d|0),c=Math.max(1,h*d|0);if(a!=W||c!=H){W=cv.width=a;H=cv.height=c}}
 addEventListener('resize',size);new ResizeObserver(()=>{if(st=='menu')size()}).observe(document.querySelector('.band'));
 
@@ -1143,7 +1147,7 @@ function clutch(dt,live){const u=in_.u||set.auto;rv=ap(rv,u?(in_.h?.64:1):.12,dt
  if(hold){hold=0;if(live)launch(rv);else if(rv>.3&&!jump){jump=1;me.pen=5;say('부정 출발! 5초가 더해집니다',5)}}else if(live&&u)launch(0)}
 // 앞차와의 시간 차이(초). 앞에 차가 없으면 Infinity. DRS는 이 값이 1초 이하일 때만 열 수 있다
 const gapA=c=>{if(c==me&&solo())return 0;let d=Infinity;for(const o of cars)if(o!=c&&!o.pit&&o.p>c.p)d=Math.min(d,o.p-c.p);return d/(V*Math.max(c.s,.05))},DG=1;
-function wing(){if(me.ai||me.pit||st!='race'||set.aw||touch)return;if(open)open=0;else if(T.op[si(me.p)]&&gapA(me)>DG)say(gapA(me)==Infinity?'앞차가 없어 DRS를 쓸 수 없어요':'앞차와 1초 이내일 때만 DRS를 쓸 수 있어요',1.2);else if(T.op[si(me.p)]&&th>.2&&br==0&&me.s>.35){open=1;beep(660,.06)}else say('DRS는 직선 구간에서만 열 수 있어요',.9)}
+function wing(){if(me.ai||me.pit||st!='race'||set.aw)return;if(open)open=0;else if(T.op[si(me.p)]&&gapA(me)>DG)say(gapA(me)==Infinity?'앞차가 없어 DRS를 쓸 수 없어요':'앞차와 1초 이내일 때만 DRS를 쓸 수 있어요',1.2);else if(T.op[si(me.p)]&&th>.2&&br==0&&me.s>.35){open=1;beep(660,.06)}else say('DRS는 직선 구간에서만 열 수 있어요',.9)}
 function drive(dt){
  if(!me.go){clutch(dt,1);if(!me.go){acc_=0;return}}
  const c=me,i=si(c.p),cu=T.cu[i],N=T.N,s0=c.s,dir=in_.r-in_.l,L0=Math.floor(c.p/T.L),q0=c.p/SEG%N;
@@ -1154,7 +1158,7 @@ function drive(dt){
 
  // 자동 변속에서는 멈춘 채 브레이크를 1초 누르면 전진과 후진이 바뀐다
  if(autoG()&&in_.d&&c.s<.012&&(c.bk||0)<.3){if((rT+=dt)>1){rT=-9;if(c.g<0){c.g=0;say('전진',1)}else rev()}}else if(!in_.d)rT=0;
- if(c.g<0){as_=0;const gas=(in_.u||set.auto||touch)&&!in_.d,hp=in_.h?.5:1;br=ap(br,in_.d?hp:0,5*dt,9*dt);th=ap(th,gas?hp:0,4.5*dt,8*dt);c.st+=clamp(dir-c.st,-dt*5.5,dt*5.5);
+ if(c.g<0){as_=0;const gas=(in_.u||set.auto)&&!in_.d,hp=in_.h?.5:1;br=ap(br,in_.d?hp:0,5*dt,9*dt);th=ap(th,gas?hp:0,4.5*dt,8*dt);c.st+=clamp(dir-c.st,-dt*5.5,dt*5.5);
   c.bk=gas?ap(c.bk||0,7*hp,3*dt,3*dt):Math.max(0,(c.bk||0)-(1.2+br*9)*dt);if(c.bk>0&&cars.some(o=>o!=c&&!o.pit&&c.p-o.p>0&&c.p-o.p<930&&Math.abs(o.x-c.x)<.27))c.bk=0;
   const v=-c.bk,W_=T.lim[c.x>0?1:0][i];c.psi=clamp(c.psi+(c.st*.085*SA()-cu/(330*SM)/kk)*v*dt,-.9,.9);const x1=c.x+v*Math.sin(c.psi)/7*dt;if(Math.abs(x1)<W_||Math.abs(x1)<Math.abs(c.x))c.x=x1;else{dent(Math.abs(v*Math.sin(c.psi)));c.bk=Math.min(c.bk,.6)}c.p+=v*Math.cos(c.psi)/UM/kk*dt;
   c.s=0;c.kp=c.vs=c.lat=sl=lock=open=skid=kerb=us=tow=dirty=0}else{
@@ -1162,10 +1166,10 @@ function drive(dt){
  dirty=Math.abs(cu)>1.5?tow:0;
  // 페달은 키를 눌러도 서서히 밟힌다
  let ab=0,coast=0;if((set.auto||set.ba)&&!off){const l=safe(c),v=set.auto?1:1.035;ab=clamp((c.s-l*v)/.022,0,1);coast=set.auto&&c.s>l*.992;if(ab<.12)ab=0}
- const gas=(in_.u||set.auto||touch)&&!in_.d&&!ab;
+ const gas=(in_.u||set.auto)&&!in_.d&&!ab;
  const hp=in_.h?.5:1;br=ap(br,Math.max(in_.d?hp:0,ab),(ab?9:5)*dt,9*dt);th=ap(th,gas?(coast?.35:set.auto&&!in_.u?1:hp):0,4.5*dt,8*dt);as_=ab;
  c.st+=clamp(dir-c.st,-dt*(dir?5.5*SA()**.4:8),dt*(dir?5.5*SA()**.4:8));const as=Math.abs(c.st);
- if(set.aw||touch)open=T.op[i]&&th>.95&&br==0&&!off&&c.s>.4&&(open||gapA(c)<=DG)?1:0;else if(br>0||th<.2||off)open=0;
+ if(set.aw)open=T.op[i]&&th>.95&&br==0&&!off&&c.s>.4&&(open||gapA(c)<=DG)?1:0;else if(br>0||th<.2||off)open=0;
  // 접지력
  const dF=(set.df-3)/2,tO=(set.toe-3)/2,ty=TY[c.ty],w_=Math.min(1,c.w),h_=w_*(.25+.75*w_),pu=c.pu||0,fs=c.fs||0,wf=(1-.12*c.w-Math.max(0,c.w-.7)*.48-.04*fs)*(pu?.6:1);
  const mu=ty[2]*wf*(off?.5:kerb?.94:1)*load_(T.kv[i],c.s);
@@ -1305,7 +1309,7 @@ let PT_=[];
 function ptag(VP){const on=prac()&&st=='race'&&!me.ai&&!me.pit;if(!PT_.length){if(!on)return;for(const c of['tg pb','tg pa']){const e=document.createElement('div');e.className=c;$('hud').append(e);PT_.push(e)}}
  const n=on?pnext():null,S=[n&&n.bk>0&&n.br?[n.c.s,n.txt]:null,n&&n.da>0?[n.c.a,Math.round(PL_.v[n.c.a]*KM)+' km/h']:null];
  PT_.forEach((e,k)=>{const q=S[k];if(!q){e.hidden=true;return}const d=((q[0]-si(me.p)+T.N)%T.N)*SM,i=q[0],o=at((Math.floor(me.p/SEG)+(i-si(me.p)+T.N)%T.N)*SEG,PL_.x[i]).o,y=o[1]+(k?1.7+d*.03:.9),w=VP[3]*o[0]+VP[7]*y+VP[11]*o[2]+VP[15],X=(VP[0]*o[0]+VP[4]*y+VP[8]*o[2]+VP[12])/w,Y=(VP[1]*o[0]+VP[5]*y+VP[9]*o[2]+VP[13])/w;
-  e.hidden=!(w>3&&d<330&&Math.abs(X)<.96&&Math.abs(Y)<.9);if(!e.hidden){if(e.textContent!=q[1])e.textContent=q[1];e.style.transform=`translate(${((X+1)/2*innerWidth)|0}px,${((1-Y)/2*innerHeight)|0}px) translate(-50%,-100%)`}})}
+  e.hidden=!(w>3&&d<330&&Math.abs(X)<.96&&Math.abs(Y)<.9);if(!e.hidden){if(e.textContent!=q[1])e.textContent=q[1];e.style.transform=`translate(${((X+1)/2*innerWidth)|0}px,${((1-Y)/2*innerHeight)|0}px) translate(-50%,-100%) scale(${Math.max(.75,UZ)})`}})}
 function pnext(){const P=ptune(),N=T.N,i=si(me.p);let c=null,da=1e9;for(const q of P.cs){const d=(q.a-i+N)%N;if(d<da){da=d;c=q}}if(!c)return null;const L=(c.a-c.s+N)%N,bk=da-L,va=P.v[c.a],br=P.v[c.s]-va>.03;return{c,da,bk,br,va,txt:'브레이크'}}
 const pgear=v=>{let g=0;while(g<7&&v>GT[g]*.965)g++;return g+1};
 let pc=0;
@@ -1331,7 +1335,7 @@ function hud(){
  if(hn++%4)return;
  put('pos',String(rank().indexOf(me)+1));put('lap',clamp(Math.floor(me.p/T.L)+1,1,laps)+(laps==99?'':'/'+laps));
  put('cur',fmt(me.fin||Math.max(0,time-lapT0)));put('bst',recs[rk()]?'최고 '+fmt(recs[rk()]):'최고 기록 없음');
- put('kmh',String(Math.round(v)));put('gr',me.g<0?'R':String(me.g+1));$('gd').textContent=me.g<0?'':'단';const wz=T.op[i0]&&st=='race'&&!me.pit;$('wg').hidden=!(open||wz);$('wg').className='pl'+(open?' on':'');const ga=gapA(me),gt=ga==Infinity?'없음':ga>9.9?'9.9+':((ga>1?Math.ceil(ga*10):Math.floor(ga*10))/10).toFixed(1),dk=ga<=DG;put('gp_',gt);$('gp_').style.color=dk?'#3df08a':'';put('wg',open?'DRS 열림':!dk?(ga==Infinity?'DRS 불가, 앞차 없음':'DRS 불가, 앞차와 '+gt+'초'):set.aw||touch?'DRS 구간':'F를 눌러 DRS');$('wg').classList.toggle('no',!open&&!dk);
+ put('kmh',String(Math.round(v)));put('gr',me.g<0?'R':String(me.g+1));$('gd').textContent=me.g<0?'':'단';const wz=T.op[i0]&&st=='race'&&!me.pit;$('wg').hidden=!(open||wz);$('wg').className='pl'+(open?' on':'');const ga=gapA(me),gt=ga==Infinity?'없음':ga>9.9?'9.9+':((ga>1?Math.ceil(ga*10):Math.floor(ga*10))/10).toFixed(1),dk=ga<=DG;put('gp_',gt);$('gp_').style.color=dk?'#3df08a':'';put('wg',open?'DRS 열림':!dk?(ga==Infinity?'DRS 불가, 앞차 없음':'DRS 불가, 앞차와 '+gt+'초'):set.aw?'DRS 구간':touch?'DRS 버튼을 누르세요':'F를 눌러 DRS');$('wg').classList.toggle('no',!open&&!dk);{const b=$('bD');b.classList.toggle('on',!!open);b.classList.toggle('no',!open&&!(dk&&T.op[si(me.p)]))}
  const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];$('tn').style.color=me.pu||lf<=.1?'#ff6b5e':lf<=.3?'#ffb02e':'';put('tn',ty[4]+' '+(!set.tw?'마모 없음':me.pu?'펑크':Math.round(lf*100)+'%'+(lf<=.1?' 펑크 위험':lf<=.3?' 한계':(me.fs||0)>.25?' 플랫스팟':''))+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
  if(!me.ai&&st=='race'&&!me.pit){const q=lf<=.1?3:lf<=.3?2:lf<=.5?1:0;if(q>(me.warn||0)&&msgT<=0&&!me.pu){me.warn=q;say(['','타이어 절반. 접지력이 떨어져요','타이어 한계! 제동이 길어지고 잘 미끄러져요','펑크 위험! 지금 피트로 들어가세요'][q],2.2)}else if(q<(me.warn||0)&&lf>.6)me.warn=0}
  mg.clearRect(0,0,240,180);mg.drawImage(mmB,0,0);
@@ -1580,7 +1584,7 @@ const net=(()=>{
   const b=el('div','or'),wait=L.some(p=>!p.me&&!p.q.y);if(H){const g=btn(L.length<2?'혼자 출발':wait?'모두 준비하면 출발':'출발',go,'pr');g.disabled=wait;const l=el('label','fl'),i=el('input');i.type='checkbox';i.checked=!!fill;i.onchange=()=>{fill=i.checked?1:0;push();ui()};l.append(i,' 빈자리를 AI 차로 채우기');b.append(g,l)}else b.append(btn(ready?'준비 취소':'준비',go,'pr'));b.append(btn('방 나가기',leave));w.append(b);if(L.length>1&&room?.via?.())w.append(el('p','','직접 연결이 안 되는 사람이 있어 중계 서버로 연결했어요. 상대 차가 조금 늦게 보일 수 있어요.'));if(new Set(L.map(p=>p.c)).size<L.length)w.append(el('p','','같은 팀을 고른 사람은 출발할 때 빈 팀으로 바뀝니다.'))}
  const rl=rs=>{const o=el('div','rl');if(rs.length){o.append(el('span','','열린 방'));for(const[c,r]of rs)o.append(btn(c+', '+r.h+' 님 방, '+r.n+'명'+(r.on?', 경주 중':''),()=>join(c,0)))}else o.append(el('span','','지금 열린 방이 없어요. 방을 만들면 같은 링크로 들어온 친구에게 보입니다.'));return o};
  // 차 위 이름표
- function tags(VP){const P=room&&myR&&st!='menu'?cars.filter(c=>c!=me&&!/^a\d+$/.test(c.id)):[];while(labs.length<P.length){const e=el('div','tg');$$('hud').append(e);labs.push(e)}labs.forEach((e,i)=>{const c=P[i];if(!c||!c.q){e.hidden=true;return}const o=c.q.o,y=o[1]+1.55,w=VP[3]*o[0]+VP[7]*y+VP[11]*o[2]+VP[15],X=(VP[0]*o[0]+VP[4]*y+VP[8]*o[2]+VP[12])/w,Y=(VP[1]*o[0]+VP[5]*y+VP[9]*o[2]+VP[13])/w;e.hidden=!(w>2&&w<260&&Math.abs(X)<.98&&Math.abs(Y)<.95);if(!e.hidden){if(e.textContent!=c.n)e.textContent=c.n;e.style.transform=`translate(${((X+1)/2*innerWidth)|0}px,${((1-Y)/2*innerHeight)|0}px) translate(-50%,-100%)`}})}
+ function tags(VP){const P=room&&myR&&st!='menu'?cars.filter(c=>c!=me&&!/^a\d+$/.test(c.id)):[];while(labs.length<P.length){const e=el('div','tg');$$('hud').append(e);labs.push(e)}labs.forEach((e,i)=>{const c=P[i];if(!c||!c.q){e.hidden=true;return}const o=c.q.o,y=o[1]+1.55,w=VP[3]*o[0]+VP[7]*y+VP[11]*o[2]+VP[15],X=(VP[0]*o[0]+VP[4]*y+VP[8]*o[2]+VP[12])/w,Y=(VP[1]*o[0]+VP[5]*y+VP[9]*o[2]+VP[13])/w;e.hidden=!(w>2&&w<260&&Math.abs(X)<.98&&Math.abs(Y)<.95);if(!e.hidden){if(e.textContent!=c.n)e.textContent=c.n;e.style.transform=`translate(${((X+1)/2*innerWidth)|0}px,${((1-Y)/2*innerHeight)|0}px) translate(-50%,-100%) scale(${Math.max(.75,UZ)})`}})}
  return{mark(a){simT=Date.now()-a*1000},get mt(){return(simT+off-R.t0)/1000-R.go},open:open_,ui,go,leave,tick,move,line,tags,push,get on(){return!!(room&&myR)},get inRoom(){return!!room},lamp:()=>(now()-R.t0)/1000,time:()=>(now()-R.t0)/1000-R.go,get outs(){return outs},back(){myR=0;ready=0;if(!isHost())R=null;menu();push();tell();sig='';ui()},get dbg(){return{state,code,off,best,myR,sim:sim()?.me,L:list()}}}
 })();
 
@@ -1591,12 +1595,12 @@ document.querySelectorAll('#tms canvas').forEach((c,i)=>embl(c.getContext('2d'),
 const F=$('f');
 const tn=()=>put('tn1',TEAMS[set.col].n+', '+TEAMS[set.col].no+'번 차');
 const hint=()=>{const a=(set.toe-3)*-7;$('wl').setAttribute('transform',`rotate(${-a} 26 46)`);$('wr_').setAttribute('transform',`rotate(${a} 94 46)`);put('tt',['토인','약한 토인','나란함','약한 토아웃','토아웃'][set.toe-1]);put('sh','다운포스 '+set.df+': '+['직선이 가장 빠르고 빠른 코너에서 약함','직선이 조금 빠름','균형','빠른 코너에 강하고 직선이 조금 느림','빠른 코너에 가장 강하고 직선이 느림'][set.df-1]+'. 토 '+set.toe+': '+['토인, 가장 안정적이고 타이어가 오래감','약한 토인, 안정적','균형','약한 토아웃, 코너 진입이 날카로움','토아웃, 진입이 가장 날카롭고 타이어가 빨리 닳음'][set.toe-1]+'. '+TR[set.trk].n+' 추천 다운포스는 '+['1','2~3','4','5','1~3'][set.trk]+'. '+(set.auto?'자동 속도: 가속과 감속을 알아서 합니다. ':set.ba?'브레이크 보조: 코너에 너무 빠르면 대신 감속합니다. ':'')+'조향각 '+['작게: 부드럽고 안정적','보통','크게: 빠르게 꺾이지만 미끄러지기 쉬움'][set.sa]+'.')};
-function sync(){tn();F.solo.value=set.solo;document.body.classList.toggle('solo',!!set.solo);F.trk.value=set.trk;F.dif.value=set.dif;F.laps.value=set.laps;F.col.value=set.col;F.gp.value=set.gp;F.auto.checked=set.auto;F.ba.checked=set.ba;F.tyre.value=set.tyre;F.tw.value=set.tw;F.df.value=set.df;F.toe.value=set.toe;F.sa.value=set.sa;hint();F.ag.checked=set.ag;F.aw.checked=set.aw;F.al.checked=set.al;F.cam.value=set.cam;F.q.value=set.q|0;camMode=set.cam;$('snd').textContent=set.snd?'소리 켜짐':'소리 꺼짐'}
-F.onchange=()=>{const o=set.trk;set.trk=+F.trk.value;set.dif=+F.dif.value;set.laps=+F.laps.value;if(+F.solo.value==2&&set.solo!=2)F.laps.value=set.laps=99;set.solo=+F.solo.value;if(set.laps==99&&!set.solo)F.laps.value=set.laps=3;document.body.classList.toggle('solo',!!set.solo);set.col=+F.col.value;set.gp=+F.gp.value;set.auto=F.auto.checked;set.ba=F.ba.checked;tch();set.tyre=+F.tyre.value;set.tw=+F.tw.value;set.df=+F.df.value;set.toe=+F.toe.value;set.sa=+F.sa.value;hint();set.ag=F.ag.checked;set.aw=F.aw.checked;set.al=F.al.checked;camMode=set.cam=+F.cam.value;if(set.q!=+F.q.value){set.q=+F.q.value;ql=0;upT=upN=0;quality()}hint();save();if(o!=set.trk){load(set.trk);grid(true)}else{cars.forEach(c=>{if(!c.me&&c.c==set.col)c.c=me.c});me.c=set.col;me.bx=PLIM+8+14*me.c;tn()}};
+function sync(){tn();F.solo.value=set.solo;document.body.classList.toggle('solo',!!set.solo);F.trk.value=set.trk;F.dif.value=set.dif;F.laps.value=set.laps;F.col.value=set.col;F.gp.value=set.gp;F.auto.checked=set.auto;F.ba.checked=set.ba;F.tyre.value=set.tyre;F.tw.value=set.tw;F.ui.value=set.ui;F.df.value=set.df;F.toe.value=set.toe;F.sa.value=set.sa;hint();F.ag.checked=set.ag;F.aw.checked=set.aw;F.al.checked=set.al;F.cam.value=set.cam;F.q.value=set.q|0;camMode=set.cam;$('snd').textContent=set.snd?'소리 켜짐':'소리 꺼짐'}
+F.onchange=()=>{const o=set.trk;set.trk=+F.trk.value;set.dif=+F.dif.value;set.laps=+F.laps.value;if(+F.solo.value==2&&set.solo!=2)F.laps.value=set.laps=99;set.solo=+F.solo.value;if(set.laps==99&&!set.solo)F.laps.value=set.laps=3;document.body.classList.toggle('solo',!!set.solo);set.col=+F.col.value;set.gp=+F.gp.value;set.auto=F.auto.checked;set.ba=F.ba.checked;tch();set.tyre=+F.tyre.value;set.tw=+F.tw.value;set.ui=+F.ui.value;uiz();set.df=+F.df.value;set.toe=+F.toe.value;set.sa=+F.sa.value;hint();set.ag=F.ag.checked;set.aw=F.aw.checked;set.al=F.al.checked;camMode=set.cam=+F.cam.value;if(set.q!=+F.q.value){set.q=+F.q.value;ql=0;upT=upN=0;quality()}hint();save();if(o!=set.trk){load(set.trk);grid(true)}else{cars.forEach(c=>{if(!c.me&&c.c==set.col)c.c=me.c});me.c=set.col;me.bx=PLIM+8+14*me.c;tn()}};
 F.onsubmit=e=>{e.preventDefault();audio();if(net.inRoom)return;begin()};
 $('gn').onclick=()=>{if(set.laps==99){set.laps=3;sync()}const w=$('on');w.hidden=!w.hidden;if(!w.hidden){net.open();net.ui();$('menu').scrollTop=Math.max(0,w.offsetTop-120)}size()};
 let touch=matchMedia('(pointer:coarse)').matches;
-function tch(){if(touch)put('hp','화면 버튼으로 조종합니다. '+(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.');document.body.classList.toggle('tch',touch);$('pad').hidden=!touch||st=='menu'||started}
+function tch(){if(touch)put('hp','화면 버튼으로 조종합니다. '+(set.auto?'가속과 감속은 자동이라 왼쪽 방향 버튼만 쓰면 됩니다. ':'왼쪽은 방향, 오른쪽은 가속 페달과 브레이크입니다. 가속을 누르고 있어야 달립니다. ')+(set.aw?'':'DRS 구간에서 DRS 버튼을 누르면 날개가 열립니다. ')+'변속과 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.');document.body.classList.toggle('tch',touch);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);$('pad').hidden=!touch||st=='menu'||started}
 addEventListener('touchstart',()=>{if(!touch){touch=true;tch()}},{passive:true});
 function menu(){st='menu';started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
 function begin(){laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
@@ -1623,7 +1627,8 @@ addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code==
 addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[...dn].some(c=>KM_[c]==k)?1:0});
 addEventListener('blur',()=>{dn.clear();for(const k in in_)in_[k]=0});
 $('bP').onclick=pitReq;
-for(const[i,k]of[['bL','l'],['bR','r'],['bB','d']]){const e=$(i),off=()=>{in_[k]=0;e.classList.remove('dn')};e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);in_[k]=1;e.classList.add('dn')};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
+$('bD').onpointerdown=v=>{v.preventDefault();wing()};
+for(const[i,k]of[['bL','l'],['bR','r'],['bB','d'],['bA','u']]){const e=$(i),off=()=>{in_[k]=0;e.classList.remove('dn')};e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);in_[k]=1;e.classList.add('dn')};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
 
 let last=0,acc=0,fa=0,fn=0;
 function frame(t){requestAnimationFrame(frame);const dt=Math.min(.1,(t-last)/1000||0);last=t;
