@@ -193,9 +193,9 @@ body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
    <div><b>도로 위의 선</b><p>이 게임에서 가장 빠르게 달릴 수 있는 길입니다. 초록은 가속, 노랑은 속도 유지, 빨강은 브레이크입니다. 지금 속도에 맞춰 색이 바뀌므로, 빠르게 다가갈수록 빨간 구간이 앞으로 당겨집니다.</p></div>
    <div><b>위쪽 안내판</b><p>지금 위치의 추천 속도, 주행선까지의 거리, 다음 코너의 속도와 기어를 보여 줍니다. 추천 속도는 타이어 종류와 마모, 다운포스, 토에 맞춰 계산합니다.</p></div>
    <div><b>코너별 비교</b><p>일시정지를 누르면 코너마다 추천 속도와 내 속도를 비교한 표가 나옵니다. 파란 숫자는 더 빨라도 되는 코너, 빨간 숫자는 너무 빨리 들어간 코너입니다.</p></div></div></details>
-  <details class="ex"><summary>타이어 마모 설명</summary><p class="exn">타이어가 60% 아래로 남으면 조향력과 브레이크가 5%씩 줄고, 50% 아래에서는 직선 속도도 1% 줄어듭니다. 그 뒤로는 10% 줄 때마다 셋 다 1%씩 더 줄어서, 10% 아래에서는 조향력 -9%, 브레이크 -10%, 직선 속도 -5%가 됩니다. AI 차는 같은 구간에서 조향력 -10%, 브레이크 -5%, 직선 속도 -5%로 시작해 10%마다 2%씩 더 줄어듭니다. 타이어 마모를 없음으로 고르면 아래 내용이 모두 꺼지고, 타이어가 처음 상태 그대로 유지됩니다. 온라인에서는 방장이 고른 설정을 함께 씁니다.</p><div class="ex2 ex3">
+  <details class="ex"><summary>타이어 마모 설명</summary><p class="exn">타이어가 60% 아래로 남으면 조향력과 브레이크가 5%씩 줄고, 50% 아래에서는 직선 속도도 1% 줄어듭니다. 그 뒤로는 10% 줄 때마다 셋 다 1%씩 더 줄어서, 10% 아래에서는 조향력 -9%, 브레이크 -10%, 직선 속도 -5%가 되고, 접지력도 40% 줄어듭니다. AI 차는 같은 구간에서 조향력 -10%, 브레이크 -5%, 직선 속도 -5%로 시작해 10%마다 2%씩 더 줄어듭니다. 타이어 마모를 없음으로 고르면 아래 내용이 모두 꺼지고, 타이어가 처음 상태 그대로 유지됩니다. 온라인에서는 방장이 고른 설정을 함께 씁니다.</p><div class="ex2 ex3">
    <div><b>닳을수록</b><p>브레이크를 세게 밟으면 바퀴가 쉽게 잠깁니다. 50% 아래에서는 미끄러진 뒤 자세를 되찾는 힘이 2% 줄어듭니다. 미끄러지면 타이어가 더 빨리 닳습니다.</p><p>바퀴가 잠긴 채 달리면 한쪽이 평평하게 깎여(플랫스팟) 교체할 때까지 차가 떨립니다.</p></div>
-   <div><b>남은 양</b><p>60% 아래: 조향력과 브레이크가 줄기 시작합니다.<br>5% 아래: 언제든 펑크가 날 수 있습니다. 펑크가 나면 시속 120km 정도로만 달리고, 피트 예약이 자동으로 됩니다.</p></div></div></details>
+   <div><b>남은 양</b><p>60% 아래: 조향력과 브레이크가 줄기 시작합니다.<br>10% 아래: 접지력이 40% 줄어 코너가 크게 느려집니다.<br>5% 아래: 언제든 펑크가 날 수 있습니다. 펑크가 나면 시속 120km 정도로만 달리고, 피트 예약이 자동으로 됩니다.</p></div></div></details>
   <details class="ex"><summary>출발 클러치 설명</summary><div class="ex2 ex3">
    <div><b>클러치란</b><p>엔진과 바퀴를 이었다 끊는 장치입니다. 멈춰 있는 바퀴에 빠르게 도는 엔진을 바로 이으면 바퀴가 헛돌거나 힘이 모자랍니다. 그래서 끊은 채 회전수를 맞춰 두고, 신호가 꺼질 때 잇습니다.</p></div>
    <div><b>쓰는 법</b><p>1. 빨간불이 켜지는 동안 엔터를 누르고 있습니다.<br>2. 그대로 왼쪽 Shift와 W를 함께 눌러 회전수를 초록 칸에 맞춥니다.<br>3. 불이 모두 꺼지면 엔터를 뗍니다.<br>4. 출발하면 Shift를 떼고 W만 누릅니다.</p></div>
@@ -1165,7 +1165,7 @@ function ai(c,dt){
 }
 // 지금 낼 수 있는 안전한 속도: 앞쪽 코너의 적정 속도에 타이어, 다운포스, 앞차를 반영한다
 let as_=0;
-function safe(c){const i=si(c.p),n=Math.round(3+c.s*9),d=(set.df-3)/2;let v=1.3;for(let k=1;k<=n;k++)v=Math.min(v,T.pr[(i+k)%T.N]);v*=.935*TY[c.ty][2]**.5*(1+.03*d*Math.min(1,v*1.6))*Math.sqrt(1-wpen(wband(c.w),0)[0])*(1-wpen(wband(c.w),0)[2]*.5);if(c.pu)v=Math.min(v,.36);
+function safe(c){const i=si(c.p),n=Math.round(3+c.s*9),d=(set.df-3)/2;let v=1.3;for(let k=1;k<=n;k++)v=Math.min(v,T.pr[(i+k)%T.N]);v*=.935*TY[c.ty][2]**.5*(1+.03*d*Math.min(1,v*1.6))*Math.sqrt((1-wpen(wband(c.w),0)[0])*(set.tw&&c.w>.9?.6:1))*(1-wpen(wband(c.w),0)[2]*.5);if(c.pu)v=Math.min(v,.36);
  if(set.auto)for(const o of cars){const g=o.p-c.p;if(o!=c&&!o.pit&&g>0&&g<950+Math.max(0,c.s-o.s)*V*.7&&Math.abs(o.x-c.x)<.24)v=Math.min(v,o.s+.01)}return v}
 // 조향각 단계: 앞바퀴가 꺾이는 최대 각도와 꺾이는 빠르기
 const SA=()=>[.68,1,1.4][set.sa]||1;
@@ -1207,10 +1207,10 @@ function drive(dt){
  c.st+=clamp(dir-c.st,-dt*(dir?5.5*SA()**.4:8),dt*(dir?5.5*SA()**.4:8));const as=Math.abs(c.st);
  if(set.aw||AG())open=T.op[i]&&th>.95&&br==0&&!off&&c.s>.4&&(open||gapA(c)<=DG)?1:0;else if(br>0||th<.2||off)open=0;
  // 접지력
- const dF=(set.df-3)/2,tO=(set.toe-3)/2,ty=TY[c.ty],w_=Math.min(1,c.w),h_=w_*(.25+.75*w_),pu=c.pu||0,fs=c.fs||0,wf=(1-.04*fs)*(pu?.6:1);
+ const dF=(set.df-3)/2,tO=(set.toe-3)/2,ty=TY[c.ty],w_=Math.min(1,c.w),h_=w_*(.25+.75*w_),pu=c.pu||0,fs=c.fs||0,wf=(1-.04*fs)*(pu?.6:1)*(set.tw&&c.w>.9?.6:1);
  // 남은 양 60%부터: 조향력 -5%, 브레이크 -5%. 50%부터 직선 속도 -1%. 그 뒤 10%마다 셋 다 1%씩 더
  const lf_=1-w_+1e-9,wb=wband(c.w),[stL,spL,bkL]=wpen(wb,0);
- if(wb!=(c.wb||0)){if(wb>(c.wb||0)&&!c.ai)say('타이어 '+Math.round((7-wb)*10)+'% 아래: 조향력 -'+Math.round(stL*100)+'%, 브레이크 -'+Math.round(bkL*100)+'%'+(spL?', 직선 속도 -'+Math.round(spL*100)+'%':''),1.8);c.wb=wb}
+ if(wb!=(c.wb||0)){if(wb>(c.wb||0)&&!c.ai)say('타이어 '+Math.round((7-wb)*10)+'% 아래: 조향력 -'+Math.round(stL*100)+'%, 브레이크 -'+Math.round(bkL*100)+'%'+(spL?', 직선 속도 -'+Math.round(spL*100)+'%':'')+(wb>=6?', 접지력 -40%':''),1.8);c.wb=wb}
  const mu=ty[2]*wf*(off?.5:kerb?.94:1)*load_(T.kv[i],c.s);
  const G=(MECH*(1+.03*dF)+AERO*(1+.15*dF)*c.s*c.s*(open?.45:1)*(1-.2*dirty))*mu*(1+.014*tO)*(off?1:T.gr[i]);
  // 브레이크와 조향을 한꺼번에 크게 쓰면 앞바퀴가 잠긴다
@@ -1333,7 +1333,7 @@ function pvel(P,g,dF,tO,wb,out){const N=T.N,vc=out.vc?.length==N?out.vc:(out.vc=
  return v}
 const PB_={},PC_={};
 function ptune(){const P=pline(),c=me,w=set.tw?Math.min(1.1,c.w||0):0,key=[set.trk,c.ty,Math.round(w*25),set.df,set.toe,c.pu?1:0,Math.round((c.fs||0)*4)].join();if(P.key==key)return P;P.key=key;
- const base=pvel(P,1,0,0,1,PB_),q_=wpen(wband(w),0),g=TY[c.ty][2]*(1-q_[0])*(1-.04*(c.fs||0))*(c.pu?.6:1),cur=pvel(P,g,(set.df-3)/2,(set.toe-3)/2,1-q_[2],PC_),N=T.N,v=P.v==P.b?(P.v=new Float32Array(N)):P.v;let t0=0,t1=0;P.ct=P.ct||new Float32Array(N+1);
+ const base=pvel(P,1,0,0,1,PB_),q_=wpen(wband(w),0),g=TY[c.ty][2]*(1-q_[0])*(1-.04*(c.fs||0))*(c.pu?.6:1)*(set.tw&&w>.9?.6:1),cur=pvel(P,g,(set.df-3)/2,(set.toe-3)/2,1-q_[2],PC_),N=T.N,v=P.v==P.b?(P.v=new Float32Array(N)):P.v;let t0=0,t1=0;P.ct=P.ct||new Float32Array(N+1);
  for(let i=0;i<N;i++){v[i]=P.b[i]*clamp(cur[i]/base[i],.4,1.25);if(c.pu)v[i]=Math.min(v[i],.36);t0+=P.ds[i]/P.b[i]}
  for(let i=0;i<N;i++){P.ct[i]=t1*P.T0/t0;t1+=P.ds[i]/v[i]}P.ct[N]=P.T1=t1*P.T0/t0;return P}
 // 지금 속도에서 앞으로 해야 할 일: -1 브레이크, 0 유지, 1 가속. 한 칸씩 앞으로 가며 계산한다
