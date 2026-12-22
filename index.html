@@ -233,17 +233,17 @@ const fmt=t=>{const c=Math.round(t*100);return (c/6000|0)+':'+String((c/100|0)%6
 // ---------- 11개 팀 (가상의 팀) ----------
 // c1 바탕, c2 보조, c3 가는 선, ac 날개와 헬멧 포인트, tx 글자, mc 미니맵, pt 도색, no 번호, ns/pd/rw 노즈·사이드포드·뒷날개 형식
 const TEAMS=[
- {n:'Apexion Racing',w:'APEXION',s1:'BYEOLBIT',s2:'NURI CLOUD',d:'도하진',c1:'#08090c',c2:'#c3c7cf',c3:'#0f4fd0',ac:'#0f4fd0',tx:'#e4e7ec',mc:'#3f86ff',no:1,ns:0,pd:1,rw:0},
- {n:'Valkyrie Motorsport',w:'VALKYRIE',s1:'GAON CELL',s2:'JILJU',d:'윤세람',c1:'#08080a',c2:'#a80c14',c3:'#d9dce2',ac:'#a80c14',tx:'#f0f1f4',mc:'#ff4a3d',no:2,ns:2,pd:0,rw:2},
- {n:'Aurelius GP',w:'AURELIUS',s1:'HARAM WATCH',s2:'MOA BANK',d:'마르코 벨리니',c1:'#08080a',c2:'#94682e',c3:'#c9a362',ac:'#94682e',tx:'#d9b074',mc:'#d9a648',no:3,ns:0,pd:2,rw:1},
- {n:'Novaris Racing',w:'NOVARIS',s1:'NURI CLOUD',s2:'RAON AIR',d:'이가온',c1:'#b9bcc8',c2:'#4c1a9e',c3:'#7a35e0',ac:'#5a1fb4',tx:'#101116',mc:'#c9b3ff',no:4,ns:1,pd:1,rw:2},
- {n:'Scuderia Tempesta',w:'TEMPESTA',s1:'HANGANG OIL',s2:'DODAM',d:'루카스 홀름',c1:'#8a0710',c2:'#0b0b0e',c3:'#c9ccd4',ac:'#8a0710',tx:'#f2f2f4',mc:'#d01822',no:5,ns:2,pd:2,rw:0},
- {n:'Blackthorn Racing',w:'BLACKTHORN',s1:'GAON CELL',s2:'HARAM',d:'서라온',c1:'#08080b',c2:'#2d1272',c3:'#6a3fe0',ac:'#34148a',tx:'#e6e4ef',mc:'#8257ff',no:6,ns:0,pd:0,rw:2},
- {n:'Arclight Grand Prix',w:'ARCLIGHT',s1:'ONSAEMI',s2:'BEONGAE',d:'올리버 그랜트',c1:'#bfc2c8',c2:'#8fd000',c3:'#0b0c0e',ac:'#8fd000',tx:'#0e0f12',mc:'#b8f52a',no:7,ns:1,pd:2,rw:1},
- {n:'Titanium Motorsport',w:'TITANIUM',s1:'DODAM',s2:'ONSAEMI',d:'최단우',c1:'#24272c',c2:'#8d939b',c3:'#0c9a94',ac:'#0b7f7b',tx:'#eef1f4',mc:'#2fd6cb',no:8,ns:2,pd:1,rw:1},
- {n:'Crownspire Racing',w:'CROWNSPIRE',s1:'MOA BANK',s2:'HARAM WATCH',d:'엘레나 노바크',c1:'#071336',c2:'#94692f',c3:'#bb8e4c',ac:'#0b1d52',tx:'#dcb57a',mc:'#3550b8',no:9,ns:0,pd:2,rw:2},
- {n:'Zenith Velocity GP',w:'ZENITH',s1:'RAON AIR',s2:'BYEOLBIT',d:'하야토 모리',c1:'#08090b',c2:'#c5c8cf',c3:'#8f6429',ac:'#8f6429',tx:'#eceef2',mc:'#f1ede2',no:10,ns:1,pd:1,rw:0},
- {n:'Ravenhart Racing',w:'RAVENHART',s1:'JILJU',s2:'HANGANG',d:'카밀라 소토',c1:'#09090b',c2:'#7d0713',c3:'#b80e1e',ac:'#8f0917',tx:'#eeeef1',mc:'#ff7d8c',no:11,ns:2,pd:0,rw:1}].map((t,i)=>({...t,pt:i,g:1})),
+ {n:'Apexion Racing',w:'APEXION',s1:'KINETRA',s2:'VOLTRIX',d:'도하진',c1:'#F47B20',c2:'#101216',c3:'#FFD29A',ac:'#FF8A24',tx:'#111318',mc:'#FF8A24',no:1,ns:0,pd:1,rw:0},
+ {n:'Valkyrie Motorsport',w:'VALKYRIE',s1:'AEROLITH',s2:'TESSERON',d:'윤세람',c1:'#080D12',c2:'#00B7C7',c3:'#DDE5E9',ac:'#00D1D5',tx:'#F4F7F8',mc:'#00C7D4',no:2,ns:2,pd:0,rw:2},
+ {n:'Aurelius GP',w:'AURELIUS',s1:'SOLVANE',s2:'ARDENTIS',d:'마르코 벨리니',c1:'#101C42',c2:'#F4C400',c3:'#D8212B',ac:'#F4C400',tx:'#FFFFFF',mc:'#E3B800',no:3,ns:0,pd:2,rw:1},
+ {n:'Novaris Racing',w:'NOVARIS',s1:'VELTRIX',s2:'NOVACORE',d:'이가온',c1:'#D20A1E',c2:'#F4F4F2',c3:'#17191D',ac:'#FFFFFF',tx:'#FFFFFF',mc:'#E8293F',no:4,ns:1,pd:1,rw:2},
+ {n:'Scuderia Tempesta',w:'TEMPESTA',s1:'FLUXORA',s2:'HALCYON',d:'루카스 홀름',c1:'#0756B8',c2:'#6EC8F4',c3:'#F1F5FA',ac:'#45B5F0',tx:'#FFFFFF',mc:'#267EEA',no:5,ns:2,pd:2,rw:0},
+ {n:'Blackthorn Racing',w:'BLACKTHORN',s1:'NORDION',s2:'CRYOSTELL',d:'서라온',c1:'#F4F6F8',c2:'#1261C5',c3:'#15243A',ac:'#176ED6',tx:'#10243B',mc:'#74B7FF',no:6,ns:0,pd:0,rw:2},
+ {n:'Arclight Grand Prix',w:'ARCLIGHT',s1:'VERDANTIX',s2:'LUMAFORGE',d:'올리버 그랜트',c1:'#064C3A',c2:'#B7E51D',c3:'#0B1714',ac:'#C7F23A',tx:'#F2F7F1',mc:'#79C944',no:7,ns:1,pd:2,rw:1},
+ {n:'Titanium Motorsport',w:'TITANIUM',s1:'FERRONIX',s2:'AXIONIS',d:'최단우',c1:'#AEB5BE',c2:'#D91E2B',c3:'#171A20',ac:'#F02D38',tx:'#171A20',mc:'#A6AEBB',no:8,ns:2,pd:1,rw:1},
+ {n:'Crownspire Racing',w:'CROWNSPIRE',s1:'UMBRA CORE',s2:'PRISMATA',d:'엘레나 노바크',c1:'#142C75',c2:'#ED3D92',c3:'#72B7F4',ac:'#F04D9C',tx:'#FFFFFF',mc:'#D64FA8',no:9,ns:0,pd:2,rw:2},
+ {n:'Zenith Velocity GP',w:'ZENITH',s1:'ALTAVION',s2:'REDSHIFT',d:'하야토 모리',c1:'#F3F4F5',c2:'#17191D',c3:'#D51D2A',ac:'#D51D2A',tx:'#111317',mc:'#D7DCE2',no:10,ns:1,pd:1,rw:0},
+ {n:'Ravenhart Racing',w:'RAVENHART',s1:'VANTREL',s2:'NOCTURNE',d:'카밀라 소토',c1:'#080A0E',c2:'#E9EDF2',c3:'#555D68',ac:'#F5F6F7',tx:'#FFFFFF',mc:'#777F8D',no:11,ns:2,pd:0,rw:1}].map((t,i)=>({...t,pt:i,g:1)),
  COL=TEAMS.map(t=>[t.n,t.mc]);
 // 팀 문양: 가운데 (0,0), 반지름 약 50
 const pol=(x,f,...P)=>{x.fillStyle=f;for(const Q of P){x.beginPath();Q.forEach(p=>x.lineTo(...p));x.closePath();x.fill()}},mir=P=>P.map(([a,b])=>[-a,b]);
@@ -264,7 +264,13 @@ const embl=(x,i,cx,cy,s,a)=>{x.save();x.translate(cx,cy);x.scale(s,s);EMB[i](x,a
 function decals(){const c=document.createElement('canvas');c.width=2048;c.height=1408;const x=c.getContext('2d');x.textBaseline='middle';x.textAlign='center';
  TEAMS.forEach((t,i)=>{const y=i*128;x.save();x.beginPath();x.rect(0,y+2,2048,124);x.clip();embl(x,i,64,y+64,1.1,t.tx);
   const w=(s,a,b,h,W)=>{x.fillStyle=t.tx;x.font='400 '+h+'px Michroma,"Saira Condensed",Arial,sans-serif';const m=x.measureText(s).width,q=Math.min(W||1.5,(b-a-30)/m);x.save();x.translate((a+b)/2,y+68);x.scale(q,1);x.lineWidth=h>80?4:1.5;x.strokeStyle=t.tx;x.strokeText(s,0,0);x.fillText(s,0,0);x.restore()};
-  w(String(t.no),128,320,108);w(t.w,320,1088,104,1.45);w(t.s1,1088,1600,74);w(t.s2,1600,2048,74);x.restore()});
+  const sponsor=(name,a,b,kind)=>{const cx=a+54,cy=y+64,r=22;x.save();x.strokeStyle=t.ac;x.fillStyle=t.ac;x.lineWidth=6;x.lineJoin='round';x.lineCap='round';
+   if(kind%4===0){x.beginPath();x.moveTo(cx-r,cy+r*.65);x.lineTo(cx,cy-r);x.lineTo(cx+r,cy+r*.65);x.lineTo(cx,cy+r*.18);x.closePath();x.stroke()}
+   else if(kind%4===1){x.beginPath();x.moveTo(cx-r,cy);x.lineTo(cx-r*.25,cy-r);x.lineTo(cx+r*.2,cy+r);x.lineTo(cx+r,cy-r*.25);x.stroke()}
+   else if(kind%4===2){x.beginPath();x.arc(cx,cy,r*.78,-.8,Math.PI*1.55);x.moveTo(cx-r*.75,cy+r*.45);x.lineTo(cx+r*.65,cy-r*.55);x.stroke()}
+   else{x.beginPath();x.moveTo(cx-r,cy-r*.6);x.lineTo(cx+r,cy-r*.6);x.lineTo(cx+r*.45,cy+r*.6);x.lineTo(cx-r*.45,cy+r*.6);x.closePath();x.stroke();x.beginPath();x.moveTo(cx-r*.5,cy);x.lineTo(cx+r*.5,cy);x.stroke()}
+   x.fillStyle=t.tx;x.font='700 45px Michroma,"Saira Condensed",Arial,sans-serif';const m=x.measureText(name).width,scale=Math.min(1.05,(b-a-112)/m);x.translate((a+b+52)/2,cy);x.scale(scale,1);x.fillText(name,0,0);x.restore()};
+  w(String(t.no),128,320,108);w(t.w,320,1088,104,1.45);sponsor(t.s1,1088,1600,i);sponsor(t.s2,1600,2048,i+1);x.restore()});
  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,LTX);const ax=gl.getExtension('EXT_texture_filter_anisotropic');if(ax)gl.texParameterf(gl.TEXTURE_2D,ax.TEXTURE_MAX_ANISOTROPY_EXT,8);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.activeTexture(gl.TEXTURE0)}
 // p: 모서리 [x,y,반지름], 마지막 점에서 첫 점으로 가는 변의 가운데가 출발선. len: 미터
 // geo: 실제 좌표(미터, 출발선 기준). bacinger/f1-circuits, Copyright (c) 2019-2025 Tomislav Bacinger, MIT License
@@ -436,17 +442,17 @@ vec4 livery(vec3 p,vec3 n,float D){float x=p.x,y=p.y,z=abs(p.z),a=0.,c=0.;int k=
   Tp=st_(x-2.36-(y-.28)*1.2);
  #define E_(u,v) (bd(e,u,v)*en)
  #define U(u,v) max(u,v)
- if(k==0){a=U(N,E_(-.92,-.6));c=U(U(B*(1.-N),E_(-1.04,-.92)),U(P*st_(x+.9-y*1.6),Pl));}
- else if(k==1){a=U(U(B,Tp),U(P,E_(-1.02,-.66)));c=U(E_(-1.07,-1.035),Pl);}
- else if(k==2){a=U(U(B,E_(-.8,-.36)),U(E_(-1.02,-.9),P*st_(-x-1.15+y*1.6)));c=U(U(L,Pl),E_(-.86,-.825));}
- else if(k==3){a=U(U(B*.0+bd(y-yc-.012,-.03,.0)*step(.45,x),E_(-1.0,-.72)),P);c=U(E_(-1.09,-1.03),Pl);}
- else if(k==4){a=U(U(P,E_(-3.,-1.2)),Tp);c=U(U(E_(-1.17,-1.145),E_(-1.1,-1.085)),Pl);}
- else if(k==5){a=U(B,P*st_(-x-.6+y*1.6));c=U(U(L,Pl),E_(-1.0,-.965));a=U(a,E_(-.94,-.62)*.75);}
- else if(k==6){a=U(U(B,E_(-.74,-.1)),P*st_(x+.8-y*1.6));c=U(U(E_(-.8,-.765),P*(1.-st_(x+.8-y*1.6))),0.);}
- else if(k==7){a=U(N*.9,smoothstep(.38,.6,y+n.y*.12)*pod*.75);a=U(a,E_(-3.,-.98)*.7);c=U(U(L,E_(-.96,-.86)),Pl);}
- else if(k==8){a=U(U(E_(-.9,-.72),P*st_(-x-.95+y*1.6)),0.);c=U(U(L,Pl),U(E_(-.98,-.955),bd(y-yc-.1,-.005,.005)*in_*bd(x,-.1,1.)));}
- else if(k==9){a=U(U(B,E_(-.7,-.1)),0.);c=U(U(bd(y-yc-.012,-.028,.0)*step(.5,x),E_(-.88,-.745)),Pl);}
- else{a=U(pod*st_(-e-.12+.0),E_(-1.0,-.62));a=U(a,B*st_(1.15-x-(y-.5)*2.));a*=1.-P*st_(x+1.35-y*1.6);c=U(U(L,Pl),E_(-1.08,-1.045));}
+ if(k==0){a=U(N,E_(-.92,-.6));c=U(B*(1.-N),U(P*st_(x+.9-y*1.6),Pl));}
+ else if(k==1){a=U(U(B,Tp),P);c=U(E_(-1.08,-.98),Pl);}
+ else if(k==2){a=U(N*.82,P*st_(-x-.8+y*1.6));c=U(B*.28,E_(-1.06,-1.0));}
+ else if(k==3){a=U(bd(y-yc-.012,-.03,.0)*step(.45,x),P*st_(x+.25));c=U(E_(-1.12,-.95),Pl);}
+ else if(k==4){a=U(B*.85,E_(-.9,-.65));c=U(N*.9,Pl);}
+ else if(k==5){a=U(P*st_(-x-.55+y*1.5),Tp);c=U(B*.45,L);}
+ else if(k==6){a=U(B,E_(-.74,-.1));c=U(P*st_(x+.8-y*1.6),Pl);}
+ else if(k==7){a=U(N*.8,E_(-1.0,-.8));c=U(P*st_(-x-.8+y*1.6),Pl);}
+ else if(k==8){a=U(E_(-.9,-.72),P*st_(-x-.95+y*1.6));c=U(B*.4,Pl);}
+ else if(k==9){a=U(B,P*st_(x+.6-y*1.5));c=U(N*.8,E_(-.88,-.745));}
+ else{a=U(N*.65,B*.6);c=U(P*st_(-x-.9+y*1.6),E_(-1.08,-1.045));}
  vec3 b=mix(mix(C1,C2,clamp(a,0.,1.)),C3,clamp(c,0.,1.));float m=0.;
  // 데칼: 사이드포드 팀 이름, 엔진 덮개와 콕핏 옆 후원사, 지느러미와 노즈 번호, 노즈 문양
  float sg=p.z>0.?1.:-1.;vec4 q=vec4(0);
@@ -579,7 +585,7 @@ function carBody(T_,q){const D=!q,ring=D?26:12,sub=D?3:1,L_=(S,k,m,e=.78,n=ring)
  L_([...nose,[1.7,.415,.15,.115],[1.35,.465,.185,.145],[1,.505,.23,.18],[.66,.525,.275,.21],[.3,.53,.305,.23],[-.05,.53,.325,.25],[-.4,.53,.32,.27],[-.8,.515,.275,.275],[-1.2,.475,.205,.235],[-1.6,.425,.14,.18],[-1.95,.385,.085,.12],[-2.22,.365,.05,.07]],BLK,7,.8);
  // 엔진 덮개와 흡입구, 지느러미
  const ab=[[.1,.115],[.125,.095],[.085,.125]][T_.pd];
- L_([[-.2,.885,ab[0]*.9,ab[1]*.9],[-.28,.89,ab[0],ab[1]],[-.5,.875,ab[0]*1.05,ab[1]*1.12],[-.85,.81,ab[0]*.95,ab[1]*1.25],[-1.25,.715,.075,.14],[-1.65,.615,.045,.125],[-2,.53,.028,.09],[-2.2,.48,.018,.06]],BLK,7,.82,D?20:10);
+ L_([[-.16,.9,ab[0]*.82,ab[1]*.78],[-.28,.91,ab[0],ab[1]],[-.52,.895,ab[0]*1.08,ab[1]*1.18],[-.88,.835,ab[0]*1.02,ab[1]*1.3],[-1.28,.735,.082,.145],[-1.68,.625,.05,.13],[-2.02,.535,.03,.092],[-2.2,.48,.018,.06]],BLK,7,.82,D?20:10);
  loft([[-.185,.89,ab[0]*.78,ab[1]*.76],[-.195,.89,ab[0]*.78,ab[1]*.76]],[4,4,5],0,D?16:8,.8);if(D)cube(-.19,.8,0,.015,.17,.018,BLK,8);
  plate([[-.95,.78],[-1.5,.8],[-2.02,.79],[-2.12,.6],[-1.6,.6]],0,.007,BLK,7);
  if(D){cube(-.3,1.005,0,.1,.035,.05,[250,205,40],4);cube(-.3,1.0,0,.04,.02,.04,CRB,14);tube([[1.02,.68,0],[1.02,.78,0]],.004,CRB,14,4)}
@@ -594,9 +600,9 @@ function carBody(T_,q){const D=!q,ring=D?26:12,sub=D?3:1,L_=(S,k,m,e=.78,n=ring)
  {const R=[],n=D?18:8;for(let i=0;i<=n;i++){const a=-Math.PI/2+i/n*Math.PI,s=Math.abs(Math.sin(a));R.push([.17+Math.cos(a)*.46-s**7*.4,.985-s**3*.06-(s>.97?.06:0),Math.sin(a)*.275])}tube(R,.026,CRB,14,D?9:6);tube([[.63,.985,0],[.74,.88,0],[.83,.77,0],[.9,.67,0]],.019,CRB,14,D?8:5);if(D)tube(R.slice(5,14).map(p=>[p[0]+.006,p[1]+.02,p[2]]),.017,BLK,26,6)}
  for(const s of[-1,1]){
   // 사이드포드 세 가지: 0 내리막형, 1 높은 어깨에 깊게 파인 형, 2 넓은 어깨 물미끄럼틀형
-  const pd=[[[.42,.5,.12,.095,.47],[.33,.49,.185,.15,.495],[.05,.475,.215,.175,.495],[-.35,.44,.215,.17,.475],[-.75,.375,.2,.135,.44],[-1.15,.29,.17,.095,.39],[-1.5,.215,.12,.06,.33],[-1.75,.17,.06,.03,.27]],
-   [[.46,.565,.13,.07,.465],[.36,.555,.19,.115,.49],[.05,.54,.215,.135,.49],[-.4,.52,.2,.14,.455],[-.85,.485,.165,.13,.385],[-1.25,.43,.115,.105,.29],[-1.6,.385,.065,.07,.2],[-1.8,.36,.03,.035,.15]],
-   [[.38,.51,.14,.1,.465],[.28,.5,.205,.155,.5],[0,.49,.235,.175,.505],[-.4,.465,.235,.17,.485],[-.8,.41,.205,.15,.42],[-1.15,.335,.155,.115,.34],[-1.5,.26,.095,.07,.255],[-1.75,.21,.045,.035,.2]]][T_.pd];
+  const pd=[[[.46,.515,.115,.09,.465],[.34,.505,.18,.145,.49],[.04,.49,.22,.17,.50],[-.36,.455,.22,.165,.48],[-.78,.39,.205,.14,.445],[-1.18,.305,.17,.10,.395],[-1.52,.225,.12,.065,.335],[-1.76,.175,.06,.03,.275]],
+   [[.48,.57,.125,.068,.46],[.36,.56,.19,.12,.49],[.04,.545,.22,.14,.495],[-.42,.525,.205,.145,.46],[-.88,.49,.17,.135,.39],[-1.28,.435,.12,.11,.295],[-1.62,.39,.068,.072,.205],[-1.82,.365,.03,.035,.155]],
+   [[.4,.52,.135,.095,.465],[.28,.51,.205,.16,.505],[-.02,.495,.24,.18,.51],[-.42,.47,.24,.175,.49],[-.82,.415,.21,.155,.425],[-1.18,.34,.16,.12,.345],[-1.52,.265,.10,.075,.26],[-1.78,.215,.045,.035,.205]]][T_.pd];
   L_(pd.map(([x,y,w,h,z])=>[x,y,w,h,s*z]),BLK,7,.66);const i0=pd[0];loft([[i0[0]+.006,i0[1],i0[2]*.84,i0[3]*.76,s*i0[4]],[i0[0]-.01,i0[1],i0[2]*.84,i0[3]*.76,s*i0[4]]],[4,4,5],0,D?16:8,.62);
   // 앞날개: 세 장의 곡면과 옆판
   for(let e=0;e<(D?3:2);e++){const S=[];for(let i=0;i<=(D?7:3);i++){const u=i/(D?7:3),z=.07+(e?.06:0)+u*(.875-(e?.06:0)),ar=Math.sin(u*Math.PI)*.028+u*u*.018;S.push([s*z,2.66-e*.19-u*.14,.085+e*.058+ar*(1+e*.4)-(e?0:.01),.24-u*.03,.1+e*.17])}if(s<0)S.reverse();foil(S,BLK,e==1?34:14,D?10:6,.1)}
@@ -614,12 +620,12 @@ function carBody(T_,q){const D=!q,ring=D?26:12,sub=D?3:1,L_=(S,k,m,e=.78,n=ring)
   plate([[1.22,.07],[1.16,.33],[.82,.36],[.72,.07]],s*.585,.007,BLK,7);if(D){plate([[1.08,.07],[1.02,.27],[.74,.28],[.66,.07]],s*.68,.006,CRB,14);for(let i=0;i<5;i++){const x=.35-i*.22;plate([[x,.06],[x-.03,.15+i%2*.02],[x-.16,.155],[x-.19,.06]],s*(.735-i*.004),.004,CRB,14)}tube([[.6,.1,s*.74],[-.3,.12,s*.755],[-1.12,.1,s*.74]],.012,CRB,14,5)}
   // 뒷날개 옆판 세 가지
   const ep=[[[-2.1,.93],[-2.1,.8],[-2.24,.58],[-2.42,.52],[-2.5,.6],[-2.62,.95],[-2.6,1.03],[-2.4,.96]],[[-2.08,.94],[-2.1,.74],[-2.22,.54],[-2.42,.5],[-2.5,.62],[-2.58,.92],[-2.62,1],[-2.3,.97]],[[-2.14,.95],[-2.08,.86],[-2.16,.64],[-2.32,.54],[-2.46,.55],[-2.56,.8],[-2.64,1.02],[-2.5,.99]]][T_.rw];
-  plate(ep,s*.49,.008,BLK,33,(x,y,f)=>[f>0?(x+2.5)/.36*.0625:.0625-(x+2.5)/.36*.0625,(y-.6)/.32]);if(D)cube(-2.585,.62,s*.49,.012,.26,.016,BLK,18);
+  plate(ep,s*.49,.008,BLK,33,(x,y,f)=>[f>0?(x+2.5)/.36*.25+.53125:.78125-(x+2.5)/.36*.25,(y-.6)/.32]);if(D)cube(-2.585,.62,s*.49,.012,.26,.016,BLK,18);
   // 후방 바닥과 디퓨저 세로판
   if(D)for(const z of[.16,.3,.44])plate([[-1.75,.07],[-2.28,.08],[-2.3,.27],[-2.1,.22]],s*z,.004,CRB,14);
  }
  // 바닥판과 디퓨저
- slab([[1.12,-.36],[1.12,.36],[.72,.6],[.5,.75],[-1.1,.755],[-1.28,.62],[-1.75,.56],[-1.75,-.56],[-1.28,-.62],[-1.1,-.755],[.5,-.75],[.72,-.6]],.052,.012,CRB,14);slab([[1.3,-.12],[1.3,.12],[-1.9,.12],[-1.9,-.12]],.034,.008,[92,74,52],0);
+ slab([[1.12,-.36],[1.12,.36],[.78,.59],[.54,.73],[-1.08,.745],[-1.3,.615],[-1.78,.55],[-1.78,-.55],[-1.3,-.615],[-1.08,-.745],[.54,-.73],[.78,-.59]],.052,.012,CRB,14);slab([[1.3,-.12],[1.3,.12],[-1.9,.12],[-1.9,-.12]],.034,.008,[92,74,52],0);
  quad([-1.72,.06,-.54],[-2.3,.3,-.5],[-2.3,.3,.5],[-1.72,.06,.54],CRB,14);
  // 꼬리: 충격 흡수 구조, 배기구, 후미등, 날개 기둥
  loft([[-2.15,.33,.07,.07],[-2.45,.33,.05,.055],[-2.5,.33,.035,.045]],CRB,14,10,.6);cube(-2.515,.285,0,.02,.1,.07,BLK,18);tube([[-2.0,.46,0],[-2.28,.475,0]],.045,[120,104,92],14,D?12:7);loft([[-2.283,.475,.034,.034],[-2.29,.475,.034,.034]],[6,5,5],0,10,1);
@@ -627,14 +633,14 @@ function carBody(T_,q){const D=!q,ring=D?26:12,sub=D?3:1,L_=(S,k,m,e=.78,n=ring)
  // 주 날개
  {const S=[];for(let i=0;i<=(D?8:4);i++){const u=i/(D?8:4)*2-1;S.push([u*.485,-2.12,.83-(T_.rw==2?.035*(1-u*u):T_.rw==1?.03*u*u:0),.22,.12])}foil(S,BLK,14,D?10:6,.11)}
 }
-function carMeshes(){const wheel=(w,r,q)=>{const n=q?14:34,g=r/.36,P=q?[[.12,-w*.86],[.25,-w*.97],[.35,-w*.8],[.355,0],[.35,w*.8],[.25,w*.97],[.12,w*.86]]:[[.03,-w*.8],[.15,-w*.78],[.222,-w*.88],[.232,-w*.97],[.262,-w],[.305,-w*.985],[.334,-w*.93],[.35,-w*.8],[.357,-w*.45],[.357,w*.45],[.35,w*.8],[.334,w*.93],[.305,w*.985],[.262,w],[.232,w*.97],[.222,w*.88],[.15,w*.78],[.03,w*.8]],M_=P.length;
+function carMeshes(){const wheel=(w,r,q)=>{const n=q?14:34,g=r/.36,P=q?[[.12,-w*.86],[.245,-w*.97],[.345,-w*.82],[.357,0],[.345,w*.82],[.245,w*.97],[.12,w*.86]]:[[.03,-w*.8],[.145,-w*.78],[.218,-w*.88],[.23,-w*.97],[.258,-w],[.302,-w*.985],[.333,-w*.93],[.352,-w*.8],[.357,-w*.45],[.357,w*.45],[.352,w*.8],[.333,w*.93],[.302,w*.985],[.258,w],[.23,w*.97],[.218,w*.88],[.145,w*.78],[.03,w*.8]],M_=P.length;
   const G=P.map(([a,z])=>Array.from({length:n},(_,i)=>{const t=i/n*6.2832;return[Math.cos(t)*a*g,Math.sin(t)*a*g,z]}));
   grid2(G,M_,n,[16,16,18],0,j=>[0,0,P[j][1]*.55],(j,i)=>{const a=(P[j][0]+P[Math.min(M_-1,j+1)][0])/2;return a<.228?[[26,27,31],14]:a<.24?[BLK,31]:a>.268&&a<.3&&(i%17<6||q)?[BLK,17]:[[15,15,17],0]});
   if(!q)for(const s of[-1,1]){for(let i=0;i<9;i++){const a=i/9*6.2832,c=(t,e,z)=>[Math.cos(t)*e*g,Math.sin(t)*e*g,s*z];quad(c(a,.04,w*.82),c(a+.12,.21,w*.9),c(a+.42,.21,w*.87),c(a+.5,.05,w*.8),[30,31,36],14)}cone(0,-.028,.028,0,.001,.001,3,CRB,14);for(let i=0;i<6;i++){const a=i/6*6.283,b=a+1.05;vt([0,0,s*w*.9],[0,0,s],[190,194,200],14);vt([Math.cos(a)*.032,Math.sin(a)*.032,s*w*.88],[0,0,s],[190,194,200],14);vt([Math.cos(b)*.032,Math.sin(b)*.032,s*w*.88],[0,0,s],[190,194,200],14)}}};
- const flap=q=>{for(let e=0;e<2;e++){const S=[];for(let i=0;i<=(q?2:6);i++){const u=i/(q?2:6)*2-1;S.push([u*.48,.06-e*.125,-.02+e*.055,e?.15:.145,.34+e*.2])}foil(S,[12,12,14],e?0:14,q?6:10,.1)}
-  quad([-.215,.135,-.34],[-.215,.135,.34],[-.2,.02,.34],[-.2,.02,-.34],BLK,28,[.15625,.92,.53125,.92,.53125,.08,.15625,.08])};
+ const flap=q=>{for(let e=0;e<2;e++){const S=[];for(let i=0;i<=(q?2:6);i++){const u=i/(q?2:6)*2-1,cam=(1-u*u)*.018;S.push([u*.48,.065-e*.12+cam,-.02+e*.055,e?.145:.14,.34+e*.2])}foil(S,[12,12,14],e?0:14,q?6:10,.1)}
+  quad([-.215,.135,-.34],[-.215,.135,.34],[-.2,.02,.34],[-.2,.02,-.34],BLK,28,[.53125,.92,.78125,.92,.78125,.08,.53125,.08])};
  const at=(x,z,f)=>{const n=A.length;f();for(let i=n;i<A.length;i+=9){A[i]+=x;A[i+1]+=.357;A[i+2]+=z}};
- return{hel:mesh(()=>{const D=true;loft(spl([[.145,.855,.02,.03],[.13,.86,.085,.085],[.07,.868,.122,.125],[-.02,.872,.13,.135],[-.1,.868,.112,.118],[-.15,.86,.05,.06],[-.16,.86,.01,.01]],D?2:1),BLK,26,D?18:9,1);loft([[.148,.868,.06,.03],[.118,.87,.108,.034],[.06,.872,.129,.036],[.02,.872,.1325,.034]],[8,8,10],9,D?16:8,.9);if(D)loft([[.1,.9675,.02,.006],[0,1.005,.024,.008],[-.1,.98,.02,.008]],BLK,8,8);}),
+ return{hel:mesh(()=>{const D=true;loft(spl([[.15,.852,.018,.028],[.135,.858,.08,.082],[.075,.87,.12,.124],[-.015,.875,.132,.136],[-.105,.87,.108,.115],[-.155,.858,.046,.055],[-.165,.852,.009,.012]],1),BLK,26,18,1);loft([[.15,.866,.058,.028],[.12,.872,.106,.033],[.058,.876,.13,.035],[.012,.874,.134,.032]],[8,8,10],9,16,.9);loft([[.105,.968,.02,.006],[0,1.008,.024,.008],[-.105,.982,.02,.008]],BLK,8,8);}),
   // 운전대: x는 기둥 방향, y 위, z 오른쪽. 앞면은 운전자 쪽(-x)
   whl:mesh(()=>{const O=[[-.088,.07],[.088,.07],[.112,.052],[.104,-.03],[.062,-.078],[-.062,-.078],[-.104,-.03],[-.112,.052]],K=[20,21,25],n=O.length;
    for(const X of[-.012,.012])for(let i=1;i<n-1;i++)for(const q of[0,i,i+1])vt([X,O[q][1],O[q][0]],[Math.sign(X),0,0],K,14);for(let i=0;i<n;i++){const a=O[i],b=O[(i+1)%n];quad([-.012,a[1],a[0]],[-.012,b[1],b[0]],[.012,b[1],b[0]],[.012,a[1],a[0]],K,14)}
