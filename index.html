@@ -81,7 +81,7 @@ body.phn #pad svg{width:32px;height:32px}body.phn #pad #bA,body.phn #pad #bB{fon
 @media(orientation:portrait){body.phn #wg{bottom:200px}body.phn #pr{bottom:250px!important}}
 #bU,#bN,#tlt{display:none}
 body.phn #pad #bL,body.phn #pad #bR{display:none}
-body.phn.gyr #pad #bA{left:16px;right:auto;width:80px}body.phn.gyr #pad #bB{left:106px;right:auto;width:80px}body.phn.gyr.aut #pad #bB{left:16px}
+body.phn.gyr.gyr #pad #bB{left:16px;right:auto;width:112px;height:118px;font-size:18px}body.phn.gyr.gyr #pad #bA{left:138px;right:auto;width:78px;height:104px}@media(orientation:portrait){body.phn.gyr.gyr #pad #bB{width:88px;font-size:16px}body.phn.gyr.gyr #pad #bA{left:112px;width:62px}}
 body.phn.gyr #bU,body.phn.gyr #bN{display:block}
 body.phn.gyr #pad :is(#bU,#bN,#bD,#bP){width:76px;height:76px!important;font-size:16px;padding:0;line-height:1.1}
 body.phn.gyr #pad :is(#bU,#bN){right:102px}body.phn.gyr.gyr.gyr #pad :is(#bD,#bP){right:16px}body.phn.gyr.gyr.gyr #pad #bD{display:block}
@@ -2182,7 +2182,7 @@ let wkL=null;function wakeOn(){if(!touch||!navigator.wakeLock||wkL&&!wkL.release
 const PH=()=>touch&&set.dev==1,AG=()=>touch&&!PH();
 let UZ=1;
 function uiz(){UZ=PH()?Math.min(1,Math.max(innerHeight>innerWidth?.7:.5,Math.min(innerWidth,innerHeight*1.6)/1180)):1;document.documentElement.style.setProperty('--uz',UZ.toFixed(3))}
-function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 가속과 브레이크, ')+'오른쪽 끝은 DRS와 피트, 그 옆은 기어입니다. 화면 맨 위의 불이 파란색까지 차면 기어를 올리세요. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
+function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 브레이크와 가속, ')+'오른쪽 끝은 DRS와 피트, 그 옆은 기어입니다. 화면 맨 위의 불이 파란색까지 차면 기어를 올리세요. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
 addEventListener('touchstart',()=>{if(!touch){touch=true;tch()}},{passive:true});
 function menu(){st='menu';started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
 function begin(){tiltOn();wakeOn();TLT.t=TLT.said=0;laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
