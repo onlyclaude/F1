@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>포뮬러 그랑프리</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#d0101b"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="claude:search" content="브라우저에서 바로 하는 포뮬러 레이싱 게임. 몬자, 스파, 스즈카, 모나코, 바쿠, 오스틴, 실버스톤, 뉘르부르크링, 야스 마리나, 라스베이거스, 이스탄불 파크 서킷 중 하나와 열한 개 가상 팀 중 하나를 골라 상대 차 열 대와 겨루며, 키보드나 화면 버튼으로 조종한다. 차 뒤, 운전석 위, 콕핏에서 보는 3D 화면에 출발 신호등, 수동 변속, 타이어 마모와 피트인, DRS, 슬립스트림, 미니맵, 랩타임 기록이 있다. F1 게임, 자동차 경주.">
@@ -9,6 +9,7 @@
 :root{color-scheme:light;--red:#d8101f;--ink:#15161a;--yel:#ffe14d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+*{touch-action:manipulation;-webkit-touch-callout:none}#cv,#hud,#hud *{touch-action:none}
 body{margin:0;background:#15161a;color:#fff;font:500 16px/1.5 'Noto Sans KR',system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 :focus-visible{outline:3px solid var(--yel);outline-offset:2px}
@@ -241,7 +242,7 @@ body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{pa
    <fieldset class="seg ck"><legend><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.500"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.600 5.600l2.100 2.100M16.300 16.300l2.100 2.100M18.400 5.600l-2.100 2.100M7.700 16.300l-2.100 2.100"/></svg>자동</legend><label><input type="checkbox" name="ag" id="ag">변속</label><label><input type="checkbox" name="aw" id="aw">날개</label><label><input type="checkbox" name="al" id="al">출발</label><label><input type="checkbox" name="auto" id="auto">속도</label><label><input type="checkbox" name="ba" id="ba">브레이크 보조</label></fieldset>
    <fieldset class="seg"><legend><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/></svg>시점</legend><label><input type="radio" name="cam" id="k0" value="0" checked>뒤</label><label><input type="radio" name="cam" id="k1" value="1">운전석 위</label><label><input type="radio" name="cam" id="k2" value="2">콕핏</label></fieldset>
    <fieldset class="seg"><legend><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>전체 화면</legend><label><input type="radio" name="fs" id="f1" value="1" checked>켬</label><label><input type="radio" name="fs" id="f0" value="0">끔</label><small id="fsn" hidden></small></fieldset>
-   <fieldset class="seg"><legend><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M19 9h2v11h-5M8 17h3"/></svg>기기</legend><label><input type="radio" name="dev" id="d0" value="0" checked>디벗</label><label><input type="radio" name="dev" id="d1" value="1">핸드폰</label></fieldset>
+   <fieldset class="seg"><legend><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="13" height="16" rx="2"/><path d="M19 9h2v11h-5M8 17h3"/></svg>기기</legend><label><input type="radio" name="dev" id="dv0" value="0" checked>디벗</label><label><input type="radio" name="dev" id="dv1" value="1">핸드폰</label></fieldset>
    <fieldset class="seg"><legend><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.200 6.800L21 12l-6.800 2.200L12 21l-2.200-6.800L3 12l6.800-2.200z"/></svg>화질</legend><label><input type="radio" name="q" id="q0" value="0" checked>자동</label><label><input type="radio" name="q" id="q1" value="1">높음</label><label><input type="radio" name="q" id="q2" value="2">성능 우선</label></fieldset>
    <div class="acts"><button class="go" id="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 5c5-3 9 3 14 0v9c-5 3-9-3-14 0M12 4.500v9"/></svg>출발</button><button class="go gn" id="gn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c6 5 6 13 0 18M12 3c-6 5-6 13 0 18"/></svg>온라인</button><button class="go gn" id="lbB" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20v-6h6v6M9 20V6h6v14M15 20v-9h6v9M2 20h20"/></svg>랭킹</button></div>
   </div>
@@ -251,7 +252,7 @@ body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{pa
    <div><b>토</b><p>위에서 봤을 때 앞바퀴가 안이나 바깥으로 틀어진 정도입니다. 앞쪽이 모이면 토인(1~2), 벌어지면 토아웃(4~5)입니다.</p><p>토인은 직진이 안정적이고 타이어가 오래갑니다. 토아웃은 코너에 날카롭게 들어가지만 뒤가 쉽게 미끄러지고 타이어가 빨리 닳습니다. 처음에는 2~3을 추천합니다.</p></div>
    <svg viewBox="0 0 120 130" role="img" aria-label="위에서 본 앞바퀴 방향"><path d="M60 14v96M30 46h60" stroke="#fff" stroke-width="5" fill="none"/><path d="M60 6l-9 16h18z" fill="#fff"/><rect id="wl" x="17" y="24" width="18" height="44" rx="5" fill="#15161a"/><rect id="wr_" x="85" y="24" width="18" height="44" rx="5" fill="#15161a"/><text id="tt" x="60" y="127" text-anchor="middle" fill="#fff" font-size="15" font-weight="700"></text></svg></div></details>
   <details class="ex"><summary>트랙 연습 설명</summary><div class="ex2 ex3">
-   <div><b>도로 위의 선</b><p>이 게임에서 가장 빠르게 달릴 수 있는 길입니다. 초록은 가속, 노랑은 속도 유지, 빨강은 브레이크입니다. 지금 속도에 맞춰 색이 바뀌므로, 빠르게 다가갈수록 빨간 구간이 앞으로 당겨집니다.</p></div>
+   <div><b>서 있는 표지</b><p>표지를 따라가면 이 게임에서 가장 빠른 길입니다. 초록 위쪽 화살은 가속, 노란 막대는 속도 유지, 빨간 아래쪽 화살은 브레이크입니다. 차가 다가가면 표지가 앞으로 넘어져 길을 비켜 줍니다. 지금 속도에 맞춰 색이 바뀌므로, 빠르게 다가갈수록 빨간 표지가 더 앞에서부터 나타납니다.</p></div>
    <div><b>위쪽 안내판</b><p>지금 위치의 추천 속도, 주행선까지의 거리, 다음 코너의 속도와 기어를 보여 줍니다. 추천 속도는 타이어 종류와 마모, 다운포스, 토에 맞춰 계산합니다.</p></div>
    <div><b>코너별 비교</b><p>일시정지를 누르면 코너마다 추천 속도와 내 속도를 비교한 표가 나옵니다. 파란 숫자는 더 빨라도 되는 코너, 빨간 숫자는 너무 빨리 들어간 코너입니다.</p></div></div></details>
   <details class="ex"><summary>타이어 마모 설명</summary><p class="exn">타이어가 60% 아래로 남으면 조향력과 브레이크가 5%씩 줄고, 50% 아래에서는 직선 속도도 1% 줄어듭니다. 그 뒤로는 10% 줄 때마다 셋 다 1%씩 더 줄어서, 10% 아래에서는 조향력 -9%, 브레이크 -10%, 직선 속도 -5%가 되고, 접지력도 40% 줄어듭니다. AI 차는 같은 구간에서 조향력 -15%, 브레이크 -8%, 직선 속도 -8%로 시작해 10%마다 3%씩 더 줄고, 10% 아래에서는 접지력도 40% 줄어듭니다. 앞차 60m 안에 차가 없는 클린 에어에서는 타이어가 10% 덜 닳습니다. 타이어 마모를 없음으로 고르면 아래 내용이 모두 꺼지고, 타이어가 처음 상태 그대로 유지됩니다. 온라인에서는 방장이 고른 설정을 함께 씁니다.</p><div class="ex2 ex3">
@@ -1609,7 +1610,7 @@ const solo=()=>!!set.solo&&!net.on,lapN=()=>laps==99?'무제한':laps+'랩';
 // 마모가 없으면 기록도 따로 남긴다
 const rk=()=>TR[set.trk].id+(set.tw?'':'-nw');
 const baseK=(trk,dif,laps)=>[0.938,0.907,0.899,0.849,0.941,0.899,0.956,0.899,0.897,0.898,0.906][trk]*([.87,.925,.97,.75][dif]||.925)*(!set.tw?1:laps>=8?(trk==3?.94:.957):laps>=5?.98:1);
-function reset_(){for(const c of cars){c.dk=0;c.di=undefined;c.dg=null}dT=-9;FX.length=0;FW=null;document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
+function reset_(){FELL.clear();for(const c of cars){c.dk=0;c.di=undefined;c.dg=null}dT=-9;FX.length=0;FW=null;document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
 function grid(demo){
  // 팀 열한 곳이 한 대씩. 출발 순위는 메뉴에서 고르고, 상대는 빠른 순서로 선다
  if(!demo&&net.on){time=0;net.line();reset_();return}
@@ -1668,7 +1669,6 @@ function safe(c){const i=si(c.p),n=Math.round(3+c.s*12),d=(set.df-3)/2;let v=1.3
 const SA=()=>[.68,1,1.4][set.sa]||1;
 const autoG=()=>set.ag||touch&&!GYR();
 const rev=()=>{me.g=-1;me.s=me.bk=0;sl=lock=open=0;say(autoG()?'후진. 브레이크를 길게 누르면 다시 전진':'후진 기어. '+(touch?'가속을 누르면 뒤로 가고, 기어 +를 누르면 다시 전진':'W를 누르면 뒤로 갑니다'),2)};
-function stall(){const c=me;if(c.g>0&&c.s<.03&&!c.pit&&!autoG()){c.g=0;say('안티스톨: 1단으로 내렸어요',1.2)}}
 function shift(d){const c=me;if(st=='menu'||c.pit||!c.go)return;const n=c.g+d;if(n>7)return;
  if(c.g<0){if(d>0){if((c.bk||0)>1.5)say('멈춘 뒤에 1단으로 올리세요',1);else{c.g=0;c.bk=0;say('1단',.8)}}return}
  if(n<0){if(c.s<.035)rev();else say('멈춘 뒤에 후진 기어를 넣으세요',1);return}if(d<0&&c.s/GT[n]>1.06){say('속도가 너무 빨라 기어를 못 내려요',1);return}c.g=n;cutT=.03;if(d<0&&ac)beep(150,.05)}
@@ -1728,7 +1728,6 @@ function drive(dt){
  c.kp=lerp(c.kp,clamp(kd,-km,km),Math.min(1,dt*(16-5*c.s)*(1+.28*tO)*(1+.25*br-.12*th)));
  c.psi=clamp(c.psi+(c.kp-kr)*vm*dt,-.9,.9);c.lat=vm*Math.sin(c.psi);c.vs=c.kp*vm*vm/12.6;
  c.x+=c.lat/7*dt;
- stall();
  // 앞뒤 방향 힘
  cutT-=dt;spin-=dt;lb-=dt;
  if(autoG()){agT-=dt;if(agT<0){if(rp>.97&&c.g<7){c.g++;agT=.16;cutT=.03}else if(c.g&&c.s/GT[c.g-1]<(br?.93:.8)){c.g--;agT=.12}}}
@@ -1848,10 +1847,29 @@ const PW=new Float32Array(420);
 function pwalk(n){const P=ptune(),N=T.N,v=P.v,i0=si(me.p);let u=me.s,k_=null;for(let k=0;k<n;k++){const i=(i0+k)%N,t=v[i],d=u-t,sl_=v[(i+3)%N]-v[(i+N-3)%N];let a=d>.015?-1:d<-.025?1:sl_>.0035?1:sl_<-.0035?-1:t>.9?1:0;
   const ds=P.ds[i]/(KM/3.6);if(u>t)u=Math.max(t,Math.sqrt(Math.max(.0004,u*u-1.9*(brk(u)*.9+.15*u*u)*ds)));else u=Math.min(t,Math.sqrt(u*u+2*Math.max(0,Math.min(cap(u)*.8,POW*.95/Math.max(GT[0],u*1.05))-DRC*u*u)*ds));
   PW[k]=k_=k_==null?a:k_+(a-k_)*.3}return n}
+// 라인 위에 서 있는 표지: 가속은 위쪽 화살, 유지는 가로 막대, 브레이크는 아래쪽 화살. 차가 다가오면 앞으로 넘어져 도로 위 화살표가 된다
+const BST=9,FELL=new Map(),SHP=[
+ [[[-.62,0],[-.62,.36],[0,.92],[0,.54]],[[.62,0],[.62,.36],[0,.92],[0,.54]]],
+ [[[-.6,.3],[-.6,.62],[.6,.62],[.6,.3]]],
+ [[[-.68,.66],[-.68,1.04],[0,.42],[0,0]],[[.68,.66],[.68,1.04],[0,.42],[0,0]]]];
+function pboards(qd,n){const P=PL_,N=T.N,b0=Math.floor(me.p/SEG),f0=me.p/SEG-b0,D0=9+me.s*KM/3.6*.27;
+ for(const k of FELL.keys())if(k<b0-20||k>b0+D0/SM+14)FELL.delete(k);
+ for(let j=Math.floor((b0+n-2)/BST)*BST;j>b0;j-=BST){const k=j-b0,i=((j%N)+N)%N,d=(k-f0)*SM;if(d<D0&&!FELL.has(j))FELL.set(j,tNow);
+  // 넘어지는 각도: 점점 빨라지다가 바닥에서 살짝 튄다
+  const t0=FELL.get(j),t=t0==null?0:clamp((tNow-t0)/.34,0,1),e=t<.62?(t/.62)**2:1-.10*Math.sin((t-.62)/.38*Math.PI),A=e*1.545,cA=Math.cos(A),sA=Math.sin(A);
+  const o=at(j*SEG,P.x[i]).o,o2=at((j+2)*SEG,P.x[(i+2)%N]).o,f=nrm(vsub(o2,o)),rt=nrm([-f[2],0,f[0]]),up=nrm(crs(rt,f)).map((v,z,q)=>q[1]<0?-v:v),u=up.map((v,z)=>v*cA+f[z]*sA),w=f.map((v,z)=>v*cA-up[z]*sA),h=.05+.13*sA+Math.min(.12,d*.0005);
+  const c=PW[k]||0,s=c<-.35?2:c<.35?1:0,a=.94*Math.min(1,(n-k)/40)*Math.min(1,Math.max(0,d-1)/6),C=s==2?[1,.13,.1]:s==1?[1,.8,.1]:[.12,.95,.42],z_=1.45+Math.min(.9,d*.005);
+  const pt=([x,y],q,g=0)=>{const X=x*z_,Y=y*z_;return[0,1,2].map(m=>o[m]+rt[m]*X+u[m]*Y+w[m]*q+(m==1?h:0))},K=(m,v=a)=>[C[0]*m*v,C[1]*m*v,C[2]*m*v,v],dk=[.01*a,.01*a,.015*a,.72*a];
+  for(const L of SHP[s]){const M=L.map(p=>p.map(v=>v)),cx=(M[0][0]+M[1][0]+M[2][0]+M[3][0])/4,cy=(M[0][1]+M[1][1]+M[2][1]+M[3][1])/4;
+   // 뒤판(검은 테두리), 두께가 보이는 옆면, 앞면
+   const O=M.map(([x,y])=>[x+(Math.abs(x)<.01?0:Math.sign(x-cx)*.05),y+Math.sign(y-cy)*.07]);qd(...O.map(p=>pt(p,.24)),dk,1);
+   for(let m=0;m<4;m++){const p=M[m],q=M[(m+1)%4];if(Math.abs(p[0])<.01&&Math.abs(q[0])<.01)continue;qd(pt(p,.23),pt(q,.23),pt(q,0),pt(p,0),K(m==1?.62:.3),1)}
+   qd(...M.map(p=>pt(p,0)),K(1),1);
+   const g=(p,q,v)=>[p[0]+(q[0]-p[0])*v,p[1]+(q[1]-p[1])*v];qd(pt(g(M[0],M[1],.74),-.004),pt(M[1],-.004),pt(M[2],-.004),pt(g(M[3],M[2],.74),-.004),[.5*a,.5*a,.5*a,.28*a],1)}}}
 // 도로 위의 색 선
 function proad(qd){if(me.ai||me.pit||st=='menu')return;const n=pwalk(Math.round(clamp(90+me.s*230,90,310))),P=PL_,N=T.N,i0=si(me.p),f0=me.p/SEG-Math.floor(me.p/SEG),b0=Math.floor(me.p/SEG),w=.062;let A=null;
  for(let k=2+(b0&1);k<n;k+=2){const i=(i0+k)%N,d=k-f0,q=(b0+k)*SEG,x=P.x[i],h=.035+d*.0006,a=at(q,x-w).o,b=at(q,x+w).o;a[1]+=h;b[1]+=h;
-  if(A&&(b0+k)%12){const c=PW[k],o=.82*Math.min(1,(n-k)/50)*Math.min(1,(k-1)/5),r=c<0?1:1-c*.9,g=c<0?.78+c*.72:.78+c*.12,l=c<0?.08:c*.32;qd(A[0],A[1],b,a,[r*o,g*o,l*o,o*.9],1)}A=[a,b]}}
+  if(A&&(b0+k)%12){const c=PW[k],o=.3*Math.min(1,(n-k)/50)*Math.min(1,(k-1)/5),r=c<0?1:1-c*.9,g=c<0?.78+c*.72:.78+c*.12,l=c<0?.08:c*.32;qd(A[0],A[1],b,a,[r*o,g*o,l*o,o*.9],1)}A=[a,b]}pboards(qd,n)}
 // 다음 코너와 브레이크 지점 표시
 let PT_=[];
 function ptag(VP){const on=prac()&&st=='race'&&!me.ai&&!me.pit;if(!PT_.length){if(!on)return;for(const c of['tg pb','tg pa']){const e=document.createElement('div');e.className=c;$('hud').append(e);PT_.push(e)}}
@@ -2186,6 +2204,10 @@ let UZ=1;
 function uiz(){UZ=PH()?Math.min(1,Math.max(innerHeight>innerWidth?.7:.5,Math.min(innerWidth,innerHeight*1.6)/1180)):1;document.documentElement.style.setProperty('--uz',UZ.toFixed(3))}
 function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 브레이크와 가속, ')+'오른쪽 끝은 DRS와 피트, 그 옆은 기어입니다. 화면 맨 위의 불이 파란색까지 차면 기어를 올리세요. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
 addEventListener('touchstart',()=>{if(!touch){touch=true;tch()}},{passive:true});
+// 확대 막기: 두 번 누르기와 두 손가락 벌리기. 누르는 버튼과 입력 칸은 그대로 둔다
+{let tE=0;document.addEventListener('touchend',e=>{const t=Date.now(),q=t-tE<400;tE=t;if(!e.cancelable)return;const el=e.target.closest?.('button,a,input,select,textarea,label,summary');if(el?.closest('#pad')||q&&!el)e.preventDefault()},{passive:false});
+for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})}
 function menu(){st='menu';started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
 function begin(){tiltOn();wakeOn();TLT.t=TLT.said=0;laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
  for(const k in in_)in_[k]=0;$('menu').hidden=$('box').hidden=true;$('hud').hidden=$('lt').hidden=$('pz').hidden=false;[...$('lt').children].forEach(e=>e.classList.remove('on'));document.activeElement?.blur();tch();size()}
