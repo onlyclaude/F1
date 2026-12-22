@@ -60,6 +60,9 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px}
 #pad svg{width:38px;height:38px;vertical-align:middle}
 #bL{left:16px}#bR{left:110px}#bB{right:16px;border-color:#ff5a5a!important}#bP{right:110px;height:56px!important}
 #bD,#bA{display:none}
+#sp #eR{all:unset;display:block}.tch #sp #eR{display:none}#en{display:block;margin-top:4px;line-height:1.1}#eb{background:#4b9bff!important}#eR.on #eb{background:#6ff3ff!important}#eR.on #en{color:#6ff3ff}#eR.lo #en{color:#ffb02e}.tch #eR{display:none}
+#pad #bE{right:16px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 94px);height:76px;padding:0;line-height:1.15;border-color:#4b9bff;background:linear-gradient(0deg,rgba(45,125,255,.62) var(--e,100%),rgba(16,17,22,.6) 0)}#bE b,#bE small{display:block}#bE b{font-size:16px}#bE small{font-size:14px}#pad #bE.on{border-color:#6ff3ff;box-shadow:0 0 0 3px rgba(111,243,255,.45);background:linear-gradient(0deg,rgba(40,205,235,.8) var(--e,100%),rgba(16,17,22,.6) 0)}#pad #bE.lo{opacity:.55}
+body.phn.gyr #pad #bE{width:76px;height:76px!important;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 172px)!important}body.phn:not(.gyr) #pad #bE{width:154px;height:46px;bottom:max(184px,calc(env(safe-area-inset-bottom) + 168px))}body.phn:not(.gyr) #bE :is(b,small){display:inline;margin:0 3px}
 #fsn{display:block;font-size:13px;opacity:.9;max-width:260px;margin-left:8px}
 #rw{left:50%;bottom:30%;width:64px;margin-left:0;transform:translateX(-50%);text-align:center;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}#rw svg{width:52px;height:52px;display:block;margin:0 auto;fill:currentColor;stroke:#111;stroke-width:2}#rw small{font-size:15px;font-weight:800;color:#fff;text-shadow:0 1px 3px #000}#rw.l1{color:#3df08a}#rw.l2{color:#ffd22e}#rw.l3{color:#ff4b3e}#rw.l3 svg{animation:rwb .35s steps(2) infinite}@keyframes rwb{50%{opacity:.35}}
 #ss{left:50%;bottom:64px;transform:translateX(-50%);background:rgba(16,17,22,.8);border-radius:6px;padding:4px 12px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px;color:#8fd3ff}#ss i{width:80px;height:8px;background:#3a3c45;border-radius:4px;overflow:hidden}#ss b{display:block;height:100%;background:#8fd3ff}#ss.dt{color:#ffb35c}#ss.dt b{background:#ffb35c}.tch #ss{bottom:160px}body.phn #ss{bottom:150px}
@@ -109,7 +112,7 @@ body.phn.aut #pad #bA,body.phn.awg #pad #bD{display:none}body.phn.awg #pad #bP{r
  <div id="cn" class="pl"></div>
  <div id="pr" class="pl" hidden><div class="p1"><b id="pa"></b><span id="pv"></span><small id="px"></small></div><div id="pn"></div></div>
  <div id="wg" class="pl" hidden></div>
- <div id="sp" class="pl"><div class="r"><b id="gr">1</b><small id="gd">단</small><b id="kmh">0</b><small>km/h</small></div><div id="rp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="br"><i id="tw"></i></div><small id="tn">타이어</small></div>
+ <div id="sp" class="pl"><div class="r"><b id="gr">1</b><small id="gd">단</small><b id="kmh">0</b><small>km/h</small></div><div id="rp"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="br"><i id="tw"></i></div><small id="tn">타이어</small><div id="eR"><div class="br"><i id="eb"></i></div><small id="en">배터리</small></div></div>
  <div id="lt" hidden><i></i><i></i><i></i><i></i><i></i></div>
  <div id="rw" hidden><svg viewBox="0 0 40 40"><path d="M20 38 L6 18 H14 V3 H26 V18 H34 Z"/></svg><small></small></div>
  <div id="bv" hidden>뒤 보기</div>
@@ -121,7 +124,7 @@ body.phn.aut #pad #bA,body.phn.awg #pad #bD{display:none}body.phn.awg #pad #bP{r
 <div id="pad" hidden>
  <button id="bL" aria-label="왼쪽"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16 3v18L4 12z"/></svg></button>
  <button id="bR" aria-label="오른쪽"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8 3v18l12-9z"/></svg></button>
- <button id="bP">피트</button><button id="bD">DRS</button><button id="bA">가속</button><button id="bB">브레이크</button><button id="bU" aria-label="기어 올림"><b>+</b><small>기어</small></button><button id="bN" aria-label="기어 내림"><b>−</b><small>기어</small></button><div id="tlt"><i></i></div>
+ <button id="bP">피트</button><button id="bE" aria-label="배터리"><b>배터리</b><small id="ep">100%</small></button><button id="bD">DRS</button><button id="bA">가속</button><button id="bB">브레이크</button><button id="bU" aria-label="기어 올림"><b>+</b><small>기어</small></button><button id="bN" aria-label="기어 내림"><b>−</b><small>기어</small></button><div id="tlt"><i></i></div>
 </div>
 
 <style>
@@ -263,7 +266,7 @@ body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{pa
    <div><b>쓰는 법</b><p>1. 빨간불이 켜지는 동안 엔터를 누르고 있습니다.<br>2. 그대로 왼쪽 Shift와 W를 함께 눌러 회전수를 초록 칸에 맞춥니다.<br>3. 불이 모두 꺼지면 엔터를 뗍니다.<br>4. 출발하면 Shift를 떼고 W만 누릅니다.</p></div>
    <div><b>떼는 순간의 회전수</b><div class="rev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="hi"></i><i class="hi"></i></div><p>초록은 완벽한 출발로 잠시 더 빠르게 가속합니다. 낮으면 힘이 모자라고, 높으면 바퀴가 헛돕니다. 불이 꺼지기 전에 떼면 부정 출발로 5초가 더해집니다.</p></div></div>
    <p class="exn">출발할 때만 쓰며, 자동 항목의 출발을 켜면 저절로 출발합니다.</p></details>
-  <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약, C 시점.</p>
+  <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), 오른쪽 Shift 배터리(ERS, 누르면 켜지고 브레이크를 밟으면 꺼지면서 충전), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약, C 시점.</p>
  </div></div>
 </form></div>
 <div id="box" class="ov" hidden><div role="dialog" aria-labelledby="bt"><h2 id="bt"></h2><div id="bd"></div><div class="bt"><button id="b1"></button><button id="b2"></button></div></div></div>
@@ -1418,7 +1421,7 @@ function dash(){if(!DC){DC=document.createElement('canvas');DC.width=384;DC.heig
  x.textBaseline='middle';x.textAlign='center';x.fillStyle=rp>.97?'#ff4a3d':'#fff';x.font='800 150px '+f;x.fillText(R?'R':String((me.g||0)+1),192,118);
  x.font='800 60px '+f;x.fillStyle='#fff';x.fillText(String(Math.round(me.s*KM+(me.bk||0)*3.6)),70,88);x.font='600 24px '+f;x.fillStyle='#8f96a3';x.fillText('km/h',70,128);x.fillText('LAP',316,62);x.fillStyle='#fff';x.font='800 46px '+f;x.fillText(clamp(Math.floor(me.p/T.L)+1,1,laps)+(laps==99?'':'/'+laps),316,98);
  x.fillStyle=open?'#2be07a':dOK(me)?'#12603a':'#1c1e23';x.fillRect(268,126,96,38);x.fillStyle=open?'#04140b':'#dfe5ec';x.font='800 30px '+f;x.fillText('DRS',316,147);x.fillStyle='#1c1e23';x.fillRect(22,150,96,12);x.fillStyle='#ff3434';x.fillRect(22,150,96*br,12);
- const b=(y,v,c,t)=>{x.fillStyle='#1c1e23';x.fillRect(74,y,288,20);x.fillStyle=c;x.fillRect(74,y,288*clamp(v,0,1),20);x.fillStyle='#8f96a3';x.font='600 24px '+f;x.textAlign='left';x.fillText(t,20,y+12)};b(188,th,'#2be07a','THR');b(220,1-me.w,TY[me.ty??1][1],'TYR');
+ const b=(y,v,c,t)=>{x.fillStyle='#1c1e23';x.fillRect(74,y,288,18);x.fillStyle=c;x.fillRect(74,y,288*clamp(v,0,1),18);x.fillStyle='#8f96a3';x.font='600 24px '+f;x.textAlign='left';x.fillText(t,20,y+11)};b(176,th,'#2be07a','THR');b(203,1-me.w,TY[me.ty??1][1],'TYR');b(230,me.e??1,me.eo?'#6ff3ff':'#4b8bff','ERS');
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,DC)}
 // ---------- 피트 정차 동작 ----------
 // 시간 t는 0초 도착, 2.5초 출발 기준. 잭으로 들고, 너트를 풀고, 헌 바퀴를 빼고, 새 바퀴를 끼우고, 조이고, 내린다
@@ -1610,7 +1613,7 @@ const solo=()=>!!set.solo&&!net.on,lapN=()=>laps==99?'무제한':laps+'랩';
 // 마모가 없으면 기록도 따로 남긴다
 const rk=()=>TR[set.trk].id+(set.tw?'':'-nw');
 const baseK=(trk,dif,laps)=>[0.938,0.907,0.899,0.849,0.941,0.899,0.956,0.899,0.897,0.898,0.906][trk]*([.87,.925,.97,.75][dif]||.925)*(!set.tw?1:laps>=8?(trk==3?.94:.957):laps>=5?.98:1);
-function reset_(){FELL.clear();for(const c of cars){c.dk=0;c.di=undefined;c.dg=null}dT=-9;FX.length=0;FW=null;document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
+function reset_(){FELL.clear();for(const c of cars){c.e=1;c.eo=0;c.dk=0;c.di=undefined;c.dg=null}dT=-9;FX.length=0;FW=null;document.body.classList.remove('pitin');time=0;spin=0;lapT0=0;tow=0;br=th=sl=lock=open=cutT=agT=acc_=pitch=roll=dirty=kerb=skid=hold=jump=lb=0;rv=.12;}
 function grid(demo){
  // 팀 열한 곳이 한 대씩. 출발 순위는 메뉴에서 고르고, 상대는 빠른 순서로 선다
  if(!demo&&net.on){time=0;net.line();reset_();return}
@@ -1658,12 +1661,13 @@ if(d>0&&d<2600&&o.s<c.s+.04&&Math.abs(o.x-c.x)<.42){tx=o.x>0?o.x-.6:o.x+.6;if(d<
  tx=clamp(tx,-e+.19,e-.19);const mv=clamp((tx-c.x)*2.2,-.9,.9)*Math.min(1,c.s*4);c.x+=mv*dt+(T.xl[(i+1)%T.N]-T.xl[i])*c.s*V*dt/k/SEG;c.x=clamp(c.x,-e-.06,e+.06);c.st=lerp(c.st,clamp(mv*.6+cu/9,-1,1),dt*6);
  dzUp(c);c.dr=T.op[i]&&c.s>.4&&dOK(c)&&c.s<=tg+.01?1:0;
  const ak=wake(c);if(!T.cu[i])tg*=1+.07*ak[0];else if(Math.abs(T.cu[i])>1.5)tg*=1-.085*ak[1]*clamp(c.s*1.6-.35,.2,1);
- if(c.s<tg)c.s=Math.min(tg,c.s+Math.max(.01,force(c.s,(c.dr?DRS_:DRC)*(1-.13*ak[0]))-(T.Y[(i+1)%T.N]-T.Y[i])/SM*.15)*dt);else c.s=Math.max(tg,c.s-(brk(c.s)*(1-bL)+.14*c.s*c.s)*dt);
+ {const e_=c.e??1,sv=c.s<tg-.03||!T.cu[i]&&!T.cu[(i+12)%T.N];let g=9;for(const o of cars)if(o!=c&&!o.pit)g=Math.min(g,Math.abs(o.p-c.p)/(V*Math.max(c.s,.1)));c.eo=st=='race'&&sv&&c.s>.5&&!T.cu[i]&&g<1.2&&e_>(c.eo?.04:.35)?1:0;if(c.eo)tg*=1.035;c.e=clamp(e_+(c.eo?-1:c.s>tg+.01?1:.2)*dt/ET,0,1)}
+ if(c.s<tg)c.s=Math.min(tg,c.s+Math.max(.01,(c.eo?EP/c.s:0)+force(c.s,(c.dr?DRS_:DRC)*(1-.13*ak[0]))-(T.Y[(i+1)%T.N]-T.Y[i])/SM*.15)*dt);else c.s=Math.max(tg,c.s-(brk(c.s)*(1-bL)+.14*c.s*c.s)*dt);
  c.p+=c.s*V*dt/k;
 }
 // 지금 낼 수 있는 안전한 속도: 앞쪽 코너의 적정 속도에 타이어, 다운포스, 앞차를 반영한다
 let as_=0;
-function safe(c){const i=si(c.p),n=Math.round(3+c.s*12),d=(set.df-3)/2;let v=1.3;for(let k=1;k<=n;k++)v=Math.min(v,T.pr[(i+k)%T.N]);v*=.945*TY[c.ty][2]**.5*(1+.03*d*Math.min(1,v*1.6))*Math.sqrt((1-wpen(wband(c.w),0)[0])*(set.tw&&c.w>.9?.6:1))*(1-wpen(wband(c.w),0)[2]*.5);if(c.pu)v=Math.min(v,.36);
+function safe(c){const i=si(c.p),n=Math.round(3+c.s*12),d=(set.df-3)/2;let v=1.3;for(let k=1;k<=n;k++){const q=T.pr[(i+k)%T.N];v=Math.min(v,(c.eo||open)&&q>.97?1.3:q)}v*=.945*TY[c.ty][2]**.5*(1+.03*d*Math.min(1,v*1.6))*Math.sqrt((1-wpen(wband(c.w),0)[0])*(set.tw&&c.w>.9?.6:1))*(1-wpen(wband(c.w),0)[2]*.5);if(c.pu)v=Math.min(v,.36);
  if(set.auto)for(const o of cars){const g=o.p-c.p;if(o!=c&&!o.pit&&g>0&&g<950+Math.max(0,c.s-o.s)*V*.7&&Math.abs(o.x-c.x)<.24)v=Math.min(v,o.s+.01)}return v}
 // 조향각 단계: 앞바퀴가 꺾이는 최대 각도와 꺾이는 빠르기
 const SA=()=>[.68,1,1.4][set.sa]||1;
@@ -1679,6 +1683,9 @@ function clutch(dt,live){const u=in_.u||set.auto;rv=ap(rv,u?(in_.h?.64:1):.12,dt
  if(!manL()){if(live){me.go=1;spin=.12}return}
  if(in_.b){hold=1;return}
  if(hold){hold=0;if(live)launch(rv);else if(rv>.3&&!jump){jump=1;me.pen=5;say('부정 출발! 5초가 더해집니다',5)}}else if(live&&u)launch(0)}
+// 배터리: 한 번 누르면 켜지고, 다시 누르거나 브레이크를 밟거나 가속을 떼면 꺼진다
+const EP=.02,ET=33;
+function ers(){const c=me;if(c.ai||c.pit||st!='race'||!c.go||c.g<0)return;if(c.eo){c.eo=0;beep(420,.05);return}if(c.s<.3)say('배터리는 시속 100km부터 쓸 수 있어요',1);else if((c.e??1)<.03)say('배터리가 비었어요. 브레이크를 밟으면 다시 차요',1.4);else if(th>.2&&br==0){c.eo=1;beep(880,.07)}else say('가속하는 동안에만 쓸 수 있어요',.9)}
 // 앞차와의 시간 차이(초). 앞에 차가 없으면 Infinity. DRS는 이 값이 1초 이하일 때만 열 수 있다
 const gapA=c=>{if(c==me&&solo())return 0;let d=Infinity;for(const o of cars)if(o!=c&&!o.pit&&o.p>c.p)d=Math.min(d,o.p-c.p);return d/(V*Math.max(c.s,.05))},DG=1;
 function dzUp(c){const i=si(c.p),o=c.di??i;c.di=i;if(i==o)return;const w=(i-o+T.N)%T.N;if(w>T.N/2)return;if(T.op[o]&&T.op[o]!=T.op[i]&&T.op[o]==(c.dk||0))c.dk=0;T.dz.forEach((z,k)=>{const a=(z[0]-o+T.N)%T.N;if(a&&a<=w){c.dk=gapA(c)<=DG?k+1:0;if(c==me&&!solo())c.dg=[k+1,gapA(c)]}})}
@@ -1688,24 +1695,26 @@ function drive(dt){
  dzUp(me);
  if(!me.go){clutch(dt,1);if(!me.go){acc_=0;return}}
  const c=me,i=si(c.p),cu=T.cu[i],N=T.N,s0=c.s,dir=clamp(in_.r-in_.l+tilt(),-1,1),L0=Math.floor(c.p/T.L),q0=c.p/SEG%N;
- if(pitLane(c,dt)){br=th=sl=lock=open=skid=kerb=us=c.bk=as_=0;c.vs=c.psi=c.kp=c.lat=0;c.g=c.s<.3?0:2;0}
+ if(pitLane(c,dt)){br=th=sl=lock=open=skid=kerb=us=c.bk=as_=c.eo=0;c.vs=c.psi=c.kp=c.lat=0;c.g=c.s<.3?0:2;0}
  else{
  const ax=Math.abs(c.x),e=T.hw[i]/7,kk=kf(i,c.x),off=ax>e+.13,trap=off&&Math.abs(cu)>2.5;kerb=!off&&ax>e-.03&&Math.abs(cu)>2.2?1:0;
  // 앞차의 영향: 직선에서는 공기 저항이 줄고, 코너에서는 다운포스가 줄어든다
 
  // 자동 변속에서는 멈춘 채 브레이크를 1초 누르면 전진과 후진이 바뀐다
  if(autoG()&&in_.d&&c.s<.012&&(c.bk||0)<.3){if((rT+=dt)>1){rT=-9;if(c.g<0){c.g=0;say('전진',1)}else rev()}}else if(!in_.d)rT=0;
- if(c.g<0){as_=0;const gas=(in_.u||set.auto||AG())&&!in_.d,hp=in_.h?.5:1;br=ap(br,in_.d?hp:0,5*dt,9*dt);th=ap(th,gas?hp:0,4.5*dt,8*dt);c.st+=clamp(dir-c.st,-dt*5.5,dt*5.5);
+ if(c.g<0){as_=c.eo=0;const gas=(in_.u||set.auto||AG())&&!in_.d,hp=in_.h?.5:1;br=ap(br,in_.d?hp:0,5*dt,9*dt);th=ap(th,gas?hp:0,4.5*dt,8*dt);c.st+=clamp(dir-c.st,-dt*5.5,dt*5.5);
   c.bk=gas?ap(c.bk||0,7*hp,3*dt,3*dt):Math.max(0,(c.bk||0)-(1.2+br*9)*dt);if(c.bk>0&&cars.some(o=>o!=c&&!o.pit&&c.p-o.p>0&&c.p-o.p<930&&Math.abs(o.x-c.x)<.27))c.bk=0;
   const v=-c.bk,W_=T.lim[c.x>0?1:0][i];c.psi=clamp(c.psi+(c.st*.085*SA()-cu/(330*SM)/kk)*v*dt,-.9,.9);const x1=c.x+v*Math.sin(c.psi)/7*dt;if(Math.abs(x1)<W_||Math.abs(x1)<Math.abs(c.x))c.x=x1;else{dent(Math.abs(v*Math.sin(c.psi)));c.bk=Math.min(c.bk,.6)}c.p+=v*Math.cos(c.psi)/UM/kk*dt;
   c.s=0;c.kp=c.vs=c.lat=sl=lock=open=skid=kerb=us=tow=dirty=0}else{
  {const w=wake(c);tow=w[0];dirty=Math.abs(cu)>1.5?w[1]:0}
  // 페달은 키를 눌러도 서서히 밟힌다
- let ab=0,coast=0;if((set.auto||set.ba)&&!off){let l=safe(c)*(set.auto?1-.07*clamp(us*1.6-.3,0,1):1);if(set.auto){const P=ptune();for(let k=2;k<16;k+=2)l=Math.min(l,P.v[(i+k)%N]*1.02)}const v=set.auto?1:1.035;ab=clamp((c.s-l*v)/.022,0,1);coast=set.auto&&c.s>l*.985;if(ab<.12)ab=0}
+ let ab=0,coast=0;if((set.auto||set.ba)&&!off){let l=safe(c)*(set.auto?1-.07*clamp(us*1.6-.3,0,1):1);if(set.auto){const P=ptune();for(let k=2;k<16;k+=2){const q=P.v[(i+k)%N];l=Math.min(l,q*((c.eo||open)&&q>.8?1.1:1.02))}}const v=set.auto?1:1.035;ab=clamp((c.s-l*v)/.022,0,1);coast=set.auto&&c.s>l*.985;if(ab<.12)ab=0}
  const gas=(in_.u||set.auto||AG())&&!in_.d&&!ab;
  const hp=in_.h?.5:1;br=ap(br,Math.max(in_.d?hp:0,ab),(ab?11:8.5)*dt,9*dt);th=ap(th,gas?(coast?.35:set.auto&&!in_.u?1:hp):0,4.5*dt,8*dt);as_=ab;
  {const q=dt*(GYR()?11:dir?5.5*SA()**.4:8);c.st+=clamp(dir-c.st,-q,q)}const as=Math.abs(c.st);
  if(set.aw||AG())open=T.op[i]&&th>.95&&br==0&&!off&&c.s>.4&&(open?(c.lu||0)<.97:dOK(c)&&(c.lu||0)<.6)?1:0;else if(br>0||th<.2||off||!T.op[i])open=0;
+ if(c.eo&&(br>0||th<.2||off))c.eo=0;const ek=c.eo&&cutT<=0?EP/Math.max(c.s,.3):0;
+ c.e=clamp((c.e??1)+(c.eo?-th:br*Math.min(1,c.s*3)+(th>.9?.2:0))*dt/ET,0,1);if(c.eo&&!c.e){c.eo=0;say('배터리를 다 썼어요. 브레이크를 밟으면 다시 차요',1.6)}
  // 접지력
  const dF=(set.df-3)/2,tO=(set.toe-3)/2,ty=TY[c.ty],w_=Math.min(1,c.w),h_=w_*(.25+.75*w_),pu=c.pu||0,fs=c.fs||0,wf=(1-.04*fs)*(pu?.6:1)*(set.tw&&c.w>.9?.6:1);
  // 남은 양 60%부터: 조향력 -5%, 브레이크 -5%. 50%부터 직선 속도 -1%. 그 뒤 10%마다 셋 다 1%씩 더
@@ -1731,14 +1740,14 @@ function drive(dt){
  // 앞뒤 방향 힘
  cutT-=dt;spin-=dt;lb-=dt;
  if(autoG()){agT-=dt;if(agT<0){if(rp>.97&&c.g<7){c.g++;agT=.16;cutT=.03}else if(c.g&&c.s/GT[c.g-1]<(br?.93:.8)){c.g--;agT=.12}}}
- let a=0;if(cutT<=0)a+=th*Math.min(raw,cp)*(spin>0?.35:lb>0?1.16:1)*(off?.6:1);
+ let a=0;if(cutT<=0)a+=th*Math.min(raw+(rp<1.01?ek:0),cp)*(spin>0?.35:lb>0?1.16:1)*(off?.6:1);
  a-=((open?DRS_*(1+.12*dF):DRC*(1+.18*dF))+.0035*Math.max(0,tO))*(1-.13*tow*(dirty?0:1))*c.s*c.s;
  if(th<.1)a-=.008+.02*Math.min(1.1,rp);a-=br*.032;if(rp>1.02)a-=.1;
  a-=br*brk(c.s)*Math.min(1,mu+.05)*(1-.18*lock)*(1-bkL);if(pu){if(c.s>.36&&a>0)a=0;a-=.5*clamp((c.s-.36)*5,0,1)}a-=asl*.16*c.s;a-=as*as*.018*c.s;
  if(off)a-=(trap?.42:.16)*Math.min(1,c.s*2.4);
  a-=(T.yy[(i+1)%N]-T.yy[i])/SEG*.15;
  // 닳은 타이어의 직선 최고 속도: 새 타이어 최고 속도(DRS 없이 325km/h)에서 줄인다
- if(spL){const vt=(open?1.015:.97)*(1+.05*tow)*(1-spL);if(c.s>vt)a=Math.min(a,-(c.s-vt)*3)}
+ if(spL){const vt=(open?1.015:.97)*(1+.05*tow)*(c.eo?1.04:1)*(1-spL);if(c.s>vt)a=Math.min(a,-(c.s-vt)*3)}
  c.s=Math.max(0,c.s+a*dt);if(off&&gas&&c.s<.12)c.s=.12;
  if(set.tw)c.w=Math.min(1.1,c.w+(tow||dirty?1:.9)*((c.s*V*dt/T.L)*ty[3]*(.85+as*.5)*(1+.22*tO)+(lock*.02+asl*.025)*(1+0.4*w_)*dt)/DUR);
  if(set.tw&&lock>.5){c.fs=Math.min(1,fs+(.22+.4*w_)*c.s*dt);if(c.fs>.25&&!c.fsm){c.fsm=1;say('플랫스팟! 바퀴가 떨립니다')}}
@@ -1908,6 +1917,8 @@ function hud(){
  put('pos',String(rank().indexOf(me)+1));put('lap',clamp(Math.floor(me.p/T.L)+1,1,laps)+(laps==99?'':'/'+laps));
  put('cur',fmt(me.fin||Math.max(0,time-lapT0)));put('bst',recs[rk()]?'최고 '+fmt(recs[rk()]):'최고 기록 없음');
  put('kmh',String(Math.round(v)));put('gr',me.g<0?'R':String(me.g+1));$('gd').textContent=me.g<0?'':'단';const wz=(T.op[i0]||!solo()&&me.dk)&&st=='race'&&!me.pit;$('wg').hidden=!(open||wz);$('wg').className='pl'+(open?' on':'');const ga=gapA(me),gt=ga==Infinity?'없음':ga>9.9?'9.9+':((ga>1?Math.ceil(ga*10):Math.floor(ga*10))/10).toFixed(1),dk=dOK(me);put('gp_',gt);$('gp_').style.color=ga<=DG?'#3df08a':'';put('wg',open?'DRS 열림':!T.op[i0]?'DRS 준비됨':!dk?'DRS 불가, 측정 때 '+(me.dg&&me.dg[0]==T.op[i0]&&me.dg[1]<99?me.dg[1].toFixed(1)+'초':'앞차 없음'):set.aw||AG()?'DRS 구간':touch?'DRS 버튼을 누르세요':'F를 눌러 DRS');$('wg').classList.toggle('no',!open&&!dk&&!!T.op[i0]);{const b=$('bD');b.classList.toggle('on',!!open);b.classList.toggle('no',!open&&!dk)}
+ {const e=me.e??1,p=Math.round(e*100),on=!!me.eo,k=on?'on':e<.1?'lo':'';if(touch){const b=$('bE');b.classList.toggle('on',on);b.classList.toggle('lo',k=='lo');b.style.setProperty('--e',p+'%');put('ep',p+'%')}else{$('eb').style.width=p+'%';$('eR').className=k;put('en','배터리 '+p+'%'+(on?' 사용 중':''))}
+  if(!set.eh&&st=='race'&&!me.ai&&me.s>.6&&msgT<=0&&br==0&&time>6){set.eh=1;save();say(touch?'배터리 버튼을 누르면 더 빨라져요':'오른쪽 Shift를 누르면 배터리로 더 빨라져요',2.6)}}
  const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];$('tn').style.color=me.pu||lf<=.1?'#ff6b5e':lf<=.3?'#ffb02e':'';put('tn',ty[4]+' '+(!set.tw?'마모 없음':me.pu?'펑크':Math.round(lf*100)+'%'+(lf<=.1?' 펑크 위험':lf<=.3?' 한계':(me.fs||0)>.25?' 플랫스팟':''))+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
  if(!me.ai&&st=='race'&&!me.pit){const q=lf<=.1?3:lf<=.3?2:lf<=.5?1:0;if(q>(me.warn||0)&&msgT<=0&&!me.pu){me.warn=q;say(['','타이어 절반. 접지력이 떨어져요','타이어 한계! 제동이 길어지고 잘 미끄러져요','펑크 위험! 지금 피트로 들어가세요'][q],2.2)}else if(q<(me.warn||0)&&lf>.6)me.warn=0}
  mg.clearRect(0,0,240,180);mg.drawImage(mmB,0,0);
@@ -2202,7 +2213,7 @@ let wkL=null;function wakeOn(){if(!touch||!navigator.wakeLock||wkL&&!wkL.release
 const PH=()=>touch&&set.dev==1,AG=()=>touch&&!PH();
 let UZ=1;
 function uiz(){UZ=PH()?Math.min(1,Math.max(innerHeight>innerWidth?.7:.5,Math.min(innerWidth,innerHeight*1.6)/1180)):1;document.documentElement.style.setProperty('--uz',UZ.toFixed(3))}
-function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 브레이크와 가속, ')+'오른쪽 끝은 DRS와 피트, 그 옆은 기어입니다. 화면 맨 위의 불이 파란색까지 차면 기어를 올리세요. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
+function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 브레이크와 가속, ')+'오른쪽 끝은 위에서부터 배터리, DRS, 피트, 그 옆은 기어입니다. 화면 맨 위의 불이 파란색까지 차면 기어를 올리세요. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'배터리를 누르면 잠시 더 빨라집니다. 변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
 addEventListener('touchstart',()=>{if(!touch){touch=true;tch()}},{passive:true});
 // 확대 막기: 두 번 누르기와 두 손가락 벌리기. 누르는 버튼과 입력 칸은 그대로 둔다
 {let tE=0;document.addEventListener('touchend',e=>{const t=Date.now(),q=t-tE<400;tE=t;if(!e.cancelable)return;const el=e.target.closest?.('button,a,input,select,textarea,label,summary');if(el?.closest('#pad')||q&&!el)e.preventDefault()},{passive:false});
@@ -2261,11 +2272,12 @@ function results(){tch();$('pz').hidden=true;if(solo()){box('완주',`<p>${T.n} 
 setInterval(()=>{if(net.on&&started&&!$('box').hidden){const r=order().map(c=>({c,t:est(c)}));const h=rows(r);if($('bd').querySelector('table').innerHTML!=h)$('bd').querySelector('table').innerHTML=h;const p=r.findIndex(q=>q.c==me)+1;put('bt',p==1?'우승!':p<=3?p+'위, 시상대!':p+'위')}},700);
 function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;if(Math.floor(me.p/T.L)+1>=laps){say('마지막 랩에는 피트인할 수 없어요');return}me.pq=(me.pq+1)%4;say(me.pq?'피트 예약: '+TY[me.pq-1][4]:'피트 예약 취소',1.4)}
 const dn=new Set(),KM_={KeyA:'l',KeyD:'r',KeyW:'u',Enter:'b',NumpadEnter:'b',KeyB:'k',Space:'d',KeyS:'d',ShiftLeft:'h'};
-addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if((e.code=='Enter'||e.code=='NumpadEnter')&&(st=='race'&&time-goAt>1||st=='end'))BK=performance.now()+250;if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow'))e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
+addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if((e.code=='Enter'||e.code=='NumpadEnter')&&(st=='race'&&time-goAt>1||st=='end'))BK=performance.now()+250;if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(e.code=='ShiftRight')ers();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow'))e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[...dn].some(c=>KM_[c]==k)?1:0});
 addEventListener('blur',()=>{dn.clear();for(const k in in_)in_[k]=0});
 $('bP').onclick=pitReq;
 for(const[i,d]of[['bU',1],['bN',-1]]){const e=$(i),off=()=>e.classList.remove('dn');e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);e.classList.add('dn');if(st!='race'||paused)return;if(set.ag){set.ag=false;save();sync();tch();say('수동 변속으로 바꿨어요. 메뉴의 자동에서 되돌릴 수 있어요',1.8)}shift(d)};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
+$('bE').onpointerdown=v=>{v.preventDefault();if(!paused)ers()};$('bE').oncontextmenu=v=>v.preventDefault();
 $('bD').onpointerdown=v=>{v.preventDefault();if(PH()&&set.aw&&st=='race'){set.aw=false;save();sync();tch();if(!open){wing();if(open)say('DRS를 직접 여는 방식으로 바꿨어요',1.4)}return}wing()};
 for(const[i,k]of[['bL','l'],['bR','r'],['bB','d'],['bA','u']]){const e=$(i),off=()=>{in_[k]=0;e.classList.remove('dn')};e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);in_[k]=1;e.classList.add('dn')};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
 
