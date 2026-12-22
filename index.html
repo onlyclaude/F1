@@ -84,7 +84,11 @@ body.phn #pad #bL,body.phn #pad #bR{display:none}
 body.phn.gyr #pad #bA{left:16px;right:auto;width:80px}body.phn.gyr #pad #bB{left:106px;right:auto;width:80px}body.phn.gyr.aut #pad #bB{left:16px}
 body.phn.gyr #bU,body.phn.gyr #bN{display:block}
 body.phn.gyr #pad :is(#bU,#bN,#bD,#bP){width:76px;height:76px!important;font-size:16px;padding:0;line-height:1.1}
-body.phn.gyr #pad :is(#bU,#bN){right:16px}body.phn.gyr #pad :is(#bD,#bP){right:102px}
+body.phn.gyr #pad :is(#bU,#bN){right:102px}body.phn.gyr.gyr.gyr #pad :is(#bD,#bP){right:16px}body.phn.gyr.gyr.gyr #pad #bD{display:block}
+#rpT{display:none}body.phn #rpT{display:flex;gap:4px;position:fixed;z-index:4;pointer-events:none;top:max(4px,env(safe-area-inset-top));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));height:14px}#hud[hidden]~#rpT{display:none!important}
+#rpT i{flex:1;border-radius:4px;background:rgba(16,17,22,.72);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}#rpT.sft i{animation:rpf .12s steps(2) infinite}@keyframes rpf{50%{filter:brightness(1.7)}}@media(prefers-reduced-motion:reduce){#rpT.sft i{animation:none}}
+body.phn #rp{display:none}body.phn #sp{height:104px!important}
+body.phn :is(#sp,#mp,#tl,#tm,#cn,#tb,#bv){margin-top:calc(14px/var(--uz,1))}body.phn :is(#mp,#tl,#cn){margin-top:calc(14px/var(--uz,1) - 14px)}
 body.phn.gyr #pad :is(#bN,#bP){bottom:max(16px,env(safe-area-inset-bottom))!important}body.phn.gyr #pad :is(#bU,#bD){bottom:calc(max(16px,env(safe-area-inset-bottom)) + 86px)!important}
 #pad :is(#bU,#bN) b{display:block;font-size:30px;line-height:.9}#pad :is(#bU,#bN) small{font-size:13px;font-weight:700}
 body.phn.gyr:not(.agr) #pad :is(#bU,#bN){border-color:#ffd21a}
@@ -111,6 +115,7 @@ body.phn.aut #pad #bA,body.phn.awg #pad #bD{display:none}body.phn.awg #pad #bP{r
  <div id="ss" hidden><span></span><i><b></b></i></div>
  <div id="msg" role="status"></div>
 </div>
+<div id="rpT" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <div id="tb"><button id="snd">소리 켜짐</button><button id="pz" hidden>일시정지</button></div>
 <div id="pad" hidden>
  <button id="bL" aria-label="왼쪽"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16 3v18L4 12z"/></svg></button>
@@ -1878,7 +1883,7 @@ function hud(){
  rear();
  {const e=$('ss'),on=st=='race'&&!me.pit&&!back(),dt_=dirty>.15,sh=on&&(dt_||tow>.12);e.hidden=!sh;if(sh){e.className=dt_?'dt':'';put_(e.firstChild,dt_?'더티 에어':'슬립스트림');e.lastChild.firstChild.style.width=Math.round((dt_?dirty:tow)*100)+'%'}}
  const i0=si(me.p),v=me.s*KM+(me.bk||0)*3.6,rp=me.go||me.ai?(me.g<0?.2+(me.bk||0)/9:me.s/GT[me.g]):rv,ld=rp>1?(time*16&1?10:0):clamp(Math.floor((rp-.55)/.43*10),0,10);
- [...$('rp').children].forEach((e,k)=>e.style.background=!me.go&&manL()?(rv>=(k+.5)/10?(k>4&&k<8?'#3df08a':'#ffb02e'):k>4&&k<8?'#1d5c3a':''):k<ld?(k<4?'#3df08a':k<8?'#ff3b3b':'#5b8cff'):'');
+ const rpC=PH()?$('rpT'):$('rp');if(PH())rpC.classList.toggle('sft',ld>=9&&me.g<7&&!!me.go);[...rpC.children].forEach((e,k)=>e.style.background=!me.go&&manL()?(rv>=(k+.5)/10?(k>4&&k<8?'#3df08a':'#ffb02e'):k>4&&k<8?'#1d5c3a':''):k<ld?(k<4?'#3df08a':k<8?'#ff3b3b':'#5b8cff'):'');
  if(hn++%4)return;
  put('pos',String(rank().indexOf(me)+1));put('lap',clamp(Math.floor(me.p/T.L)+1,1,laps)+(laps==99?'':'/'+laps));
  put('cur',fmt(me.fin||Math.max(0,time-lapT0)));put('bst',recs[rk()]?'최고 '+fmt(recs[rk()]):'최고 기록 없음');
@@ -2177,7 +2182,7 @@ let wkL=null;function wakeOn(){if(!touch||!navigator.wakeLock||wkL&&!wkL.release
 const PH=()=>touch&&set.dev==1,AG=()=>touch&&!PH();
 let UZ=1;
 function uiz(){UZ=PH()?Math.min(1,Math.max(innerHeight>innerWidth?.7:.5,Math.min(innerWidth,innerHeight*1.6)/1180)):1;document.documentElement.style.setProperty('--uz',UZ.toFixed(3))}
-function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 가속과 브레이크, ')+'오른쪽 끝은 기어, 그 옆은 DRS와 피트입니다. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
+function tch(){if(touch)put('hp',(PH()?'':'화면 버튼으로 조종합니다. ')+(PH()?('핸드폰을 가로로 들고 핸들처럼 기울여 방향을 바꿉니다. '+(set.auto?'가속과 감속은 자동이고, 왼쪽에 브레이크가 있습니다. ':'왼쪽은 가속과 브레이크, ')+'오른쪽 끝은 DRS와 피트, 그 옆은 기어입니다. 화면 맨 위의 불이 파란색까지 차면 기어를 올리세요. 출발할 때 들고 있던 각도가 가운데가 됩니다. '+(set.ag?'지금은 자동 변속이고, 기어를 누르면 수동으로 바뀝니다.':'지금은 수동 변속입니다.')):(set.auto?'가속과 감속은 자동이라 좌우만 조종하면 됩니다. ':'가속은 자동이고, 코너 전에 브레이크를 누르세요. ')+'변속, 날개, 출발은 자동입니다. 가로로 돌리면 더 넓게 보입니다.'));document.body.classList.toggle('tch',touch);document.body.classList.toggle('phn',PH());document.body.classList.toggle('gyr',GYR());document.body.classList.toggle('agr',!!set.ag);document.body.classList.toggle('aut',!!set.auto);document.body.classList.toggle('awg',!!set.aw);uiz();$('pad').hidden=!touch||st=='menu'||started}
 addEventListener('touchstart',()=>{if(!touch){touch=true;tch()}},{passive:true});
 function menu(){st='menu';started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
 function begin(){tiltOn();wakeOn();TLT.t=TLT.said=0;laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
@@ -2237,7 +2242,7 @@ addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[
 addEventListener('blur',()=>{dn.clear();for(const k in in_)in_[k]=0});
 $('bP').onclick=pitReq;
 for(const[i,d]of[['bU',1],['bN',-1]]){const e=$(i),off=()=>e.classList.remove('dn');e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);e.classList.add('dn');if(st!='race'||paused)return;if(set.ag){set.ag=false;save();sync();tch();say('수동 변속으로 바꿨어요. 메뉴의 자동에서 되돌릴 수 있어요',1.8)}shift(d)};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
-$('bD').onpointerdown=v=>{v.preventDefault();wing()};
+$('bD').onpointerdown=v=>{v.preventDefault();if(PH()&&set.aw&&st=='race'){set.aw=false;save();sync();tch();if(!open){wing();if(open)say('DRS를 직접 여는 방식으로 바꿨어요',1.4)}return}wing()};
 for(const[i,k]of[['bL','l'],['bR','r'],['bB','d'],['bA','u']]){const e=$(i),off=()=>{in_[k]=0;e.classList.remove('dn')};e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);in_[k]=1;e.classList.add('dn')};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
 
 let last=0,acc=0,fa=0,fn=0;
