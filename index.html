@@ -102,7 +102,7 @@ body.phn #pad #bA,body.phn #pad #bB{height:104px;border-radius:14px 14px 24px 24
 body.phn #pad #bA{right:98px;border-color:#3df08a!important}body.phn #pad #bB{right:16px}
 body.phn #pad #bD,body.phn #pad #bP{height:46px;bottom:max(128px,calc(env(safe-area-inset-bottom) + 112px))!important}
 body.phn #pad #bD{right:16px;width:154px}body.phn #pad #bP{right:180px;width:72px}
-body.phn #bD.on{background:rgba(61,240,138,.55)}body.phn #bD.no{opacity:.45}
+#pad #bP.on{border-color:#ffd21a!important;background:rgba(255,210,26,.42)}body.phn #bD.on{background:rgba(61,240,138,.55)}body.phn #bD.no{opacity:.45}
 body.phn.aut #pad #bA,body.phn.awg #pad #bD{display:none}body.phn.awg #pad #bP{right:98px}body.phn.aut.awg #pad #bP{right:16px}
 </style>
 <div id="hud" hidden>
@@ -2294,7 +2294,7 @@ function hud(){
  put('kmh',String(Math.round(v)));put('gr',me.g<0?'R':String(me.g+1));$('gd').textContent=me.g<0?'':'단';const wz=(T.op[i0]||!solo()&&me.dk)&&st=='race'&&!me.pit;$('wg').hidden=!(open||wz);$('wg').className='pl'+(open?' on':'');const ga=gapA(me),gt=ga==Infinity?'없음':ga>9.9?'9.9+':((ga>1?Math.ceil(ga*10):Math.floor(ga*10))/10).toFixed(1),dk=dOK(me);put('gp_',gt);$('gp_').style.color=ga<=DG?'#3df08a':'';put('wg',open?'DRS 열림':!T.op[i0]?'DRS 준비됨':!dk?'DRS 불가, 측정 때 '+(me.dg&&me.dg[0]==T.op[i0]&&me.dg[1]<99?me.dg[1].toFixed(1)+'초':'앞차 없음'):set.aw||AG()?'DRS 구간':touch?'DRS 버튼을 누르세요':'F를 눌러 DRS');$('wg').classList.toggle('no',!open&&!dk&&!!T.op[i0]);{const b=$('bD');b.classList.toggle('on',!!open);b.classList.toggle('no',!open&&!dk)}
  {const e=me.e??1,p=Math.round(e*100),on=!!me.eo,k=on?'on':e<.1?'lo':'';if(touch){const b=$('bE');b.classList.toggle('on',on);b.classList.toggle('lo',k=='lo');b.style.setProperty('--e',p+'%');put('ep',p+'%')}else{$('eb').style.width=p+'%';$('eR').className=k;put('en','배터리 '+p+'%'+(on?' 사용 중':''))}
   if(!set.eh&&st=='race'&&!me.ai&&me.s>.6&&msgT<=0&&br==0&&time>6){set.eh=1;save();say(touch?'배터리 버튼을 누르면 더 빨라져요':'E나 오른쪽 Shift를 누르면 배터리로 더 빨라져요',2.6)}}
- const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];$('tn').style.color=me.pu||lf<=.1?'#ff6b5e':lf<=.3?'#ffb02e':'';put('tn',ty[4]+' '+(!set.tw?'마모 없음':me.pu?'펑크':Math.round(lf*100)+'%'+(lf<=.1?' 펑크 위험':lf<=.3?' 한계':(me.fs||0)>.25?' 플랫스팟':''))+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
+ $('bP').classList.toggle('on',!!me.pq);const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];$('tn').style.color=me.pu||lf<=.1?'#ff6b5e':lf<=.3?'#ffb02e':'';put('tn',ty[4]+' '+(!set.tw?'마모 없음':me.pu?'펑크':Math.round(lf*100)+'%'+(lf<=.1?' 펑크 위험':lf<=.3?' 한계':(me.fs||0)>.25?' 플랫스팟':''))+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
  if(!me.ai&&st=='race'&&!me.pit){const q=lf<=.1?3:lf<=.3?2:lf<=.5?1:0;if(q>(me.warn||0)&&msgT<=0&&!me.pu){me.warn=q;say(['','타이어 절반. 접지력이 떨어져요','타이어 한계! 제동이 길어지고 잘 미끄러져요','펑크 위험! 지금 피트로 들어가세요'][q],2.2)}else if(q<(me.warn||0)&&lf>.6)me.warn=0}
  mg.clearRect(0,0,240,180);mg.drawImage(mmB,0,0);
  mg.strokeStyle='#3df08a';mg.lineWidth=5;for(const z of T.dz){mg.beginPath();for(let i=z[1];i!=z[2];i=(i+1)%T.N)if((i-z[1])%6==0){const p=T.map[i];mg.lineTo(8+p[0]*.7,12+p[1]*.74)}mg.stroke()}
@@ -2655,13 +2655,13 @@ function results(){tch();$('pz').hidden=true;if(solo()){box('완주',`<p>${T.n} 
  box(p==1?'우승!':p<=3?p+'위, 시상대!':p+'위',`<p>${T.n} ${laps}랩. 최고 랩 ${fmt(recs[rk()])}${me.pen?'. 부정 출발로 5초 추가':''}</p><table>${rows(r)}</table>`,net.on?'대기실로':'다시 달리기',net.on?net.back:begin,net.on?'방 나가기':'메뉴로',net.on?net.leave:menu);$('bd').dataset.r=1}
 // 온라인: 다른 사람이 들어올 때마다 결과표를 고친다
 setInterval(()=>{if(net.on&&started&&!$('box').hidden){const r=order().map(c=>({c,t:est(c)}));const h=rows(r);if($('bd').querySelector('table').innerHTML!=h)$('bd').querySelector('table').innerHTML=h;const p=r.findIndex(q=>q.c==me)+1;put('bt',p==1?'우승!':p<=3?p+'위, 시상대!':p+'위')}},700);
-function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;if(Math.floor(me.p/T.L)+1>=laps){say('마지막 랩에는 피트인할 수 없어요');return}me.pq=(me.pq+1)%4;say(me.pq?'피트 예약: '+TY[me.pq-1][4]:'피트 예약 취소',1.4)}
+function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;const q=rel(me),ov=q>PIN+25&&q<0?1:0,L=Math.floor(me.p/T.L)+1;if(!me.pq&&L+ov>=laps){say(L>=laps?'마지막 랩에는 피트인할 수 없어요':'피트 입구를 지나서 이번 경기에는 더 들어갈 수 없어요');return}me.pq=(me.pq+1)%4;say(me.pq?'피트 예약: '+TY[me.pq-1][4]+(ov?', 다음 바퀴':''):'피트 예약 취소',1.4)}
 const dn=new Set(),KM_={KeyA:'l',KeyD:'r',KeyW:'u',Enter:'b',NumpadEnter:'b',KeyB:'k',Space:'d',KeyS:'d',ShiftLeft:'h'};
 const ERK=e=>e.code=='KeyE'||e.code=='Slash'||e.code=='ShiftRight'||e.key=='Shift'&&(e.location==2||e.keyCode==161);
 addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if((e.code=='Enter'||e.code=='NumpadEnter')&&(st=='race'&&time-goAt>1||st=='end'))BK=performance.now()+250;if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(ERK(e))ers();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow')||e.code=='Slash')e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[...dn].some(c=>KM_[c]==k)?1:0});
 addEventListener('blur',()=>{dn.clear();for(const k in in_)in_[k]=0});
-$('bP').onclick=pitReq;
+$('bP').onpointerdown=v=>{v.preventDefault();if(!paused)pitReq()};$('bP').oncontextmenu=v=>v.preventDefault();
 for(const[i,d]of[['bU',1],['bN',-1]]){const e=$(i),off=()=>e.classList.remove('dn');e.onpointerdown=v=>{v.preventDefault();e.setPointerCapture(v.pointerId);e.classList.add('dn');if(st!='race'||paused)return;if(set.ag){set.ag=false;save();sync();tch();say('수동 변속으로 바꿨어요. 메뉴의 자동에서 되돌릴 수 있어요',1.8)}shift(d)};e.onpointerup=e.onpointercancel=e.onlostpointercapture=off;e.oncontextmenu=v=>v.preventDefault()}
 $('bE').onpointerdown=v=>{v.preventDefault();if(!paused)ers()};$('bE').oncontextmenu=v=>v.preventDefault();
 $('bD').onpointerdown=v=>{v.preventDefault();if(PH()&&set.aw&&st=='race'){set.aw=false;save();sync();tch();if(!open){wing();if(open)say('DRS를 직접 여는 방식으로 바꿨어요',1.4)}return}wing()};
