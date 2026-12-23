@@ -169,11 +169,6 @@ legend{float:left;margin-right:8px;font-weight:700}
 #box h2{font:400 clamp(32px,7vw,46px)/1.1 'Black Han Sans',sans-serif;margin:0;background:var(--red);color:#fff;padding:18px 22px}
 #bd{padding:12px 22px 0}
 #b2:empty{display:none}.lbs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}.lbs select{font:inherit;font-size:15px;padding:6px 8px;border:2px solid #15161a;border-radius:6px;background:#fff}.lbn{font-size:13px;opacity:.75}#lbb{min-height:120px}#lbb td:first-child{width:28px;font-weight:800}
-#lg{background:rgba(16,17,22,.72);z-index:5;align-items:center;justify-content:center;padding:max(12px,env(safe-area-inset-top)) 16px max(12px,env(safe-area-inset-bottom))}#lg form{background:#fff;color:var(--ink);border-radius:12px;width:min(440px,100%);margin:auto;overflow:hidden}#lg h2{font:400 clamp(28px,6vw,40px)/1.1 'Black Han Sans',sans-serif;margin:0;background:var(--red);color:#fff;padding:14px 22px}
-.lgb{padding:16px 22px 18px}#lg label{display:block;font-weight:700;font-size:15px;margin:0 0 4px}#lg input{font:inherit;font-size:18px;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #15161a;border-radius:8px;background:#fff;color:#15161a}#lg input::placeholder{font-size:15px;color:#70727a}#lg input:focus-visible,#lg button:focus-visible{outline:3px solid #2d7dff;outline-offset:2px}
-.lgr{display:flex;gap:12px}.lgr>div{flex:1;min-width:0}.lgs{margin:4px 0 8px;min-height:20px;font-size:14px;line-height:20px;color:#0b7a3b}.lgs.bad{color:#c00d18}.lgm{margin:8px 0;min-height:20px;font-size:15px;line-height:20px;font-weight:700;color:#c00d18}.lgn{margin:0 0 10px;font-size:13px;line-height:1.45;color:#4c4e56}
-.lgg,.lgx,.lgz{display:block;width:100%;font:inherit;font-weight:800;cursor:pointer;border-radius:8px;min-height:46px}.lgg{font-size:18px;background:var(--red);color:#fff;border:0}.lgg:disabled{opacity:.6}.lgx{font-size:16px;margin-top:8px;background:#fff;color:#15161a;border:2px solid #15161a}.lgx.hi{background:#ffd21a}.lgz{font-size:14px;font-weight:600;margin-top:4px;min-height:40px;background:none;border:0;color:#4c4e56;text-decoration:underline}
-@media(max-height:480px){#lg form{width:min(620px,100%)}#lg h2{font-size:24px;padding:8px 18px}.lgb{padding:10px 18px 8px}.lgs,.lgm{margin:2px 0 4px;min-height:18px}.lgg,.lgx{min-height:42px}#lg .lgg,#lg .lgx{display:inline-block;width:calc(50% - 5px);margin-top:0;font-size:16px;vertical-align:top}#lg .lgx{margin-left:10px}}
 .nmI{font:inherit;font-size:20px;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #15161a;border-radius:8px;margin-bottom:12px}
 .nmT{display:block;margin:8px 0 0;font:inherit;font-weight:700;font-size:14px;background:rgba(255,255,255,.9);color:#15161a;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}.nmT:empty{display:none}#menu form{position:relative}
 #bd p{margin:4px 0 10px}
@@ -235,7 +230,7 @@ body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{pa
 </style>
 <div id="menu" class="ov"><form id="f">
  <button type="button" id="nx" aria-label="다른 노래 틀기" title="다른 노래 틀기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.500V5.500l8-1.700v4.200"/><circle cx="5.600" cy="17.500" r="2.400" fill="currentColor"/><path d="M13.500 13.500v6l4.800-3z" fill="currentColor"/><path d="M20.500 13.500v6"/></svg></button>
- <h1>포뮬러 그랑프리<small id="tn1"></small><button type="button" id="nmT" class="nmT" title="내 계정"></button></h1>
+ <h1>포뮬러 그랑프리<small id="tn1"></small><button type="button" id="nmT" class="nmT" title="이름 바꾸기"></button></h1>
  <div class="band"><div>
   <div id="on" class="on" hidden></div>
   <div class="trk" id="trk" role="radiogroup" aria-label="서킷"></div>
@@ -277,7 +272,6 @@ body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{pa
   <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), E 또는 오른쪽 Shift 배터리(ERS, / 키도 되고, 누르면 켜지고 브레이크를 밟으면 꺼지면서 충전), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약, C 시점.</p>
  </div></div>
 </form></div>
-<div id="lg" class="ov" hidden></div>
 <div id="box" class="ov" hidden><div role="dialog" aria-labelledby="bt"><h2 id="bt"></h2><div id="bd"></div><div class="bt"><button id="b1"></button><button id="b2"></button></div></div></div>
 
 <script>
@@ -2542,7 +2536,7 @@ const net=(()=>{
   if(state!='room'){const a=document.activeElement;if(w.contains(a)&&a.tagName=='INPUT'&&w.dataset.s==state){const o=w.querySelector('.rl');if(o)o.replaceWith(rl(rs));return}}w.dataset.s=state;w.textContent='';
   if(state=='wait'||state=='join'){w.append(el('p','',state=='wait'?'온라인에 연결하고 있어요':step_||'방에 들어가고 있어요'));return}
   if(state=='none'){w.append(el('p','','이 화면에서는 온라인을 쓸 수 없어요. 공개 링크로 들어온 사람은 연결되지 않고, 직접 초대받아 로그인한 사람만 쓸 수 있어요.'));return}
-  if(state=='menu'){const r=el('div','or'),n=el('input');n.maxLength=10;n.placeholder='이름';n.value=set.nick||'';n.setAttribute('aria-label','온라인에서 쓸 이름');n.readOnly=true;n.title=AC?'내 계정에서 바꿀 수 있어요':'로그인하면 내 닉네임으로 보여요';const c=el('input','cd');c.maxLength=4;c.inputMode='numeric';c.placeholder='방 번호';c.setAttribute('aria-label','방 번호 네 자리');const ent=()=>{if(/^\d{4}$/.test(c.value))join(c.value,0);else{err='방 번호는 숫자 네 자리예요';sig='';c.blur();ui()}};for(const i of[n,c])i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(i==c)ent()}};
+  if(state=='menu'){const r=el('div','or'),n=el('input');n.maxLength=10;n.placeholder='이름';n.value=set.nick||'';n.setAttribute('aria-label','온라인에서 쓸 이름');n.oninput=()=>{set.nick=n.value;save()};const c=el('input','cd');c.maxLength=4;c.inputMode='numeric';c.placeholder='방 번호';c.setAttribute('aria-label','방 번호 네 자리');const ent=()=>{if(/^\d{4}$/.test(c.value))join(c.value,0);else{err='방 번호는 숫자 네 자리예요';sig='';c.blur();ui()}};for(const i of[n,c])i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();if(i==c)ent()}};
    r.append(n,btn('방 만들기',create,'pr'),c,btn('입장',ent));w.append(r);if(err)w.append(el('p','er',err));w.append(lobby.ext?el('p','','한 명이 방을 만들고 방 번호를 친구에게 알려 주세요. 다른 와이파이나 휴대폰 데이터에서도 됩니다. 두 사람 모두 이 주소(onlyclaude.github.io/F1)로 들어와야 합니다. 기기끼리 직접 연결하므로 상대가 내 IP 주소를 알 수도 있고, 직접 연결이 안 되면 이름과 차 위치를 공개 중계 서버로 주고받습니다. 이름에 실명은 쓰지 마세요.'):rl(rs));w.append(el('p','st_','중계 서버 '+RL.ups().length+'/'+RL.n+' 연결됨'+(RL.ups().length?' ('+RL.names().join(', ')+')':'')));return}
   const t=el('div','or');t.append(el('b','rc','방 '+code),el('span','',(H?'친구에게 방 번호를 알려 주세요. ':'')+(H?[set.trk,set.laps,set.dif,fill,set.tw]:f||[]).map((v,i)=>i==0?TR[v]?.n:i==1?v+'랩':i==2?'상대 '+['쉬움','보통','어려움','매우 쉬움'][v]:i==4&&v===0?'타이어 마모 없음':'').filter(Boolean).join(', ')));w.append(t);
   const u=el('div','pl_');for(const p of L){const d=el('div','pp');d.style.setProperty('--a',TEAMS[p.c].c1);d.style.setProperty('--b',TEAMS[p.c].ac);d.style.setProperty('--t',TEAMS[p.c].tx);const cv_=el('canvas');cv_.width=cv_.height=60;embl(cv_.getContext('2d'),p.c,30,30,.55,TEAMS[p.c].tx);const x=el('div');x.append(el('b','',p.n+(p.me?' (나)':'')),el('span','',p===h?'방장':p.q.s?'경주 중':p.q.y?'준비 완료':'준비 전'));d.append(cv_,x);u.append(d)}w.append(u);
@@ -2610,7 +2604,7 @@ const BGM=(()=>{const L=[['apex-of-glory','Apex of Glory'],['apex-of-the-morning
  document.addEventListener('visibilitychange',()=>{if(document.hidden)a?.pause();else play()});
  return{get a(){return a},get on(){return on},in(){if(on)return;on=true;pick()},out(){if(!on)return;on=false;if(!a||a.paused)return;const v=a.volume,t0=performance.now();clearInterval(ft);ft=setInterval(()=>{const k=1-(performance.now()-t0)/500;if(k<=0){clearInterval(ft);a.pause()}else a.volume=v*k},40)},next(){if(!set.snd){set.snd=true;save();sync()}bad=0;pick()},snd(){set.snd?play():a?.pause()}}})();
 $('nx').onclick=()=>{BGM.next();$('nx').blur()};
-function menu(){st='menu';BGM.in();started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size();if(acW){const m=acW;acW='';lgOpen(0,m)}}
+function menu(){st='menu';BGM.in();started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
 function begin(){BGM.out();tiltOn();wakeOn();TLT.t=TLT.said=0;laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
  for(const k in in_)in_[k]=0;$('menu').hidden=$('box').hidden=true;$('hud').hidden=$('lt').hidden=$('pz').hidden=false;[...$('lt').children].forEach(e=>e.classList.remove('on'));document.activeElement?.blur();tch();size()}
 let bx=[];
@@ -2619,63 +2613,38 @@ function box(t,h,a,fa,b,fb){put('bt',t);$('bd').innerHTML=h;put('b1',a);put('b2'
 let boxT=0;addEventListener('keydown',e=>{if(!$('box').hidden&&/Enter|Space/.test(e.code)&&(e.repeat||performance.now()-boxT<500))e.preventDefault()},true);
 $('b1').onclick=()=>bx[0]();$('b2').onclick=()=>bx[1]();
 // ---------- 랭킹 ----------
-// 기록은 Supabase에 모은다. 로그인한 계정의 기록만 서버 함수로 올릴 수 있다
+// 기록은 Supabase에 모은다. 추가와 보기만 되고 고치거나 지울 수는 없다(서버 설정)
 const SB='https://ghesmjollivcvnirzumx.supabase.co/rest/v1/',SBK='sb_publishable_fsWoZwuWcY0elY42-8dkVA_-iHQ6bB5',LBL=[2,3,5,10];
 // 이 게임에서 불가능한 기록(시뮬레이션 최단보다 크게 빠름)은 보내지 않는다. 서버도 같은 기준으로 거부한다
 const LBMIN=[70,85,74,63,84,77,75,74,72,79,73,80,60,55];
-// ---------- 계정: 닉네임과 숫자 6자리 비밀번호 ----------
-// 비밀번호는 기기에 저장하지 않는다. 로그인하면 서버가 준 열쇠(token)만 저장한다
-let AC=null,acW='';try{const a=JSON.parse(localStorage.fgpAc||'null');if(a&&typeof a.t=='string'&&typeof a.n=='string')AC=a}catch{}
-const rpc=(f,b)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);return fetch(SB+'rpc/fgp_'+f,{method:'POST',signal:c.signal,headers:{apikey:SBK,'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.ok?r.json():{err:r.status==404?'soon':'net'}).catch(()=>({err:'net'})).finally(()=>clearTimeout(t))};
-const acE=d=>({noname:'등록되지 않은 닉네임이에요. 아래에서 회원가입을 해 주세요.',wrong:`비밀번호가 맞지 않아요. ${d.left}번 더 틀리면 잠시 막힙니다.`,locked:`여러 번 틀려서 잠시 막혔어요. ${Math.ceil((d.wait||60)/60)}분 뒤에 다시 해 주세요.`,taken:'이미 있는 닉네임이에요. 다른 닉네임을 골라 주세요.',reserved:'쓸 수 없는 닉네임이에요. 다른 닉네임을 골라 주세요.',badname:'닉네임은 1글자부터 10글자까지 쓸 수 있어요.',badpin:'비밀번호는 숫자 6자리로 정해 주세요.',weakpin:'너무 쉬운 비밀번호예요. 다른 숫자로 정해 주세요.',busy:'지금 가입하는 사람이 많아요. 잠시 뒤에 다시 해 주세요.',nosess:'로그인이 풀렸어요. 다시 로그인해 주세요.',soon:'로그인 서버를 준비하고 있어요. 잠시 뒤에 다시 해 주세요.'}[d.err]||'서버에 연결할 수 없어요. 인터넷 연결을 확인해 주세요.');
-const acSet=(t,n)=>{AC=t?{t,n}:null;try{if(AC)localStorage.fgpAc=JSON.stringify(AC);else delete localStorage.fgpAc}catch{}set.nick=AC?n:'손님'+(100+Math.random()*900|0);set.up={};save();lbTag()};
-const acLost=()=>{acSet();if(st=='menu')lgOpen(0,acE({err:'nosess'}));else acW=acE({err:'nosess'})};
-const acChk=()=>{const t=AC.t;rpc('me',{p_token:t}).then(d=>{if(AC?.t!=t)return;if(d.err=='nosess')acLost();else if(d.name&&d.name!=AC.n)acSet(t,d.name)})};
-// 로그인 창(up=0)과 회원가입 창(up=1)
-let lgN=0,lgT=0;
-function lgOpen(up=0,msg='',nick=''){const k=++lgN,L=$('lg');clearTimeout(lgT);$('box').hidden=true;$('menu').inert=true;L.hidden=false;
- const pin=(id,l,a)=>`<label for="${id}">${l}</label><input id="${id}" type="password" inputmode="numeric" maxlength="6" autocomplete="${a}" placeholder="숫자 6자리">`;
- L.innerHTML=`<form role="dialog" aria-modal="true" aria-labelledby="lgH" novalidate><h2 id="lgH">${up?'회원가입':'로그인'}</h2><div class="lgb"><label for="lgI">닉네임</label><input id="lgI" name="username" maxlength="10" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="${up?'게임에서 보일 이름, 최대 10글자':'닉네임'}"><p id="lgS" class="lgs" aria-live="polite"></p><div class="lgr"><div>${pin('lgP','비밀번호',up?'new-password':'current-password')}</div>${up?`<div>${pin('lgQ','비밀번호 확인','new-password')}</div>`:''}</div><p id="lgM" class="lgm" role="alert"></p>${up?'<p class="lgn">닉네임은 랭킹과 온라인 경주에서 다른 사람에게 보입니다. 다른 곳에서 쓰는 비밀번호는 쓰지 마세요.</p>':''}<button id="lgG" class="lgg">${up?'가입하고 시작':'로그인'}</button><button id="lgX" type="button" class="lgx">${up?'이미 계정이 있어요. 로그인':'계정이 없어요. 회원가입'}</button><button id="lgZ" type="button" class="lgz">로그인 없이 하기 (랭킹에 기록되지 않음)</button></div></form>`;
- const I=$('lgI'),A=$('lgP'),Q=$('lgQ'),G=$('lgG'),M=t=>{$('lgM').textContent=t||''},S=(t,b)=>{const e=$('lgS');e.textContent=t||'';e.classList.toggle('bad',!!b)},live=()=>k==lgN&&!L.hidden;let tk='',busy=0;
- I.value=nick;M(msg);for(const e of[A,Q])if(e)e.oninput=()=>{const v=e.value.replace(/\D/g,'');if(v!=e.value)e.value=v;M('')};
- // 회원가입: 닉네임을 쓰는 동안 이미 있는지 알려 준다
- const chk=()=>{clearTimeout(lgT);S('');tk='';if(!up)return;const v=I.value.trim();if(!v)return;lgT=setTimeout(()=>rpc('taken',{p_name:v}).then(d=>{if(!live()||I.value.trim()!=v)return;if(d.err&&!('taken'in d))return d.err=='net'||d.err=='soon'?0:S(acE(d),1);if(d.err)S(acE(d),1);else if(d.taken){tk=v;S(acE({err:'taken'}),1)}else S('쓸 수 있는 닉네임이에요.')}),350)};
- I.oninput=()=>{M('');chk()};if(up)chk();
- $('lgX').onclick=()=>lgOpen(up?0:1,'',I.value.trim());$('lgZ').onclick=()=>{if(!/^손님\d{3}$/.test(set.nick||''))acSet();lgShut()};
- L.firstChild.onsubmit=e=>{e.preventDefault();if(busy)return;const n=I.value.trim(),p=A.value;const no=(e,t)=>{M(t);e.focus()};
-  if(!n)return no(I,'닉네임을 입력해 주세요.');if(up&&tk==n)return no(I,acE({err:'taken'}));if(!/^\d{6}$/.test(p))return no(A,up?acE({err:'badpin'}):'비밀번호 숫자 6자리를 입력해 주세요.');if(up&&Q.value!=p)return no(Q,'비밀번호 두 개가 서로 달라요.');
-  busy=1;G.disabled=true;G.textContent='확인하는 중…';M('');rpc(up?'signup':'login',{p_name:n,p_pin:p}).then(d=>{if(!live())return;busy=0;G.disabled=false;G.textContent=up?'가입하고 시작':'로그인';
-   if(d.token){acSet(d.token,d.name);lgShut();lbSend();return}M(acE(d));$('lgX').classList.toggle('hi',d.err=='noname');if(d.err=='taken'){tk=n;S('')}if(d.err=='wrong')A.value='';(d.err=='noname'?$('lgX'):d.err=='wrong'||/pin/.test(d.err)?A:I).focus()})};
- if(!matchMedia('(pointer:coarse)').matches)setTimeout(()=>live()&&(nick?A:I).focus(),60)}
-function lgShut(){lgN++;clearTimeout(lgT);$('lg').hidden=true;$('lg').innerHTML='';$('menu').inert=false;lbTag()}
-// 내 계정: 닉네임 바꾸기와 로그아웃
-function acBox(){if(!AC)return lgOpen();box('내 계정',`<label for="nmI"><b>닉네임</b></label><input id="nmI" class="nmI" maxlength="10" value="${esc(AC.n)}"><button type="button" id="nmG" class="lgg">닉네임 바꾸기</button><p id="nmM" class="lgm" role="alert"></p><p class="lbn">닉네임을 바꾸면 랭킹의 내 기록도 새 닉네임으로 보입니다. 비밀번호는 그대로입니다.</p>`,'닫기',()=>{$('box').hidden=true},'로그아웃',()=>{rpc('logout',{p_token:AC.t});acSet();lgOpen()});
- const i=$('nmI'),go=()=>{const n=i.value.trim(),o=AC?.n;if(!n||n==o)return;$('nmG').disabled=true;rpc('rename',{p_token:AC.t,p_name:n}).then(d=>{if(d.name){const u=set.up;for(const r of lbQ)if(r.n==o)r.n=d.name;lbSave();acSet(AC.t,d.name);set.up=u;save()}else if(d.err=='nosess')return acLost();if($('nmM')){$('nmG').disabled=false;$('nmM').textContent=d.name?'바꿨습니다.':acE(d)}})};
- $('nmG').onclick=go;i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();go()}}}
 const lbName=()=>nm_(set.nick||'');
-const lbOk=()=>!!AC&&!prac()&&!set.auto;
-let lbQ=[];try{delete localStorage.fgpLbQ;delete localStorage.fgpLbH;lbQ=JSON.parse(localStorage.fgpLq2||'[]')}catch{}
-const lbSave=()=>{try{localStorage.fgpLq2=JSON.stringify(lbQ.slice(-40))}catch{}};
+const lbOk=()=>!!(set.nick||'').trim()&&!prac()&&!set.auto;
+let lbQ=[];try{lbQ=JSON.parse(localStorage.fgpLbQ||'[]').concat(JSON.parse(localStorage.fgpLbH||'[]'));delete localStorage.fgpLbH}catch{}
+const lbKeep=q=>{try{const a=JSON.parse(localStorage.fgpLbH||'[]').filter(r=>r.trk!=q.trk||r.name!=q.name||r.laps!=q.laps||r.tw!=q.tw||r.ms<q.ms);a.push(q);localStorage.fgpLbH=JSON.stringify(a.slice(-20))}catch{}};
+const lbSave=()=>{try{localStorage.fgpLbQ=JSON.stringify(lbQ.slice(-40))}catch{}};
 let lbBusy=0;
-// 로그인한 계정의 기록만 올린다. 인터넷이 끊겨 있으면 모아 두었다가 보낸다
-function lbSend(){const r=AC&&lbQ.find(q=>q.n==AC.n);if(lbBusy||!r||!navigator.onLine)return;lbBusy=1;rpc('post',{p_token:AC.t,p_trk:r.trk,p_laps:r.laps,p_tw:r.tw,p_ms:r.ms}).then(d=>{lbBusy=0;if(d.err=='nosess')return acLost();if(d.ok||d.err=='badrec'){lbQ=lbQ.filter(q=>q!=r);lbSave();lbSend()}})}
+function lbSend(){if(lbBusy||!lbQ.length||!navigator.onLine)return;lbBusy=1;const r=lbQ[0];fetch(SB+'records',{method:'POST',headers:{apikey:SBK,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(r)}).then(x=>{if(x.ok||x.status==400||x.status==409||x.status==403){const q=lbQ.shift();if(x.status==400&&q.trk>4)lbKeep(q);lbSave()}lbBusy=0;if(x.ok)lbSend()}).catch(()=>{lbBusy=0})}
 addEventListener('online',lbSend);setTimeout(lbSend,3000);
 // laps 0은 한 랩 기록, 2·3·5·10은 완주 합계
 function lbPost(laps,t){if(!lbOk()||!(t>0))return;const ms=Math.round(t*1000),trk=set.trk;if(ms<LBMIN[trk]*1000*Math.max(1,laps))return;
  const k=[trk,laps,set.tw].join('-'),up=set.up||(set.up={});if(up[k]&&up[k]<=ms)return;up[k]=ms;save();
- lbQ.push({n:AC.n,trk,laps,tw:set.tw?1:0,ms});lbSave();lbSend()}
+ lbQ.push({name:lbName(),trk,laps,tw:set.tw?1:0,ms});lbSave();lbSend()}
 // 랭킹 창
 let lbS={trk:-1,laps:0,tw:-1};
 function lbOpen(){if(lbS.trk<0){lbS.trk=set.trk;lbS.tw=set.tw?1:0}const sel=(id,o,v)=>`<select id="${id}">${o.map(([a,b])=>`<option value="${a}"${a==v?' selected':''}>${b}</option>`).join('')}</select>`;
- box('랭킹',`<div class="lbs">${sel('lbt',TR.map((t,i)=>[i,t.n]),lbS.trk)}${sel('lbl',[[0,'패스티스트 랩'],...LBL.map(n=>[n,n+'랩 총 시간'])],lbS.laps)}${sel('lbw',[[1,'타이어 마모 있음'],[0,'타이어 마모 없음']],lbS.tw)}</div><div id="lbb"><p>불러오는 중…</p></div><p class="lbn">${AC?'내 닉네임: <b>'+esc(AC.n)+'</b>. ':'로그인하면 기록이 랭킹에 올라갑니다. '}트랙 연습과 '자동 속도'를 켠 주행은 기록되지 않습니다.</p>`,'닫기',()=>{$('box').hidden=true},AC?'내 계정':'로그인',acBox);
+ box('랭킹',`<div class="lbs">${sel('lbt',TR.map((t,i)=>[i,t.n]),lbS.trk)}${sel('lbl',[[0,'패스티스트 랩'],...LBL.map(n=>[n,n+'랩 총 시간'])],lbS.laps)}${sel('lbw',[[1,'타이어 마모 있음'],[0,'타이어 마모 없음']],lbS.tw)}</div><div id="lbb"><p>불러오는 중…</p></div><p class="lbn">${set.nick?'내 이름: <b>'+esc(lbName())+'</b>. ':''}트랙 연습과 '자동 속도'를 켠 주행은 기록되지 않습니다.</p>`,'닫기',()=>{$('box').hidden=true},'이름 바꾸기',()=>lbAsk(lbOpen));
  for(const[i,k]of[['lbt','trk'],['lbl','laps'],['lbw','tw']])$(i).onchange=e=>{lbS[k]=+e.target.value;lbLoad()};lbLoad()}
 let lbN=0;
 function lbLoad(){const n=++lbN,b=$('lbb');if(!b)return;b.innerHTML='<p>불러오는 중…</p>';
- fetch(SB+`ranking?select=name,ms,created_at&trk=eq.${lbS.trk}&laps=eq.${lbS.laps}&tw=eq.${lbS.tw}&order=ms.asc,created_at.asc&limit=10`,{headers:{apikey:SBK}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(n!=lbN||!$('lbb'))return;
-  $('lbb').innerHTML=d.length?`<table>${d.map((r,i)=>`<tr${r.name==AC?.n?' class="me"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td><small>${new Date(r.created_at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</small></td><td>${fmt(r.ms/1000)}</td></tr>`).join('')}</table>`:'<p>아직 기록이 없습니다. 첫 기록의 주인공이 되어 보세요.</p>'}).catch(()=>{if(n==lbN&&$('lbb'))$('lbb').innerHTML='<p>랭킹 서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.</p>'})}
-const lbTag=()=>{const e=$('nmT');if(e)e.textContent=AC?AC.n+' 님':'로그인'};
-$('lbB').onclick=lbOpen;$('nmT').onclick=acBox;setTimeout(lbTag,0);
-if(AC){if(set.nick!=AC.n)set.nick=AC.n;setTimeout(acChk,1500)}else lgOpen(0,'',/^손님\d{3}$/.test(set.nick||'')?'':(set.nick||'').trim());
+ fetch(SB+`best?select=name,ms,created_at&trk=eq.${lbS.trk}&laps=eq.${lbS.laps}&tw=eq.${lbS.tw}&order=ms.asc,created_at.asc&limit=10`,{headers:{apikey:SBK}}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(n!=lbN||!$('lbb'))return;
+  $('lbb').innerHTML=d.length?`<table>${d.map((r,i)=>`<tr${r.name==lbName()?' class="me"':''}><td>${i+1}</td><td>${esc(r.name)}</td><td><small>${new Date(r.created_at).toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})}</small></td><td>${fmt(r.ms/1000)}</td></tr>`).join('')}</table>`:'<p>아직 기록이 없습니다. 첫 기록의 주인공이 되어 보세요.</p>'}).catch(()=>{if(n==lbN&&$('lbb'))$('lbb').innerHTML='<p>랭킹 서버에 연결할 수 없습니다. 인터넷 연결을 확인해 주세요.</p>'})}
+// 이름 묻기
+function lbAsk(after){box('이름을 알려 주세요',`<p>이 이름은 <b>랭킹</b>과 온라인 경주에서 다른 사람에게 보입니다. 실명 대신 별명도 괜찮아요. (최대 10글자)</p><input id="nmI" class="nmI" maxlength="10" placeholder="이름" value="${esc(set.nick||'')}">`,'확인',()=>{const v=nm_($('nmI').value);if(!$('nmI').value.trim()){$('nmI').focus();return}set.nick=v;set.up={};save();$('box').hidden=true;lbTag();after&&after()},'',()=>{});
+ const i=$('nmI');setTimeout(()=>i.focus(),50);i.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();$('b1').click()}}}
+const lbTag=()=>{const e=$('nmT');if(e)e.textContent=set.nick?lbName()+' 님':''};
+$('lbB').onclick=lbOpen;$('nmT').onclick=()=>lbAsk();setTimeout(lbTag,0);
+try{delete localStorage.fgpAc;delete localStorage.fgpLq2}catch{}if(/^손님\d{3}$/.test(set.nick||'')){set.nick='';save();lbTag()}
+if(!(set.nick||'').trim())setTimeout(()=>lbAsk(),400);
 function pause(){if(paused||!(st=='grid'||st=='race'))return;if(net.on){if($('box').hidden)box('온라인 경주 중','<p>온라인에서는 경주가 멈추지 않습니다.</p>','계속하기',()=>{$('box').hidden=true;document.activeElement?.blur()},'방 나가기',net.leave);return}paused=true;box('일시정지',`<p>${T.n}, ${lapN()}</p>${solo()?lapT()+pcT():''}`,'계속하기',()=>{fsOn();paused=false;$('box').hidden=true;document.activeElement?.blur()},'메뉴로',menu)}
 $('pz').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&!net.on&&pause());
 $('snd').onclick=()=>{set.snd=!set.snd;save();sync();BGM.snd();$('snd').blur()};
