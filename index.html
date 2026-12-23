@@ -197,6 +197,7 @@ body.pitin #msg{top:12%}body.pitin #cn{visibility:hidden}
 #menu .trk label,#menu fieldset,#menu .acts{background:var(--card);border:1px solid var(--ln);border-radius:14px}
 #menu .trk label{display:grid;grid-template-columns:clamp(34px,4.4vw,64px) 1fr;column-gap:clamp(8px,1vw,14px);align-items:center;padding:10px clamp(8px,1vw,14px);min-height:84px;color:#fff}
 #menu .trk svg{grid-row:1/3;height:60px;stroke:#fff;stroke-width:8}
+#nx{position:absolute;z-index:2;left:max(4vw,16px);top:18px;width:48px;height:48px;min-height:0;padding:0;border:1px solid rgba(255,255,255,.35);border-radius:50%;background:rgba(16,17,22,.8);color:#fff;cursor:pointer;display:grid;place-items:center}#nx svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}#nx:hover,#nx:focus-visible{border-color:#fff}#nx:active{background:#d0101b}#menu h1{padding-left:calc(max(4vw,16px) + 62px)}@media(max-width:480px){#nx{top:12px}#menu h1{font-size:clamp(27px,8.4vw,38px)}}
 #menu .trk #rnd{font:inherit;text-align:left;cursor:pointer;display:grid;grid-template-columns:clamp(34px,4.4vw,64px) 1fr;column-gap:clamp(8px,1vw,14px);align-items:center;padding:10px clamp(8px,1vw,14px);min-height:84px;color:#fff;background:var(--card);border:1px dashed rgba(255,255,255,.75);border-radius:14px;line-height:1.35}#menu .trk #rnd svg{height:46px;width:100%;fill:none;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}#menu .trk #rnd:hover,#menu .trk #rnd:focus-visible{border-style:solid;border-color:#fff}#menu .trk #rnd:active{background:linear-gradient(150deg,#f01c2f,#c00c1c)}
 #menu .trk b{align-self:end;font-size:16px;line-height:1.3;word-break:keep-all}#menu .trk span{align-self:start;font-size:13px;line-height:1.35;word-break:keep-all;color:#ffdfe0}
 #menu .trk label:has(:checked){background:linear-gradient(150deg,#f01c2f,#c00c1c);border-color:#fff;box-shadow:0 0 0 1px #fff,0 0 22px rgba(255,60,75,.55);color:#fff}
@@ -228,6 +229,7 @@ body:has(#menu.sc:not([hidden])) #tb{visibility:hidden}
 body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{padding:0 14px}
 </style>
 <div id="menu" class="ov"><form id="f">
+ <button type="button" id="nx" aria-label="다른 노래 틀기" title="다른 노래 틀기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17.500V5.500l8-1.700v4.200"/><circle cx="5.600" cy="17.500" r="2.400" fill="currentColor"/><path d="M13.500 13.500v6l4.800-3z" fill="currentColor"/><path d="M20.500 13.500v6"/></svg></button>
  <h1>포뮬러 그랑프리<small id="tn1"></small><button type="button" id="nmT" class="nmT" title="이름 바꾸기"></button></h1>
  <div class="band"><div>
   <div id="on" class="on" hidden></div>
@@ -267,7 +269,7 @@ body.phn #tb:has(#pz[hidden]){width:auto}body.phn #tb:has(#pz[hidden]) button{pa
    <div><b>쓰는 법</b><p>1. 빨간불이 켜지는 동안 엔터를 누르고 있습니다.<br>2. 그대로 왼쪽 Shift와 W를 함께 눌러 회전수를 초록 칸에 맞춥니다.<br>3. 불이 모두 꺼지면 엔터를 뗍니다.<br>4. 출발하면 Shift를 떼고 W만 누릅니다.</p></div>
    <div><b>떼는 순간의 회전수</b><div class="rev" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="hi"></i><i class="hi"></i></div><p>초록은 완벽한 출발로 잠시 더 빠르게 가속합니다. 낮으면 힘이 모자라고, 높으면 바퀴가 헛돕니다. 불이 꺼지기 전에 떼면 부정 출발로 5초가 더해집니다.</p></div></div>
    <p class="exn">출발할 때만 쓰며, 자동 항목의 출발을 켜면 저절로 출발합니다.</p></details>
-  <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), 오른쪽 Shift 배터리(ERS, 누르면 켜지고 브레이크를 밟으면 꺼지면서 충전), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약, C 시점.</p>
+  <p class="help" id="hp">W 가속, S 또는 스페이스바 브레이크, A와 D 조향, 화살표 위아래 변속(멈춘 뒤 1단에서 아래를 누르면 후진 R), F DRS(직선 구간에서 앞차와 1초 이내일 때), E 또는 오른쪽 Shift 배터리(ERS, / 키도 되고, 누르면 켜지고 브레이크를 밟으면 꺼지면서 충전), 왼쪽 Shift 페달 절반, 엔터 출발 클러치, P 피트 예약, C 시점.</p>
  </div></div>
 </form></div>
 <div id="box" class="ov" hidden><div role="dialog" aria-labelledby="bt"><h2 id="bt"></h2><div id="bd"></div><div class="bt"><button id="b1"></button><button id="b2"></button></div></div></div>
@@ -2128,7 +2130,7 @@ function hud(){
  put('cur',fmt(me.fin||Math.max(0,time-lapT0)));put('bst',recs[rk()]?'최고 '+fmt(recs[rk()]):'최고 기록 없음');
  put('kmh',String(Math.round(v)));put('gr',me.g<0?'R':String(me.g+1));$('gd').textContent=me.g<0?'':'단';const wz=(T.op[i0]||!solo()&&me.dk)&&st=='race'&&!me.pit;$('wg').hidden=!(open||wz);$('wg').className='pl'+(open?' on':'');const ga=gapA(me),gt=ga==Infinity?'없음':ga>9.9?'9.9+':((ga>1?Math.ceil(ga*10):Math.floor(ga*10))/10).toFixed(1),dk=dOK(me);put('gp_',gt);$('gp_').style.color=ga<=DG?'#3df08a':'';put('wg',open?'DRS 열림':!T.op[i0]?'DRS 준비됨':!dk?'DRS 불가, 측정 때 '+(me.dg&&me.dg[0]==T.op[i0]&&me.dg[1]<99?me.dg[1].toFixed(1)+'초':'앞차 없음'):set.aw||AG()?'DRS 구간':touch?'DRS 버튼을 누르세요':'F를 눌러 DRS');$('wg').classList.toggle('no',!open&&!dk&&!!T.op[i0]);{const b=$('bD');b.classList.toggle('on',!!open);b.classList.toggle('no',!open&&!dk)}
  {const e=me.e??1,p=Math.round(e*100),on=!!me.eo,k=on?'on':e<.1?'lo':'';if(touch){const b=$('bE');b.classList.toggle('on',on);b.classList.toggle('lo',k=='lo');b.style.setProperty('--e',p+'%');put('ep',p+'%')}else{$('eb').style.width=p+'%';$('eR').className=k;put('en','배터리 '+p+'%'+(on?' 사용 중':''))}
-  if(!set.eh&&st=='race'&&!me.ai&&me.s>.6&&msgT<=0&&br==0&&time>6){set.eh=1;save();say(touch?'배터리 버튼을 누르면 더 빨라져요':'오른쪽 Shift를 누르면 배터리로 더 빨라져요',2.6)}}
+  if(!set.eh&&st=='race'&&!me.ai&&me.s>.6&&msgT<=0&&br==0&&time>6){set.eh=1;save();say(touch?'배터리 버튼을 누르면 더 빨라져요':'E나 오른쪽 Shift를 누르면 배터리로 더 빨라져요',2.6)}}
  const ty=TY[me.ty],lf=clamp(1-me.w,0,1);$('tw').style.width=lf*100+'%';$('tw').style.background=ty[1];$('tn').style.color=me.pu||lf<=.1?'#ff6b5e':lf<=.3?'#ffb02e':'';put('tn',ty[4]+' '+(!set.tw?'마모 없음':me.pu?'펑크':Math.round(lf*100)+'%'+(lf<=.1?' 펑크 위험':lf<=.3?' 한계':(me.fs||0)>.25?' 플랫스팟':''))+(me.pq&&!me.pit?', 피트 예약':me.pit?', 피트 중':''));
  if(!me.ai&&st=='race'&&!me.pit){const q=lf<=.1?3:lf<=.3?2:lf<=.5?1:0;if(q>(me.warn||0)&&msgT<=0&&!me.pu){me.warn=q;say(['','타이어 절반. 접지력이 떨어져요','타이어 한계! 제동이 길어지고 잘 미끄러져요','펑크 위험! 지금 피트로 들어가세요'][q],2.2)}else if(q<(me.warn||0)&&lf>.6)me.warn=0}
  mg.clearRect(0,0,240,180);mg.drawImage(mmB,0,0);
@@ -2430,8 +2432,17 @@ addEventListener('touchstart',()=>{if(!touch){touch=true;tch()}},{passive:true})
 {let tE=0;document.addEventListener('touchend',e=>{const t=Date.now(),q=t-tE<400;tE=t;if(!e.cancelable)return;const el=e.target.closest?.('button,a,input,select,textarea,label,summary');if(el?.closest('#pad')||q&&!el)e.preventDefault()},{passive:false});
 for(const k of['gesturestart','gesturechange','dblclick'])document.addEventListener(k,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false})}
-function menu(){st='menu';started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
-function begin(){tiltOn();wakeOn();TLT.t=TLT.said=0;laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
+// ---------- 메인 화면 노래 ----------
+// 메인 화면에 들어올 때마다 세 곡 중 하나를 틀고, 경주를 시작하면 끈다. 브라우저가 자동 재생을 막으면 첫 터치나 키 입력 때 시작한다
+const BGM=(()=>{const L=[['apex-of-glory','Apex of Glory'],['apex-of-the-morning','Apex of the Morning'],['redline-ascent','Redline Ascent']],VOL=.6;let a=null,i=-1,on=false,bad=0,ft=0;
+ const play=()=>{if(!a||!on||!set.snd||document.hidden)return;clearInterval(ft);a.volume=VOL;const p=a.play();p&&p.catch(()=>{})};
+ const pick=()=>{if(!a){a=new Audio();a.preload='auto';a.onended=()=>pick();a.onplaying=()=>{bad=0};a.onerror=()=>{if(on&&++bad<L.length)pick()}}let k=Math.random()*(i<0?L.length:L.length-1)|0;if(i>=0&&k>=i)k++;i=k;a.src='music/'+L[k][0]+'.mp3';$('nx').title='다른 노래 틀기 (지금: '+L[k][1]+')';play()};
+ for(const k of['pointerup','touchend','click','keydown'])addEventListener(k,e=>{if(on&&a&&a.paused&&!e.target?.closest?.('#nx,#go,#rnd,#snd'))play()},{capture:true,passive:true});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)a?.pause();else play()});
+ return{get a(){return a},get on(){return on},in(){if(on)return;on=true;pick()},out(){if(!on)return;on=false;if(!a||a.paused)return;const v=a.volume,t0=performance.now();clearInterval(ft);ft=setInterval(()=>{const k=1-(performance.now()-t0)/500;if(k<=0){clearInterval(ft);a.pause()}else a.volume=v*k},40)},next(){if(!set.snd){set.snd=true;save();sync()}bad=0;pick()},snd(){set.snd?play():a?.pause()}}})();
+$('nx').onclick=()=>{BGM.next();$('nx').blur()};
+function menu(){st='menu';BGM.in();started=false;paused=false;$('menu').hidden=false;$('hud').hidden=$('box').hidden=$('pz').hidden=true;$('box').hidden=true;load(set.trk);grid(true);sync();tch();size()}
+function begin(){BGM.out();tiltOn();wakeOn();TLT.t=TLT.said=0;laps=set.laps;document.body.classList.toggle('alone',solo());document.body.classList.toggle('prac',prac());load(set.trk);grid(false);snap=1;st='grid';started=false;paused=false;snN=0;lampT=-.6;goT=prac()?1:4+rnd(.5,2);say('',0);
  for(const k in in_)in_[k]=0;$('menu').hidden=$('box').hidden=true;$('hud').hidden=$('lt').hidden=$('pz').hidden=false;[...$('lt').children].forEach(e=>e.classList.remove('on'));document.activeElement?.blur();tch();size()}
 let bx=[];
 function box(t,h,a,fa,b,fb){put('bt',t);$('bd').innerHTML=h;put('b1',a);put('b2',b);bx=[fa,fb];$('box').hidden=false;boxT=performance.now();$('b1').focus()}
@@ -2472,7 +2483,7 @@ $('lbB').onclick=lbOpen;$('nmT').onclick=()=>lbAsk();setTimeout(lbTag,0);
 if(!(set.nick||'').trim())setTimeout(()=>lbAsk(),400);
 function pause(){if(paused||!(st=='grid'||st=='race'))return;if(net.on){if($('box').hidden)box('온라인 경주 중','<p>온라인에서는 경주가 멈추지 않습니다.</p>','계속하기',()=>{$('box').hidden=true;document.activeElement?.blur()},'방 나가기',net.leave);return}paused=true;box('일시정지',`<p>${T.n}, ${lapN()}</p>${solo()?lapT()+pcT():''}`,'계속하기',()=>{fsOn();paused=false;$('box').hidden=true;document.activeElement?.blur()},'메뉴로',menu)}
 $('pz').onclick=pause;document.addEventListener('visibilitychange',()=>document.hidden&&!net.on&&pause());
-$('snd').onclick=()=>{set.snd=!set.snd;save();sync();$('snd').blur()};
+$('snd').onclick=()=>{set.snd=!set.snd;save();sync();BGM.snd();$('snd').blur()};
 const rows=r=>r.map((q,i)=>`<tr${q.c==me?' class="me"':''}><td>${i+1}</td><td><i style="background:${COL[q.c.c][1]}"></i>${esc(q.c.n)}${net.on&&q.c==me?' (나)':''}<small> ${TEAMS[q.c.c].n}</small></td><td>${i?'+'+(q.t-r[0].t).toFixed(2):fmt(q.t)}${net.on&&!q.c.fin?'<small> 달리는 중</small>':''}</td></tr>`).join('')+net.outs.map(c=>`<tr><td>-</td><td><i style="background:${COL[c.c][1]}"></i>${esc(c.n)}<small> ${TEAMS[c.c].n}</small></td><td>기권</td></tr>`).join('');
 // 혼자 달리기: 랩마다 기록과 가장 빠른 랩과의 차이
 const lapT=()=>{const L=me.lt||[];if(!L.length)return'';const b=Math.min(...L);return`<table>${L.map((t,i)=>[t,i]).slice(-12).map(([t,i])=>`<tr${t==b?' class="me"':''}><td>${i+1}랩</td><td>${t==b?'가장 빠른 랩':'+'+(t-b).toFixed(2)}</td><td>${fmt(t)}</td></tr>`).join('')}</table>`};
@@ -2483,7 +2494,8 @@ function results(){tch();$('pz').hidden=true;if(solo()){box('완주',`<p>${T.n} 
 setInterval(()=>{if(net.on&&started&&!$('box').hidden){const r=order().map(c=>({c,t:est(c)}));const h=rows(r);if($('bd').querySelector('table').innerHTML!=h)$('bd').querySelector('table').innerHTML=h;const p=r.findIndex(q=>q.c==me)+1;put('bt',p==1?'우승!':p<=3?p+'위, 시상대!':p+'위')}},700);
 function pitReq(){if(me.pit||me.ai||st!='race'||me.p<0||!me.go)return;if(Math.floor(me.p/T.L)+1>=laps){say('마지막 랩에는 피트인할 수 없어요');return}me.pq=(me.pq+1)%4;say(me.pq?'피트 예약: '+TY[me.pq-1][4]:'피트 예약 취소',1.4)}
 const dn=new Set(),KM_={KeyA:'l',KeyD:'r',KeyW:'u',Enter:'b',NumpadEnter:'b',KeyB:'k',Space:'d',KeyS:'d',ShiftLeft:'h'};
-addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if((e.code=='Enter'||e.code=='NumpadEnter')&&(st=='race'&&time-goAt>1||st=='end'))BK=performance.now()+250;if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(e.code=='ShiftRight')ers();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow'))e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
+const ERK=e=>e.code=='KeyE'||e.code=='Slash'||e.code=='ShiftRight'||e.key=='Shift'&&(e.location==2||e.keyCode==161);
+addEventListener('keydown',e=>{if(st=='menu'||paused||started)return;if(e.code=='Escape'){pause();return}if(touch){touch=false;tch()}if(!e.repeat){if((e.code=='Enter'||e.code=='NumpadEnter')&&(st=='race'&&time-goAt>1||st=='end'))BK=performance.now()+250;if(e.code=='ArrowDown')shift(-1);if(e.code=='ArrowUp')shift(1);if(e.code=='KeyF')wing();if(ERK(e))ers();if(e.code=='KeyC'){camMode=set.cam=(camMode+1)%3;say(['뒤 시점','운전석 위 시점','콕핏 시점'][camMode],.9);save()}if(e.code=='KeyP')pitReq()}if(e.code.startsWith('Arrow')||e.code=='Slash')e.preventDefault();const k=KM_[e.code];if(k){dn.add(e.code);in_[k]=1;e.preventDefault()}});
 addEventListener('keyup',e=>{const k=KM_[e.code];dn.delete(e.code);if(k)in_[k]=[...dn].some(c=>KM_[c]==k)?1:0});
 addEventListener('blur',()=>{dn.clear();for(const k in in_)in_[k]=0});
 $('bP').onclick=pitReq;
